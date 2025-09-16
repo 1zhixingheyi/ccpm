@@ -1,0 +1,63 @@
+id: PLAN-DOCS-VNEXT-001
+title: vNext 文档治理实施方案（可执行版）
+version: 1.0.0
+updated_at: 2025-09-11
+owners:
+  - role: PM
+    name: to_assign
+  - role: TechWriter
+    name: to_assign
+  - role: Architect
+    name: to_assign
+goals:
+  - 建立单一权威文档入口（docs_vnext/*）
+  - 去重与覆盖率计算（strict 文本/ exact 代码），旧文档覆盖率=100% 才允许插跳转
+  - 脚本化工作流（校验→清单→聚类→覆盖率→跳转）可重复运行
+  - 与 CI 集成，保证 PR 必须通过文档校验
+metrics:
+  coverage_sentence: ">= 0.98 相似度逐句覆盖"
+  coverage_code: "代码块 MD5 完全覆盖"
+  redirect_gate: "仅当 coverage=100% 插入跳转"
+  ci_required: true
+phases:
+  - name: P1 脚手架与校验
+    duration: 0.5d
+    tasks:
+      - 添加 docs_vnext 目录结构与导航
+      - 增加导航校验脚本与 Make 目标
+  - name: P2 去重与覆盖率
+    duration: 1–2d
+    tasks:
+      - 生成清单与分块（docs_inventory.py）
+      - 相似度聚类与冲突（docs_cluster.py）
+      - 覆盖率计算（docs_merge_check.py）
+  - name: P3 跳转与回滚
+    duration: 0.5d
+    tasks:
+      - 预览跳转（docs_redirect_apply.py）
+      - 应用跳转（覆盖率=100%）
+      - 执行 FM-01 回滚检查
+  - name: P4 CI 集成
+    duration: 0.5d
+    tasks:
+      - 在 CI 中新增“docs-vnext-validate”步骤
+      - 将报告产物上传为 artifacts
+workflow:
+  commands:
+    - make docs-vnext-validate-nav
+    - make docs-vnext-inventory
+    - make docs-vnext-cluster
+    - make docs-vnext-merge-check
+    - make docs-vnext-redirect-dryrun
+acceptance:
+  - docs/dedup 下生成 docs_inventory.json, docs_chunks.json, docs_clusters.json, docs_conflicts.json, merge_map.json, merge_coverage.json, redirect_plan.json
+  - docs_vnext/导航.yaml 校验通过
+  - README 已暴露 vNext 入口
+risks:
+  - name: 与并行编辑冲突
+    mitigation: 使用 docs_vnext/LOCKS.yaml 锁定编辑范围；PR 模板强制勾选“更新导航/治理”
+  - name: 旧文档格式多样
+    mitigation: 分批次、主题化迁移；必要时落 ADR 标记放弃内容
+notes:
+  - 方案调整需先获授权（见 CLAUDE.md 方案计划驱动规范）
+

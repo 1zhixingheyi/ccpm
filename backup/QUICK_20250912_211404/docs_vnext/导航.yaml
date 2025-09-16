@@ -1,0 +1,54 @@
+sections:
+- id: overview
+  items:
+  - path: 00_总览/首页.md
+  - path: 00_总览/路线图.md
+  title: 00_总览
+- id: architecture
+  items:
+  - path: 01_架构/总览.md
+  - path: 01_架构/ADRs/ADR_模板.md
+  title: 01_架构
+- id: plan
+  items:
+  - path: 02_规划/新项目规划.md
+  - path: 02_规划/vNext_文档治理实施方案_v1.0.yaml
+  title: 02_规划
+- id: modules
+  items:
+  - path: 03_模块/模块分配.md
+  - path: 03_模块/模块文档模板.md
+  title: 03_模块
+- id: workflows
+  items:
+  - path: 06_工作流/适配矩阵.md
+  - path: 06_工作流/FM-01_审慎归档与回滚.md
+  - path: 06_工作流/FM-02_vNext文档去重覆盖率与跳转.md
+  - path: 06_工作流/FM-03_vNext文档校验与CI集成.md
+  title: 06_工作流
+- id: devhome
+  items:
+  - path: 07_开发首页/快速上手.md
+  - path: 07_开发首页/贡献指南.md
+  title: 07_开发首页
+- id: 20模块开发modules
+  items:
+  - path: 20_模块开发_Modules/L_UI层模块/前端框架.md
+  - path: 20_模块开发_Modules/L_UI层模块/组件设计.md
+  - path: 20_模块开发_Modules/L_UI层模块/用户体验.md
+  - path: 20_模块开发_Modules/L_GATEWAY层模块/API网关.md
+  - path: 20_模块开发_Modules/L_GATEWAY层模块/认证授权.md
+  - path: 20_模块开发_Modules/L_GATEWAY层模块/负载均衡.md
+  - path: 20_模块开发_Modules/L_SERVICE层模块/业务服务.md
+  - path: 20_模块开发_Modules/L_SERVICE层模块/服务编排.md
+  - path: 20_模块开发_Modules/L_SERVICE层模块/数据处理.md
+  - path: 20_模块开发_Modules/L_ADAPTER层模块/数据适配器.md
+  - path: 20_模块开发_Modules/L_ADAPTER层模块/外部接口.md
+  - path: 20_模块开发_Modules/L_ADAPTER层模块/量化库集成.md
+  - path: 20_模块开发_Modules/L_STORAGE层模块/存储策略.md
+  - path: 20_模块开发_Modules/L_STORAGE层模块/数据库设计.md
+  - path: 20_模块开发_Modules/L_STORAGE层模块/缓存机制.md
+  - path: 20_模块开发_Modules/模块规范/模块文档模板.md
+  - path: 20_模块开发_Modules/模块规范/接口标准.md
+  - path: 20_模块开发_Modules/模块规范/测试规范.md
+  title: 20_模块开发_Modules

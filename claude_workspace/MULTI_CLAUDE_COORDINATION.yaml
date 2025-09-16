@@ -1,0 +1,244 @@
+# 🤖 多Claude并行开发协调系统
+# 版本: v1.0
+# 用途: 支持多个Claude实例并行开发，避免冲突，提升效率
+# 更新: 2025-09-01 17:45
+
+# ==================================================
+# 📋 当前工作状态 (实时更新)
+# ==================================================
+
+active_sessions:
+  claude_main:
+    session_id: "claude_001_20250901"
+    start_time: "2025-09-01 17:45"
+    assigned_tasks:
+      - "claude_workspace系统建设"
+      - "核心文件创建和验证"
+    locked_files:
+      - "claude_workspace/CURRENT_STATUS.md"
+      - "claude_workspace/CLAUDE_QUICK_REFERENCE.md"
+    status: "active"
+    last_update: "2025-09-01 17:45"
+
+  # 其他Claude实例将自动注册到这里
+  # claude_secondary: 
+  #   session_id: "claude_002_20250901"
+  #   assigned_tasks: ["UI层文件分析", "P1级文件处理"]
+  #   locked_files: ["L_UI/*/package.json"]
+
+# ==================================================
+# 🎯 任务分工策略
+# ==================================================
+
+work_distribution_strategies:
+  
+  按模块分工:
+    - ui_layer:
+        responsible_claude: "claude_ui"
+        scope: "L_UI/**/*"
+        priority: "P0-P1级文件优先"
+    - service_layer:
+        responsible_claude: "claude_service"  
+        scope: "L_SERVICE/**/*"
+        priority: "核心业务逻辑文件"
+    - storage_layer:
+        responsible_claude: "claude_storage"
+        scope: "L_STORAGE/**/*"
+        priority: "数据库配置和连接文件"
+  
+  按任务类型分工:
+    - analysis:
+        description: "文件分析和问题识别"
+        suitable_for: "具备分析能力的Claude实例"
+    - implementation:
+        description: "代码实现和修复"
+        suitable_for: "具备编程能力的Claude实例"
+    - testing:
+        description: "测试和验证"
+        suitable_for: "具备测试经验的Claude实例"
+    - documentation:
+        description: "文档更新和维护"
+        suitable_for: "具备文档编写能力的Claude实例"
+
+  按优先级分工:
+    - p0_files:
+        description: "P0级关键文件处理"
+        assignment: "经验丰富的主要Claude实例"
+        files_count: 5
+    - p1_files:
+        description: "P1级重要文件处理"  
+        assignment: "有专业经验的Claude实例"
+        files_count: "50-80"
+    - p2_p3_files:
+        description: "P2-P3级一般文件处理"
+        assignment: "任何可用的Claude实例"
+        files_count: "500+"
+
+# ==================================================
+# 🔒 文件锁定机制
+# ==================================================
+
+file_locking:
+  lock_duration: "最大2小时，自动释放"
+  lock_types:
+    - exclusive: "独占锁，其他Claude不能访问"
+    - shared: "共享锁，可同时读取但不能修改"
+    - pending: "待处理锁，标记计划处理的文件"
+  
+  auto_release_conditions:
+    - "Claude会话结束"
+    - "超过最大锁定时间"
+    - "Claude明确释放锁定"
+    - "系统检测到Claude无响应"
+
+# ==================================================
+# 🔄 状态同步机制
+# ==================================================
+
+synchronization:
+  update_frequency: "每10分钟自动同步一次"
+  sync_triggers:
+    - "文件锁定/释放"
+    - "任务状态变更"
+    - "重要问题发现"
+    - "Claude实例加入/退出"
+  
+  conflict_resolution:
+    detection: "自动检测修改冲突"
+    notification: "立即通知相关Claude实例"
+    resolution: "先到先得，后到者收到冲突警告"
+
+# ==================================================
+# 📊 进度跟踪系统
+# ==================================================
+
+progress_tracking:
+  file_level_progress:
+    total_files: 706
+    analyzed_files: 2
+    in_progress_files: 0
+    pending_files: 704
+    completion_rate: "0.3%"
+  
+  priority_level_progress:
+    p0_files: 
+      total: 5
+      completed: 2  
+      in_progress: 0
+      completion_rate: "40%"
+    p1_files:
+      total: 80  # 预估
+      completed: 0
+      in_progress: 0
+      completion_rate: "0%"
+    p2_p3_files:
+      total: 621  # 剩余
+      completed: 0
+      in_progress: 0
+      completion_rate: "0%"
+  
+  module_level_progress:
+    ui_layer: "60% (已分析api_docs/package.json)"
+    gateway_layer: "10%"
+    service_layer: "5%"
+    adapter_layer: "5%"
+    storage_layer: "20%"
+
+# ==================================================
+# 🚨 冲突检测和预防
+# ==================================================
+
+conflict_prevention:
+  file_access_rules:
+    - "同一时间只能有一个Claude独占修改同一文件"
+    - "多个Claude可以同时读取同一文件"
+    - "修改claude_workspace/核心文件需要获得协调权限"
+  
+  dependency_checks:
+    - "修改被其他Claude依赖的文件时自动通知"
+    - "跨模块影响的修改需要相关Claude确认"
+    - "核心接口变更必须先获得所有相关Claude同意"
+
+# ==================================================
+# 📈 效率优化机制
+# ==================================================
+
+efficiency_optimization:
+  smart_assignment:
+    - "基于Claude实例的专长和经验分配任务"
+    - "优先分配给熟悉相关技术栈的Claude"
+    - "负载均衡，避免单个Claude过载"
+  
+  knowledge_sharing:
+    - "实时共享发现的问题和解决方案"
+    - "同步更新PROBLEM_SOLUTIONS_DB.yaml"
+    - "共享技术栈分析结果和最佳实践"
+  
+  parallel_efficiency:
+    estimated_speedup: "3-5倍提升 (基于3-5个Claude并行工作)"
+    coordination_overhead: "<10% (高效协调机制)"
+    quality_assurance: "多重检查，质量不降低"
+
+# ==================================================
+# 🔧 Claude实例注册和管理
+# ==================================================
+
+claude_registry:
+  registration_process:
+    1. "新Claude实例启动时自动注册到本文件"
+    2. "声明专长领域和可承担的任务类型"  
+    3. "获得初始工作分配和文件访问权限"
+    4. "开始工作前检查文件锁定状态"
+  
+  session_management:
+    health_check: "每30分钟检查Claude实例活跃状态"
+    auto_cleanup: "非活跃实例自动清理锁定"
+    handover: "Claude实例退出时的工作移交机制"
+
+# ==================================================
+# 📋 使用说明
+# ==================================================
+
+usage_instructions:
+  for_new_claude:
+    1. "读取本文件了解当前工作状态"
+    2. "检查已分配任务和文件锁定情况"
+    3. "在claude_registry中注册自己"
+    4. "获得任务分配开始工作"
+    5. "定期更新工作状态和进度"
+  
+  for_task_assignment:
+    - "检查文件是否被锁定"
+    - "评估任务复杂度和所需时间"
+    - "确认Claude实例的专长匹配度"
+    - "分配任务并更新本文件"
+  
+  for_coordination:
+    - "重要决策需要多Claude参与讨论"
+    - "跨模块影响需要相关Claude确认"
+    - "定期同步进度和发现的问题"
+
+# ==================================================
+# 🎯 质量保证机制
+# ==================================================
+
+quality_assurance:
+  peer_review:
+    - "重要文件分析需要至少2个Claude审核"
+    - "架构决策需要多专家Claude参与"
+    - "问题解决方案需要交叉验证"
+  
+  consistency_check:
+    - "定期检查不同Claude产出的一致性"
+    - "统一术语和标准的使用"
+    - "避免重复分析和冗余记录"
+
+---
+
+# 📊 示例：当前会话状态
+session_example:
+  claude_main_current:
+    working_on: "优化文件记录策略设计"
+    next_tasks: ["创建关键文件识别规则", "设计淘汰方案记录机制"]
+    estimated_completion: "2025-09-01 18:00"
+    coordination_notes: "等待用户确认策略方向后继续实施"

@@ -1,0 +1,45 @@
+# Codex CLI – Global MCP configuration
+# This file declares commonly used official MCP servers.
+
+[mcp]
+# Global defaults
+timeout_ms = 30000
+start_on_launch = true
+
+[[mcp.servers]]
+id = "filesystem"
+title = "Filesystem (project)"
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem", "E:/AI/code_2/lianghua/lianghuakaifa_v2"]
+
+[[mcp.servers]]
+id = "github"
+title = "GitHub"
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-github"]
+env = { GITHUB_PERSONAL_ACCESS_TOKEN = "${GITHUB_PERSONAL_ACCESS_TOKEN}" }
+
+[[mcp.servers]]
+id = "postgres"
+title = "Postgres"
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-postgres"]
+# Use a single connection string or individual vars via your shell/.env
+env = { POSTGRES_CONNECTION_STRING = "${POSTGRES_CONNECTION_STRING}" }
+
+[[mcp.servers]]
+id = "slack"
+title = "Slack"
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-slack"]
+env = { SLACK_BOT_TOKEN = "${SLACK_BOT_TOKEN}", SLACK_APP_TOKEN = "${SLACK_APP_TOKEN}" }
+
+# Optional: Neo4j (toggle enabled to true when ready)
+[[mcp.servers]]
+id = "neo4j"
+title = "Neo4j (optional)"
+enabled = false
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-neo4j"]
+env = { NEO4J_URI = "${NEO4J_URI}", NEO4J_USER = "${NEO4J_USER}", NEO4J_PASSWORD = "${NEO4J_PASSWORD}", NEO4J_DATABASE = "${NEO4J_DATABASE}" }
+

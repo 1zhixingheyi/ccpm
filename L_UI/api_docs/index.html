@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lianghuakaifa_v2 API 文档中心</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .doc-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .doc-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1890ff, #722ed1);
+        }
+        
+        .doc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .doc-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .swagger-icon {
+            background: linear-gradient(45deg, #85ea2d, #4caf50);
+        }
+        
+        .redoc-icon {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        }
+        
+        .postman-icon {
+            background: linear-gradient(45deg, #ff7675, #fd79a8);
+        }
+        
+        .doc-card h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .doc-card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .features li {
+            color: #7f8c8d;
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            background: linear-gradient(45deg, #1890ff, #722ed1);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(24, 144, 255, 0.3);
+            text-decoration: none;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(45deg, #95a5a6, #7f8c8d);
+            margin-left: 10px;
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 8px 20px rgba(149, 165, 166, 0.3);
+        }
+        
+        .status-bar {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .status-item {
+            display: inline-block;
+            margin: 0 20px;
+            text-align: center;
+        }
+        
+        .status-item .number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1890ff;
+            display: block;
+        }
+        
+        .status-item .label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .version-badge {
+            display: inline-block;
+            background: #52c41a;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .docs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .status-item {
+                display: block;
+                margin: 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>lianghuakaifa_v2</h1>
+            <p>现代化量化交易系统 API 文档中心 - 完整的接口文档、交互测试和开发指南</p>
+        </div>
+        
+        <div class="docs-grid">
+            <!-- Swagger UI 文档 -->
+            <div class="doc-card">
+                <div class="doc-icon swagger-icon">📋</div>
+                <h2>Swagger UI 交互式文档 <span class="version-badge">v2.0</span></h2>
+                <p>完整的 REST API 文档，支持在线测试、参数输入和响应查看。适合开发者进行接口调试和集成开发。</p>
+                <ul class="features">
+                    <li>完整的 API 接口文档</li>
+                    <li>在线接口测试工具</li>
+                    <li>请求/响应示例</li>
+                    <li>认证和权限测试</li>
+                    <li>中文本土化界面</li>
+                </ul>
+                <div>
+                    <a href="/swagger-ui/" class="btn" target="_blank">
+                        📖 打开文档
+                    </a>
+                    <a href="/swagger.json" class="btn btn-secondary" target="_blank">
+                        📄 下载规范
+                    </a>
+                </div>
+            </div>
+            
+            <!-- ReDoc 文档 -->
+            <div class="doc-card">
+                <div class="doc-icon redoc-icon">📚</div>
+                <h2>ReDoc 美化文档 <span class="version-badge">v2.0</span></h2>
+                <p>基于 OpenAPI 3.0 规范的美观文档界面，提供清晰的结构化展示和优秀的阅读体验。</p>
+                <ul class="features">
+                    <li>清晰的文档结构</li>
+                    <li>美观的界面设计</li>
+                    <li>搜索和导航功能</li>
+                    <li>代码示例展示</li>
+                    <li>响应式布局设计</li>
+                </ul>
+                <div>
+                    <a href="/redoc/" class="btn" target="_blank">
+                        🎨 查看文档
+                    </a>
+                    <a href="/openapi.yaml" class="btn btn-secondary" target="_blank">
+                        📋 YAML规范
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Postman 集合 -->
+            <div class="doc-card">
+                <div class="doc-icon postman-icon">🚀</div>
+                <h2>Postman 测试集合 <span class="version-badge">v2.0</span></h2>
+                <p>完整的 Postman 集合文件，包含所有 API 接口的测试用例、环境变量和自动化测试脚本。</p>
+                <ul class="features">
+                    <li>完整的接口测试集合</li>
+                    <li>环境变量配置</li>
+                    <li>自动化测试脚本</li>
+                    <li>批量测试执行</li>
+                    <li>测试报告生成</li>
+                </ul>
+                <div>
+                    <a href="/postman/collection.json" class="btn" download>
+                        📦 下载集合
+                    </a>
+                    <a href="/postman/environment.json" class="btn btn-secondary" download>
+                        🔧 下载环境
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="number">150+</span>
+                <span class="label">API 接口</span>
+            </div>
+            <div class="status-item">
+                <span class="number">5</span>
+                <span class="label">业务模块</span>
+            </div>
+            <div class="status-item">
+                <span class="number">99.9%</span>
+                <span class="label">服务可用性</span>
+            </div>
+            <div class="status-item">
+                <span class="number">100%</span>
+                <span class="label">文档覆盖率</span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 检查服务状态
+        async function checkServiceStatus() {
+            try {
+                const response = await fetch('/api/v1/health');
+                const status = response.ok ? '在线' : '离线';
+                console.log('API 服务状态:', status);
+            } catch (error) {
+                console.log('API 服务状态: 离线');
+            }
+        }
+        
+        // 页面加载时检查状态
+        document.addEventListener('DOMContentLoaded', checkServiceStatus);
+    </script>
+</body>
+</html>

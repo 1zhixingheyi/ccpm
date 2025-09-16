@@ -1,0 +1,235 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lianghuakaifa-v2"
+version = "2.0.0"
+description = "Advanced Quantitative Trading System with Multi-Library Fusion Architecture"
+authors = [
+    {name = "Quantitative Trading System Development Team", email = "dev@lianghua.com"}
+]
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.9"
+keywords = ["quantitative", "trading", "finance", "ai", "strategy"]
+
+# 核心依赖
+dependencies = [
+    # 异步框架和API
+    "fastapi>=0.104.1",
+    "uvicorn[standard]>=0.24.0",
+    "websockets>=12.0",
+    "httpx>=0.25.0",
+    "aiohttp>=3.9.0",
+    
+    # 数据处理和分析
+    "pandas>=2.1.0",
+    "polars>=0.19.0",  # 高性能数据处理
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    
+    # 数据库和存储
+    "asyncpg>=0.29.0",  # PostgreSQL异步驱动
+    "aiomysql>=0.2.0",  # MySQL异步驱动
+    "redis[hiredis]>=5.0.0",
+    "clickhouse-driver>=0.2.6",
+    "minio>=7.2.0",
+    "sqlalchemy[asyncio]>=2.0.0",
+    
+    # 配置管理
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.1",
+    
+    # 监控和日志
+    "structlog>=23.2.0",
+    "prometheus-client>=0.19.0",
+    "opentelemetry-api>=1.21.0",
+    "opentelemetry-sdk>=1.21.0",
+    
+    # 工具类
+    "typer[all]>=0.9.0",  # CLI工具
+    "rich>=13.7.0",  # 美化输出
+    "tenacity>=8.2.0",  # 重试机制
+    
+    # 时间处理
+    "pendulum>=2.1.2",
+    "python-dateutil>=2.8.2",
+    
+    # 加密和安全
+    "cryptography>=41.0.0",
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+]
+
+# 量化交易库依赖
+[project.optional-dependencies]
+# AKShare数据源
+akshare = [
+    "akshare>=1.12.0",
+]
+
+# Tushare数据源
+tushare = [
+    "tushare>=1.2.89",
+]
+
+# 缠中说禅技术分析
+czsc = [
+    "czsc>=0.9.46",
+]
+
+# 强化学习策略
+finrl = [
+    "finrl>=3.0.0",
+    "stable-baselines3>=2.0.0",
+    "gym>=0.21.0",
+]
+
+# VeighNa交易平台
+vnpy = [
+    "vnpy>=4.0.0",
+]
+
+# Backtrader回测框架
+backtrader = [
+    "backtrader>=1.9.78.123",
+]
+
+# QUANTAXIS量化分析
+quantaxis = [
+    "quantaxis>=1.13.0",
+]
+
+# ZVT数据平台
+zvt = [
+    "zvt>=3.0.0",
+]
+
+# 开发工具
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.12.0",
+    "black>=23.10.0",
+    "isort>=5.12.0",
+    "mypy>=1.7.0",
+    "flake8>=6.1.0",
+    "pre-commit>=3.5.0",
+    "bandit>=1.7.5",
+]
+
+# AI/ML依赖
+ai = [
+    "torch>=2.1.0",
+    "transformers>=4.35.0",
+    "scikit-learn>=1.3.0",
+    "xgboost>=2.0.0",
+    "lightgbm>=4.1.0",
+]
+
+# 性能优化
+performance = [
+    "cython>=3.0.0",
+    "numba>=0.58.0",
+    "pyarrow>=14.0.0",
+]
+
+# 所有可选依赖
+all = [
+    "lianghuakaifa-v2[akshare,tushare,czsc,finrl,vnpy,backtrader,quantaxis,zvt,dev,ai,performance]"
+]
+
+[project.urls]
+Homepage = "https://github.com/lianghua/lianghuakaifa-v2"
+Repository = "https://github.com/lianghua/lianghuakaifa-v2"
+Documentation = "https://lianghuakaifa-v2.readthedocs.io"
+Issues = "https://github.com/lianghua/lianghuakaifa-v2/issues"
+
+[project.scripts]
+lhkf = "lianghuakaifa_v2.cli:main"
+lhkf-server = "lianghuakaifa_v2.server:main"
+lhkf-worker = "lianghuakaifa_v2.worker:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lianghuakaifa_v2*"]
+exclude = ["tests*", "docs*", "scripts*"]
+
+[tool.setuptools.package-data]
+"lianghuakaifa_v2" = ["config/**/*.yaml", "config/**/*.json"]
+
+# 开发工具配置
+[tool.black]
+line-length = 88
+target-version = ['py39']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+    \.eggs
+  | \.git
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+  | rust_modules
+)/
+'''
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+known_first_party = ["lianghuakaifa_v2"]
+
+[tool.mypy]
+python_version = "3.9"
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_configs = true
+no_implicit_optional = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = [
+    "--cov=lianghuakaifa_v2",
+    "--cov-report=html",
+    "--cov-report=term-missing",
+    "--strict-markers",
+    "-ra",
+]
+asyncio_mode = "auto"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+
+[tool.coverage.run]
+source = ["lianghuakaifa_v2"]
+omit = [
+    "*/tests/*",
+    "*/migrations/*",
+    "*/venv/*",
+    "*/rust_modules/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]

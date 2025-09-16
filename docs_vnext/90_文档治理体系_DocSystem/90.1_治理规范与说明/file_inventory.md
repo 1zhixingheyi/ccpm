@@ -1,0 +1,2037 @@
+# 文件清单与依赖关系概览
+
+总文件数: 1626
+
+## 分层统计
+- L_ADAPTER: 97
+- L_GATEWAY: 84
+- L_SERVICE: 251
+- L_STORAGE: 212
+- L_UI: 94
+- config: 20
+- deployment: 6
+- docs: 225
+- examples: 1
+- other: 421
+- scripts: 138
+- shared: 24
+- tests: 53
+
+## 位置建议（可能需要调整）
+- `CLICKHOUSE_CONFIG_STATUS_FOR_GPT5.md` -> 建议归属: config（当前: other）
+- `docker-compose.yml` -> 建议归属: config（当前: other）
+- `Dockerfile` -> 建议归属: deployment（当前: other）
+- `l_storage_verification_report.json` -> 建议归属: config（当前: other）
+- `L_STORAGE_功能验证测试.py` -> 建议归属: L_STORAGE（当前: other）
+- `L_STORAGE_综合状态验证.py` -> 建议归属: L_GATEWAY（当前: other）
+- `MinIO_配置修复工具.py` -> 建议归属: L_STORAGE（当前: other）
+- `pyproject.toml` -> 建议归属: config（当前: other）
+- `storage_health_report_20250907_192024.json` -> 建议归属: config（当前: other）
+- `__init__.py` -> 建议归属: L_STORAGE（当前: other）
+- `数据库连接诊断报告_20250909_211532.json` -> 建议归属: config（当前: other）
+- `数据库连接诊断报告_20250909_211915.json` -> 建议归属: config（当前: other）
+- `数据库连接问题诊断修复工具.py` -> 建议归属: L_STORAGE（当前: other）
+- `.claude/settings.local.json` -> 建议归属: config（当前: other）
+- `.claude/agents/agent-system-validator.py` -> 建议归属: L_SERVICE（当前: other）
+- `.claude/agents/agent-testing-suite.py` -> 建议归属: scripts（当前: other）
+- `.claude/agents/coordination-workflow.yaml` -> 建议归属: config（当前: other）
+- `.claude/agents/deployment-summary.json` -> 建议归属: config（当前: other）
+- `.claude/agents/dynamic-agent-enhancer.py` -> 建议归属: scripts（当前: other）
+- `.claude/agents/dynamic-enhancement-results.json` -> 建议归属: config（当前: other）
+- `.claude/agents/standard-coordination-workflow.yaml` -> 建议归属: config（当前: other）
+- `.claude/agents/standardized-agent-system.py` -> 建议归属: L_SERVICE（当前: other）
+- `.claude/agents/validation-results.json` -> 建议归属: config（当前: other）
+- `.github/workflows/ci.yml` -> 建议归属: config（当前: other）
+- `.roo/mcp.json` -> 建议归属: config（当前: other）
+- `ccstatusline/eslint.config.js` -> 建议归属: config（当前: other）
+- `ccstatusline/package-lock.json` -> 建议归属: config（当前: other）
+- `ccstatusline/package.json` -> 建议归属: config（当前: other）
+- `ccstatusline/tsconfig.json` -> 建议归属: config（当前: other）
+- `ccstatusline/vitest.config.ts` -> 建议归属: config（当前: other）
+- `ccstatusline/.vscode/settings.json` -> 建议归属: config（当前: other）
+- `ccstatusline/scripts/payload.example.json` -> 建议归属: config（当前: other）
+- `ccstatusline/src/types/PowerlineConfig.ts` -> 建议归属: config（当前: other）
+- `ccstatusline/src/utils/config.ts` -> 建议归属: config（当前: other）
+- `claude_workspace/DISCARDED_SOLUTIONS_DB.yaml` -> 建议归属: config（当前: other）
+- `claude_workspace/MULTI_CLAUDE_COORDINATION.yaml` -> 建议归属: config（当前: other）
+- `claude_workspace/PROBLEM_SOLUTIONS_DB.yaml` -> 建议归属: config（当前: other）
+- `claude_workspace/PROJECT_FILES_REGISTRY.yaml` -> 建议归属: config（当前: other）
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_121322.json` -> 建议归属: config（当前: other）
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_123621.json` -> 建议归属: config（当前: other）
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_123949.json` -> 建议归属: config（当前: other）
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_124020.json` -> 建议归属: config（当前: other）
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_124818.json` -> 建议归属: config（当前: other）
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_124852.json` -> 建议归属: config（当前: other）
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_125427.json` -> 建议归属: config（当前: other）
+- `claude_workspace/scripts/claude_workspace_query.py` -> 建议归属: L_STORAGE（当前: other）
+- `claude_workspace/scripts/file_tracking_automator.py` -> 建议归属: L_SERVICE（当前: other）
+- `Claude文档体系/_以模块为对象的内容组织原则.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/_模块开发指南体系设计.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/_模块指南与现有体系边界定义.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/00_文档导航/01_文档地图.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/00_文档导航/02_项目架构概述.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/00_文档导航/03_常见场景快速定位.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/00_文档导航/04_Claude使用提示.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/00_文档导航/05_Claude智能选择指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/00_文档导航/_编写指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/01_每日高频/01_1_快速启动命令.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/01_每日高频/01_关键命令速查.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/01_每日高频/02_统一配置管理.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/01_每日高频/03_五层架构定位.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/01_每日高频/04_问题诊断路径.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/01_每日高频/05_代码变更影响.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/01_每日高频/06_质量检查清单.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/01_每日高频/_编写指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/01_每日高频/_重新规划方案.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/02_量化业务专业/01_量化库集成开发.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/02_量化业务专业/02_策略开发流程.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/02_量化业务专业/03_回测验证标准.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/02_量化业务专业/04_风险控制实施.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/02_量化业务专业/05_数据源集成指导.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/02_量化业务专业/06_四层存储策略.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/02_量化业务专业/_编写指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/03_开发工具链/01_DRY理念应用.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/03_开发工具链/02_测试策略指导.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/03_开发工具链/03_调试工具使用.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/03_开发工具链/04_性能优化指导.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/03_开发工具链/05_安全合规检查.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/03_开发工具链/_编写指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/04_协作管理/01_并行开发快速启动.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/04_协作管理/02_Claude协作规范.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/04_协作管理/03_Claude工作流执行引导系统_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/04_协作管理/03_任务状态管理.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/04_协作管理/04_Claude工作流自动执行示例演示_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/04_协作管理/04_问题记录追踪.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/04_协作管理/05_文档维护流程.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/04_协作管理/06_版本发布流程.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/04_协作管理/_编写指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/05_参考手册/01_数据库配置参考.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/05_参考手册/02_配置参数大全.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/05_参考手册/03_完整API参考.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/05_参考手册/04_故障排查手册.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/05_参考手册/05_依赖库使用手册.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/05_参考手册/06_量化交易术语.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/05_参考手册/_编写指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/06_模块开发指南/01_L_UI开发指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/06_模块开发指南/02_L_GATEWAY开发指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/06_模块开发指南/03_L_SERVICE开发指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/06_模块开发指南/04_L_ADAPTER开发指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/06_模块开发指南/05_L_STORAGE开发指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/06_模块开发指南/06_数据下载器开发指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/06_模块开发指南/_编写指南.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/00_工作流设计元框架_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/01_工作流设计元工作流_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/02_文档整理工作流_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/03_模块重构工作流_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/04_新模块开发全生命周期工作流_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/05_三目录整合迁移详细计划_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/06_数据库启动与健康监控工作流_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/07_量化数据获取与存储路由工作流_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/08_风险控制与紧急处理工作流_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/09_量化策略回测与验证工作流_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/10_系统监控与告警工作流_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/11_工作流冲突快速处理指南_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/11_系统部署与环境切换工作流_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/12_自动化测试与质量保证工作流_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/13_数据备份与灾难恢复工作流_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/14_工作流程体系总索引与使用指南_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/07_工作流程体系/15_数据下载模块功能验证工作流_v1.0.yaml` -> 建议归属: config（当前: other）
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/完整详细数据源API接口清单_v6.0.json` -> 建议归属: config（当前: other）
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/akshare数据接口/akshare_apis_from_docs.json` -> 建议归属: config（当前: other）
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/akshare数据接口/AKShare_LLM_Reference.json` -> 建议归属: config（当前: other）
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/tushare数据接口/interface_index.json` -> 建议归属: config（当前: other）
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/tushare数据接口/tushare_apis_full.json` -> 建议归属: config（当前: other）
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/tushare数据接口/tushare_apis_summary.json` -> 建议归属: config（当前: other）
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/迅投API文档/XtQuant_Final_Reference.json` -> 建议归属: config（当前: other）
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/迅投API文档/XtQuant_Focused_Reference.json` -> 建议归属: config（当前: other）
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/迅投API文档/XtQuant_Ultimate_Reference.json` -> 建议归属: config（当前: other）
+- `L_STORAGE-codex审查/待办清单.yaml` -> 建议归属: config（当前: other）
+- `MetaGPT/llm_client.py` -> 建议归属: L_ADAPTER（当前: other）
+- `MetaGPT/run_metagpt.py` -> 建议归属: L_ADAPTER（当前: other）
+- `MetaGPT/config/metagpt.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-1-架构分析设计/ClickHouse层架构重构方案.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-1-架构分析设计/L_STORAGE_架构现状深度分析报告.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-1-架构分析设计/MinIO层架构设计方案.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-1-架构分析设计/MySQL层架构优化方案.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-1-架构分析设计/Redis层架构设计方案.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-1-架构分析设计/storage_router统一路由系统重构方案.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-1-架构分析设计/四层存储数据一致性机制设计方案.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-1-架构分析设计/扩展性架构和弹性伸缩策略设计方案.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-1-架构分析设计/架构合规验证标准和自动化检查工具方案.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-1-架构分析设计/统一四层存储配置管理方案.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-2-代码去重重构/代码减少统计报告.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-2-代码去重重构/代码减少统计报告_协作集成版.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-2-代码去重重构/重复代码检测报告.json` -> 建议归属: config（当前: other）
+- `并行协同/Claude-3-接口标准化/Claude-3接口标准化项目完整报告.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-3-接口标准化/ClickHouse层标准接口实现+测试.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-3-接口标准化/IStorageService标准接口定义.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-3-接口标准化/MinIO层标准接口实现+测试.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-3-接口标准化/MySQL层标准接口实现+验证.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-3-接口标准化/Redis层标准接口实现+性能测试.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-3-接口标准化/基于Claude-1架构设计的接口标准化纠正方案.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-3-接口标准化/异步批量操作接口增强实现.py` -> 建议归属: L_SERVICE（当前: other）
+- `并行协同/Claude-3-接口标准化/接口测试验证系统.py` -> 建议归属: L_SERVICE（当前: other）
+- `并行协同/Claude-3-接口标准化/接口版本管理系统.py` -> 建议归属: L_ADAPTER（当前: other）
+- `并行协同/Claude-3-接口标准化/接口现状分析报告.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-4-性能优化/Claude-4性能优化纠正方案.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-5-测试验证/Claude-5测试验证纠正完成报告.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-5-测试验证/L_STORAGE_VERIFICATION_SCRIPT.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-5-测试验证/L_STORAGE测试现状分析报告.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-5-测试验证/T+20分钟协调检查点报告.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-5-测试验证/测试策略和计划文档.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-5-测试验证/兼容性测试套件/test_backward_compatibility.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-5-测试验证/单元测试套件/test_data_consistency_enhanced.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-5-测试验证/单元测试套件/test_storage_interface_compliance.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-5-测试验证/单元测试套件/test_storage_router_core.py` -> 建议归属: L_GATEWAY（当前: other）
+- `并行协同/Claude-5-测试验证/性能测试套件/test_performance_regression.py` -> 建议归属: L_GATEWAY（当前: other）
+- `并行协同/Claude-5-测试验证/性能测试套件/test_realistic_performance_benchmarks.py` -> 建议归属: L_GATEWAY（当前: other）
+- `并行协同/Claude-5-测试验证/接口测试套件/test_istorage_service_v3_compliance.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-5-测试验证/数据一致性测试套件/test_data_consistency_integrity.py` -> 建议归属: L_GATEWAY（当前: other）
+- `并行协同/Claude-5-测试验证/集成测试套件/test_four_tier_storage_integration.py` -> 建议归属: L_GATEWAY（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/Claude-1架构对齐报告_claude1_alignment_20250909_155131.json` -> 建议归属: config（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/Claude-1架构对齐报告_claude1_alignment_20250909_155202.json` -> 建议归属: config（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/Claude-1架构对齐报告_claude1_alignment_20250909_155232.json` -> 建议归属: config（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/Claude-1架构对齐报告_claude1_alignment_20250909_155302.json` -> 建议归属: config（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/Claude-6工作重点纠正方案.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/Claude-6最终成果与依赖关系对齐验证报告.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/IStorage接口集成数据迁移安全框架_v2.0.py` -> 建议归属: L_SERVICE（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/分布式一致性架构集成方案.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/分布式一致性集成模块.py` -> 建议归属: L_SERVICE（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/实时监控报告.json` -> 建议归属: config（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/性能对比与优化报告.py` -> 建议归属: L_SERVICE（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/性能监控指标Claude-1架构对齐升级.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/接口集成兼容性测试套件.py` -> 建议归属: L_SERVICE（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/数据迁移安全框架.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/最终监控系统报告.json` -> 建议归属: config（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/紧急修复报告.json` -> 建议归属: config（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/紧急连接修复脚本.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/集成测试演示脚本.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/集成演示和验证.py` -> 建议归属: L_STORAGE（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/集成演示结果.json` -> 建议归属: config（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/集成验证运行脚本.py` -> 建议归属: shared（当前: other）
+- `并行协同/Claude-6-数据迁移兼容/backups/backup_demo_migration_001_20250909_001133.json` -> 建议归属: config（当前: other）
+- `并行协同/Claude-7-质量保证集成/24专家评估汇总报告.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-7-质量保证集成/Claude-7最终交付报告_协作纠正版.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-7-质量保证集成/fix_l_storage_quality.py` -> 建议归属: L_SERVICE（当前: other）
+- `并行协同/Claude-7-质量保证集成/L_STORAGE质量标准文档.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-7-质量保证集成/L_STORAGE重构完成报告.yaml` -> 建议归属: config（当前: other）
+- `并行协同/Claude-7-质量保证集成/最终质量评估报告_协作纠正版.yaml` -> 建议归属: config（当前: other）
+- `并行协同/协调同步/任务分配总表.yaml` -> 建议归属: config（当前: other）
+- `并行协同/最终整合/项目分析报告/人机协作模式演进与优化报告.yaml` -> 建议归属: config（当前: other）
+... 其余 3 条见 JSON ...
+
+## 跨层依赖（需人工评估方向是否合理）
+- `main.py`: config->config, shared->shared
+- `config/disaster_recovery/production_disaster_recovery.py`: shared->shared
+- `examples/implementation_demo.py`: scripts->scripts, shared->shared
+- `L_ADAPTER/broker_adapters/qmt_adapter/qmt_realtime_client.py`: L_SERVICE->L_SERVICE, shared->shared
+- `L_ADAPTER/broker_adapters/qmt_adapter/qmt_trading_client.py`: shared->shared
+- `L_ADAPTER/config/__init__.py`: config->config
+- `L_ADAPTER/data_adapters/enhanced_tushare_adapter.py`: L_SERVICE->L_SERVICE, L_STORAGE->L_STORAGE, config->config
+- `L_ADAPTER/data_adapters/akshare_adapter/services/market_sentiment_client.py`: shared->shared
+- `L_ADAPTER/data_adapters/akshare_adapter/services/technical_indicators_client.py`: shared->shared
+- `L_ADAPTER/data_adapters/tushare_adapter/services/margin_adapter.py`: config->config
+- `L_ADAPTER/data_adapters/tushare_adapter/services/stk_holdertrade_adapter.py`: config->config
+- `L_ADAPTER/data_adapters/tushare_adapter/services/stk_surv_adapter.py`: config->config
+- `L_ADAPTER/data_adapters/tushare_adapter/services/suspend_d_adapter.py`: config->config
+- `L_ADAPTER/data_adapters/tushare_adapter/services/top_list_adapter.py`: config->config
+- `L_ADAPTER/data_adapters/tushare_adapter/services/tushare_professional_client.py`: shared->shared
+- `L_ADAPTER/intelligent_routing/router_engine.py`: config->config
+- `L_GATEWAY/api_gateway/src/main.py`: config->config
+- `L_GATEWAY/api_gateway/src/routers/ai_trading.py`: L_SERVICE->L_SERVICE, shared->shared
+- `L_GATEWAY/api_gateway/src/routers/akshare_data.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/anns_router.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/dividend_router.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/fut_basic_router.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/fx_oanda_router.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/margin_router.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/market_data.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/phase_45_unified_trading.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/portfolio.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/risk_management.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/stk_holdertrade_router.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/stk_surv_router.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/suspend_d_router.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/top_list_router.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/tushare_professional.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/api_gateway/src/routers/yc_cb_router.py`: L_SERVICE->L_SERVICE
+- `L_GATEWAY/auth_service/src/main.py`: config->config
+- `L_GATEWAY/auth_service/src/database/connection.py`: config->config
+- `L_GATEWAY/auth_service/src/routers/auth.py`: config->config
+- `L_GATEWAY/auth_service/src/services/auth_service.py`: config->config
+- `L_GATEWAY/auth_service/src/services/jwt_service.py`: config->config
+- `L_GATEWAY/auth_service/src/services/rbac_service.py`: config->config
+- `L_GATEWAY/config/settings.py`: config->config
+- `L_GATEWAY/config/__init__.py`: config->config
+- `L_GATEWAY/load_balancer/src/routers/admin.py`: config->config
+- `L_GATEWAY/load_balancer/src/services/health_checker.py`: config->config
+- `L_GATEWAY/load_balancer/src/services/load_balancer.py`: config->config
+- `L_GATEWAY/load_balancer/src/services/service_discovery.py`: config->config
+- `L_GATEWAY/routers/enhanced_data_router.py`: L_SERVICE->L_SERVICE
+- `L_SERVICE/backtest_service/backtest_engine.py`: shared->shared
+- `L_SERVICE/compliance/compliance_manager.py`: shared->shared
+- `L_SERVICE/config/market_data_config.py`: config->config
+- `L_SERVICE/config/risk_management_config.py`: config->config
+- `L_SERVICE/config/strategy_config.py`: config->config
+- `L_SERVICE/config/__init__.py`: config->config
+- `L_SERVICE/financial_data_service/services/financial_data_service.py`: L_ADAPTER->L_ADAPTER, L_STORAGE->L_STORAGE
+- `L_SERVICE/financial_data_service/services/margin_service.py`: L_ADAPTER->L_ADAPTER, L_STORAGE->L_STORAGE
+- `L_SERVICE/financial_data_service/services/stk_holdertrade_service.py`: L_ADAPTER->L_ADAPTER, L_STORAGE->L_STORAGE
+- `L_SERVICE/financial_data_service/services/stk_surv_service.py`: L_ADAPTER->L_ADAPTER, L_STORAGE->L_STORAGE
+- `L_SERVICE/financial_data_service/services/suspend_d_service.py`: L_ADAPTER->L_ADAPTER, L_STORAGE->L_STORAGE
+- `L_SERVICE/financial_data_service/services/top_list_service.py`: L_ADAPTER->L_ADAPTER, L_STORAGE->L_STORAGE
+- `L_SERVICE/hybrid_data_service/hybrid_data_downloader.py`: L_STORAGE->L_STORAGE
+- `L_SERVICE/hybrid_data_service/unified_hybrid_downloader.py`: L_ADAPTER->L_ADAPTER
+- `L_SERVICE/market_data_service/core/enhanced_data_manager.py`: config->config
+- `L_SERVICE/market_data_service/core/enhanced_intelligent_router.py`: config->config
+- `L_SERVICE/market_data_service/engines/enhanced_tushare_engine.py`: config->config
+- `L_SERVICE/market_data_service/monitoring/enhanced_performance_monitor.py`: config->config
+- `L_SERVICE/market_data_service/quality/enhanced_quality_controller.py`: config->config
+- `L_SERVICE/market_data_service/quality/quality_monitoring_manager.py`: config->config
+- `L_SERVICE/market_data_service/services/akshare_service.py`: config->config, shared->shared
+- `L_SERVICE/market_data_service/services/high_value_analysis_engine.py`: L_ADAPTER->L_ADAPTER, config->config, shared->shared
+- `L_SERVICE/market_data_service/services/market_data_download_service.py`: config->config
+- `L_SERVICE/market_data_service/services/realtime_kline_service.py`: L_ADAPTER->L_ADAPTER, L_STORAGE->L_STORAGE
+- `L_SERVICE/market_data_service/services/tushare_professional_service.py`: L_ADAPTER->L_ADAPTER, config->config, shared->shared
+- `L_SERVICE/market_data_service/validators/data_quality_validator.py`: config->config
+- `L_SERVICE/monitoring/production_monitoring_system.py`: config->config, shared->shared
+- `L_SERVICE/orchestration/enhanced_unified_downloader.py`: L_ADAPTER->L_ADAPTER, L_STORAGE->L_STORAGE
+- `L_SERVICE/performance_optimization/cache_manager.py`: config->config
+- `L_SERVICE/portfolio_service/adapters/storage_adapter.py`: L_STORAGE->L_STORAGE
+- `L_SERVICE/risk_service/risk_attribution_engine.py`: shared->shared
+- `L_SERVICE/risk_service/risk_management_service.py`: shared->shared
+- `L_SERVICE/risk_service/var_cvar_risk_engine.py`: shared->shared
+- `L_SERVICE/risk_service/services/var_calculator.py`: config->config
+- `L_SERVICE/services/协同开发_基于rsi超买超卖信号的简化测试策略_service.py`: L_ADAPTER->L_ADAPTER, shared->shared
+- `L_SERVICE/services/协同开发_基于布林带突破的震荡市场策略_service.py`: L_ADAPTER->L_ADAPTER, shared->shared
+- `L_SERVICE/strategy_service/execution/async_execution_engine.py`: shared->shared
+- `L_SERVICE/strategy_service/execution/resource_scheduler.py`: shared->shared
+- `L_SERVICE/strategy_service/factories/strategy_factory.py`: config->config, shared->shared
+- `L_SERVICE/strategy_service/features/feature_pipeline.py`: shared->shared
+- `L_SERVICE/strategy_service/services/strategy_execution_engine.py`: L_ADAPTER->L_ADAPTER, config->config, shared->shared
+- `L_SERVICE/tests/e2e/test_complete_workflows.py`: tests->tests
+- `L_SERVICE/tests/e2e/test_system_resilience.py`: tests->tests
+- `L_SERVICE/tests/integration/test_cross_layer_integration.py`: tests->tests
+- `L_SERVICE/tests/integration/test_service_communication.py`: tests->tests
+- `L_SERVICE/tests/performance/test_performance_benchmarks.py`: tests->tests
+- `L_SERVICE/tests/performance/test_service_performance.py`: tests->tests
+- `L_SERVICE/tests/unit/config/test_discovery_config.py`: config->config
+- `L_SERVICE/tests/unit/market_data/test_market_data_service.py`: tests->tests
+- `L_SERVICE/tests/unit/orchestration/test_job_manager.py`: tests->tests
+- `L_SERVICE/tests/unit/orchestration/test_task_scheduler.py`: tests->tests
+- `L_SERVICE/tests/unit/orchestration/test_workflow_engine.py`: tests->tests
+- `L_SERVICE/tests/unit/risk/test_risk_service.py`: tests->tests
+- `L_SERVICE/tests/unit/trading/test_trading_service.py`: tests->tests
+- `L_SERVICE/trading_service/enhanced_trading_service.py`: L_ADAPTER->L_ADAPTER
+- `L_SERVICE/trading_service/unified_trading_interface.py`: L_ADAPTER->L_ADAPTER
+- `L_STORAGE/cold_storage/__init__.py`: config->config
+- `L_STORAGE/cold_storage/services/minio_service.py`: config->config
+- `L_STORAGE/config/router_config.py`: config->config
+- `L_STORAGE/cool_storage/services/market_data_storage_service.py`: config->config, shared->shared
+- `L_STORAGE/cool_storage/services/mysql_service.py`: config->config
+- `L_STORAGE/cool_storage/tests/test_basic.py`: config->config
+- `L_STORAGE/cool_storage/tests/test_mysql_service.py`: config->config
+- `L_STORAGE/cool_storage/tests/test_transaction.py`: config->config
+- `L_STORAGE/hot_storage/services/redis_service.py`: config->config
+- `L_STORAGE/hot_storage/tests/test_cache_manager.py`: config->config
+- `L_STORAGE/hot_storage/tests/test_performance.py`: config->config
+- `L_STORAGE/hot_storage/tests/test_pub_sub.py`: config->config
+- `L_STORAGE/hot_storage/tests/test_redis_service.py`: config->config
+- `L_STORAGE/managers/financial_data_storage.py`: config->config
+- `L_STORAGE/managers/unified_storage_manager.py`: shared->shared
+- `L_STORAGE/orchestration/storage_orchestration_service.py`: config->config
+- `L_STORAGE/services/database_startup_manager.py`: config->config
+- `L_STORAGE/tests/test_configuration_manager.py`: config->config, shared->shared
+- `L_STORAGE/warm_storage/services/clickhouse_service.py`: config->config
+- `L_STORAGE/warm_storage/tests/test_clickhouse_service.py`: config->config
+- `L_UI/config/__init__.py`: config->config
+- `scripts/advanced_strategy_demo.py`: L_SERVICE->L_SERVICE
+- `scripts/analyze_data_sources_status.py`: L_ADAPTER->L_ADAPTER
+- `scripts/claude_ai_optimizer.py`: config->config
+- `scripts/config_migration.py`: config->config
+- `scripts/create_extended_database_tables.py`: config->config
+- `scripts/create_market_data_tables.py`: config->config
+- `scripts/data_interface_lifecycle_debug.py`: config->config
+- `scripts/download_all_history.py`: L_SERVICE->L_SERVICE, config->config
+- `scripts/fix_data_interface_issues.py`: config->config
+- `scripts/quick_31_interfaces_debug.py`: config->config
+- `scripts/refactor_status_manager.py`: shared->shared
+- `scripts/run_fusion_validation.py`: L_SERVICE->L_SERVICE
+- `scripts/run_neo4j_integration.py`: config->config
+- `scripts/test_data_interfaces.py`: config->config
+- `scripts/test_fixed_interfaces.py`: L_SERVICE->L_SERVICE
+- `scripts/test_intelligent_routing_system.py`: config->config
+- `scripts/test_minio_connection.py`: config->config
+- `scripts/test_new_interfaces.py`: L_SERVICE->L_SERVICE, config->config
+- `scripts/verify_neo4j_data.py`: config->config
+- `scripts/verify_table_name_consistency.py`: L_SERVICE->L_SERVICE
+- `scripts/verify_unified_data_paths.py`: config->config
+- `scripts/database_startup/test_clickhouse_connection.py`: L_STORAGE->L_STORAGE, config->config
+- `scripts/database_startup/test_config.py`: config->config
+- `scripts/testing/test_live_trading_integration.py`: config->config
+- `scripts/validation/environment_config_validation.py`: L_STORAGE->L_STORAGE, config->config
+- `scripts/validation/simplified_storage_test.py`: L_STORAGE->L_STORAGE
+- `shared/connection_managers.py`: config->config
+- `tests/test_api.py`: main->L_GATEWAY
+- `tests/test_config_manager.py`: config->config
+- `tests/test_implementation_integration.py`: scripts->scripts, shared->shared
+- `tests/test_integration.py`: main->L_GATEWAY
+- `tests/test_phase45_comprehensive.py`: L_ADAPTER->L_ADAPTER, L_SERVICE->L_SERVICE
+- `tests/test_production_integration.py`: config->config, main->L_GATEWAY
+- `tests/test_risk_management_system.py`: L_SERVICE->L_SERVICE, shared->shared
+- `tests/test_协同开发_基于rsi超买超卖信号的简化测试策略_service.py`: L_SERVICE->L_SERVICE
+- `tests/test_协同开发_基于布林带突破的震荡市场策略_service.py`: L_SERVICE->L_SERVICE
+- `tests/performance/production_stress_test.py`: config->config, shared->shared
+- `tests/unit/test_execution_engine.py`: L_SERVICE->L_SERVICE, shared->shared
+- `tests/unit/test_strategy_factory.py`: L_SERVICE->L_SERVICE, shared->shared
+- `并行协同/Claude-3-接口标准化/ClickHouse层标准接口实现+测试.py`: config->config
+- `并行协同/Claude-3-接口标准化/MinIO层标准接口实现+测试.py`: config->config
+- `并行协同/Claude-3-接口标准化/MySQL层标准接口实现+验证.py`: config->config
+- `并行协同/Claude-3-接口标准化/Redis层标准接口实现+性能测试.py`: config->config
+- `并行协同/Claude-5-测试验证/L_STORAGE_VERIFICATION_SCRIPT.py`: config->config
+- `并行协同/Claude-5-测试验证/兼容性测试套件/test_backward_compatibility.py`: L_STORAGE->L_STORAGE, config->config
+- `并行协同/Claude-5-测试验证/单元测试套件/test_data_consistency_enhanced.py`: L_STORAGE->L_STORAGE
+- `并行协同/Claude-5-测试验证/单元测试套件/test_storage_interface_compliance.py`: L_STORAGE->L_STORAGE
+- `并行协同/Claude-5-测试验证/单元测试套件/test_storage_router_core.py`: L_STORAGE->L_STORAGE
+- `并行协同/Claude-5-测试验证/性能测试套件/test_performance_regression.py`: L_STORAGE->L_STORAGE
+- `并行协同/Claude-5-测试验证/性能测试套件/test_realistic_performance_benchmarks.py`: L_STORAGE->L_STORAGE
+- `并行协同/Claude-5-测试验证/接口测试套件/test_istorage_service_v3_compliance.py`: L_STORAGE->L_STORAGE
+- `并行协同/Claude-5-测试验证/数据一致性测试套件/test_data_consistency_integrity.py`: L_STORAGE->L_STORAGE
+- `并行协同/Claude-5-测试验证/集成测试套件/test_four_tier_storage_integration.py`: L_STORAGE->L_STORAGE, config->config
+- `并行协同/Claude-6-数据迁移兼容/性能兼容性验证器.py`: L_STORAGE->L_STORAGE
+- `并行协同/Claude-6-数据迁移兼容/集成验证运行脚本.py`: L_STORAGE->L_STORAGE
+
+## 文件列表（按分层）
+### L_ADAPTER
+- `L_ADAPTER/MODULE_COMPLETENESS_REPORT.md` | md | LOC 121 | L_ADAPTER 模块完整性检查报告 # 📋 检查时间
+- `L_ADAPTER/MODULE_REFACTOR_GUIDE.yaml` | yaml | LOC 1572 | 🔌 适配器层 (L_ADAPTER) 重构指南 v2.0 # 📋 模块概览
+- `L_ADAPTER/README.md` | md | LOC 223 | L_ADAPTER - 适配器层 # 📋 模块概述
+- `L_ADAPTER/__init__.py` | python | LOC 305 | 🔧 ADAPTER适配器层 - 第三方量化库统一适配服务
+- `L_ADAPTER/backtest_adapters/__init__.py` | python | LOC 20 | File Version: v1.0
+- `L_ADAPTER/backtest_adapters/backtrader_adapter/backtrader_adapter.py` | python | LOC 735 | File Version: v1.0
+- `L_ADAPTER/backtest_adapters/backtrader_adapter/services/backtrader_engine.py` | python | LOC 463 | File Version: v1.0
+- `L_ADAPTER/backtest_adapters/quantaxis_adapter/services/quantaxis_engine.py` | python | LOC 405 | File Version: v1.0
+- `L_ADAPTER/base/__init__.py` | python | LOC 52 | File Version: v1.0
+- `L_ADAPTER/base/exceptions/__init__.py` | python | LOC 44 | File Version: v1.0
+- `L_ADAPTER/base/exceptions/adapter_exceptions.py` | python | LOC 214 | File Version: v1.0
+- `L_ADAPTER/base/exceptions/conversion_exceptions.py` | python | LOC 198 | File Version: v1.0
+- `L_ADAPTER/base/interfaces/__init__.py` | python | LOC 22 | File Version: v1.0
+- `L_ADAPTER/base/interfaces/backtest_interface.py` | python | LOC 272 | File Version: v1.0
+- `L_ADAPTER/base/interfaces/broker_interface.py` | python | LOC 306 | File Version: v1.0
+- `L_ADAPTER/base/interfaces/data_source_interface.py` | python | LOC 245 | File Version: v1.0
+- `L_ADAPTER/base/interfaces/strategy_interface.py` | python | LOC 219 | File Version: v1.0
+- `L_ADAPTER/base/interfaces/trading_interface.py` | python | LOC 302 | File Version: v1.0
+- `L_ADAPTER/base/models/__init__.py` | python | LOC 51 | File Version: v1.0
+- `L_ADAPTER/base/models/adapter_models.py` | python | LOC 167 | File Version: v1.0
+- `L_ADAPTER/base/models/data_schemas.py` | python | LOC 283 | File Version: v1.0
+- `L_ADAPTER/base/models/response_models.py` | python | LOC 145 | File Version: v1.0
+- `L_ADAPTER/base/services/__init__.py` | python | LOC 22 | File Version: v1.0
+- `L_ADAPTER/base/services/adapter_registry.py` | python | LOC 499 | File Version: v1.0
+- `L_ADAPTER/base/services/base_adapter.py` | python | LOC 441 | File Version: v1.0
+- `L_ADAPTER/base/services/health_monitor.py` | python | LOC 206 | File Version: v1.0
+- `L_ADAPTER/base/services/intelligent_adapter.py` | python | LOC 389 | 智能适配器基类
+- `L_ADAPTER/base/utils/__init__.py` | python | LOC 22 | File Version: v1.0
+- `L_ADAPTER/base/utils/data_converter.py` | python | LOC 537 | File Version: v1.0
+- `L_ADAPTER/broker_adapters/qmt_adapter/qmt_adapter.py` | python | LOC 567 | File Version: v1.0
+- `L_ADAPTER/broker_adapters/qmt_adapter/qmt_realtime_client.py` | python | LOC 627 | File Version: v1.0
+- `L_ADAPTER/broker_adapters/qmt_adapter/qmt_trading_client.py` | python | LOC 563 | QMT实盘交易客户端
+- `L_ADAPTER/broker_adapters/qmt_adapter/services/risk_controller.py` | python | LOC 737 | File Version: v1.0
+- `L_ADAPTER/config/__init__.py` | python | LOC 31 | ⚙️ L_ADAPTER层统一配置管理
+- `L_ADAPTER/data_adapters/__init__.py` | python | LOC 25 | File Version: v1.0
+- `L_ADAPTER/data_adapters/akshare_adapter/__init__.py` | python | LOC 29 | File Version: v1.0
+- `L_ADAPTER/data_adapters/akshare_adapter/akshare_market_interface.py` | python | LOC 352 | AKShare市场数据适配器
+- `L_ADAPTER/data_adapters/akshare_adapter/services/akshare_client.py` | python | LOC 473 | File Version: v1.0
+- `L_ADAPTER/data_adapters/akshare_adapter/services/market_sentiment_client.py` | python | LOC 691 | File Version: v1.0
+- `L_ADAPTER/data_adapters/akshare_adapter/services/technical_indicators_client.py` | python | LOC 355 | AKShare技术指标数据客户端
+- `L_ADAPTER/data_adapters/enhanced_tushare_adapter.py` | python | LOC 417 | 增强版Tushare数据适配器 - 完全融合原项目引擎与新项目架构
+- `L_ADAPTER/data_adapters/optimized_akshare_downloader.py` | python | LOC 427 | 优化AKShare专用下载器 - 基于验证数据优化
+- `L_ADAPTER/data_adapters/qmt_adapter/qmt_trading_interface.py` | python | LOC 250 | QMT实盘交易适配器
+- `L_ADAPTER/data_adapters/qmt_adapter/services/qmt_client.py` | python | LOC 533 | File Version: v1.0  
+- `L_ADAPTER/data_adapters/qmt_adapter/services/realtime_kline_client.py` | python | LOC 565 | File Version: v1.0
+- `L_ADAPTER/data_adapters/tushare_adapter/services/anns_adapter.py` | python | LOC 76 | !/usr/bin/env python3
+- `L_ADAPTER/data_adapters/tushare_adapter/services/dividend_adapter.py` | python | LOC 75 | !/usr/bin/env python3
+- `L_ADAPTER/data_adapters/tushare_adapter/services/financial_data_client.py` | python | LOC 280 | File Version: v1.0
+- `L_ADAPTER/data_adapters/tushare_adapter/services/fut_basic_adapter.py` | python | LOC 74 | !/usr/bin/env python3
+- `L_ADAPTER/data_adapters/tushare_adapter/services/fx_oanda_adapter.py` | python | LOC 77 | !/usr/bin/env python3
+- `L_ADAPTER/data_adapters/tushare_adapter/services/margin_adapter.py` | python | LOC 63 | 融资融券数据适配器实现
+- `L_ADAPTER/data_adapters/tushare_adapter/services/stk_holdertrade_adapter.py` | python | LOC 63 | 股东增减持适配器实现
+- `L_ADAPTER/data_adapters/tushare_adapter/services/stk_surv_adapter.py` | python | LOC 63 | 机构评级数据适配器实现
+- `L_ADAPTER/data_adapters/tushare_adapter/services/suspend_d_adapter.py` | python | LOC 63 | 停复牌信息适配器实现
+- `L_ADAPTER/data_adapters/tushare_adapter/services/top_list_adapter.py` | python | LOC 63 | 龙虎榜数据适配器实现
+- `L_ADAPTER/data_adapters/tushare_adapter/services/tushare_client.py` | python | LOC 480 | File Version: v1.0
+- `L_ADAPTER/data_adapters/tushare_adapter/services/tushare_professional_client.py` | python | LOC 558 | File Version: v1.0
+- `L_ADAPTER/data_adapters/tushare_adapter/services/yc_cb_adapter.py` | python | LOC 74 | !/usr/bin/env python3
+- `L_ADAPTER/data_adapters/tushare_adapter/tushare_financial_interface.py` | python | LOC 258 | Tushare财务数据适配器
+- `L_ADAPTER/intelligent_routing/__init__.py` | python | LOC 29 | 智能路由系统模块
+- `L_ADAPTER/intelligent_routing/failover_manager.py` | python | LOC 435 | 故障切换管理器
+- `L_ADAPTER/intelligent_routing/health_checker.py` | python | LOC 310 | 数据源健康检查器
+- `L_ADAPTER/intelligent_routing/performance_monitor.py` | python | LOC 446 | 性能监控器
+- `L_ADAPTER/intelligent_routing/router_engine.py` | python | LOC 363 | 智能数据路由引擎
+- `L_ADAPTER/pytest.ini` | ini | LOC 37 | 
+- `L_ADAPTER/strategy_adapters/__init__.py` | python | LOC 21 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/czsc_adapter/__init__.py` | python | LOC 18 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/czsc_adapter/services/czsc_engine.py` | python | LOC 125 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/finrl_adapter/__init__.py` | python | LOC 167 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/finrl_adapter/agents/__init__.py` | python | LOC 24 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/finrl_adapter/agents/a3c_agent.py` | python | LOC 354 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/finrl_adapter/agents/ddpg_agent.py` | python | LOC 288 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/finrl_adapter/agents/dqn_agent.py` | python | LOC 270 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/finrl_adapter/agents/ppo_agent.py` | python | LOC 340 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/finrl_adapter/environments/base_env.py` | python | LOC 407 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/finrl_adapter/environments/single_asset_env.py` | python | LOC 293 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/finrl_adapter/finrl_adapter.py` | python | LOC 397 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/finrl_adapter/models/feature_extractors.py` | python | LOC 402 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/finrl_adapter/models/neural_networks.py` | python | LOC 379 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/finrl_adapter/services/finrl_engine.py` | python | LOC 121 | 
+- `L_ADAPTER/strategy_adapters/vnpy_adapter/__init__.py` | python | LOC 17 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/vnpy_adapter/services/vnpy_engine.py` | python | LOC 121 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/vnpy_adapter/strategies/__init__.py` | python | LOC 32 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/vnpy_adapter/strategies/cta_strategies/dual_thrust.py` | python | LOC 312 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/vnpy_adapter/strategies/cta_strategies/turtle_strategy.py` | python | LOC 305 | File Version: v1.0
+- `L_ADAPTER/strategy_adapters/vnpy_adapter/vnpy_adapter.py` | python | LOC 384 | File Version: v1.0
+- `L_ADAPTER/tests/integration/test_data_conversion_integration.py` | python | LOC 288 | 数据转换集成测试
+- `L_ADAPTER/tests/test_adapter_layer.py` | python | LOC 220 | File Version: v1.0
+- `L_ADAPTER/trading_adapters/__init__.py` | python | LOC 21 | File Version: v1.0
+- `L_ADAPTER/trading_adapters/easytrader_adapter/__init__.py` | python | LOC 17 | File Version: v1.0
+- `L_ADAPTER/trading_adapters/easytrader_adapter/services/easytrader_client.py` | python | LOC 112 | File Version: v1.0
+- `L_ADAPTER/trading_adapters/qteasy_adapter/__init__.py` | python | LOC 17 | File Version: v1.0
+- `L_ADAPTER/trading_adapters/qteasy_adapter/services/qteasy_client.py` | python | LOC 108 | File Version: v1.0
+- `L_ADAPTER/trading_adapters/zvt_adapter/__init__.py` | python | LOC 17 | File Version: v1.0
+- `L_ADAPTER/trading_adapters/zvt_adapter/services/zvt_client.py` | python | LOC 108 | File Version: v1.0
+- `L_ADAPTER/模块分析_GPT5_2025-09-06.yaml` | yaml | LOC 187 | 
+- `L_ADAPTER/模块分析_claude.yaml` | yaml | LOC 356 | L_ADAPTER模块重构分析报告 基于L_STORAGE重构计划和模块重构工作流v1.0的5D分析法 分析日期: 2025-09-06 分析者: Claude...
+
+### L_GATEWAY
+- `L_GATEWAY/MODULE_REFACTOR_GUIDE.yaml` | yaml | LOC 1228 | 
+- `L_GATEWAY/MULTI_EXPERT_AUDIT_REPORT.md` | md | LOC 285 | !/usr/bin/env markdown -*- coding: utf-8 -*-
+- `L_GATEWAY/__init__.py` | python | LOC 273 | 🌐 GATEWAY层(网关层) - 企业级量化交易网关系统
+- `L_GATEWAY/api_gateway/configs/production.env` | env | LOC 132 | Gateway Layer 生产环境配置 Author: Claude-08 (Gateway Layer Developer) Created: 2025-0...
+- `L_GATEWAY/api_gateway/src/__init__.py` | python | LOC 96 | File: __init__.py
+- `L_GATEWAY/api_gateway/src/loadbalancer/__init__.py` | python | LOC 33 | File: __init__.py
+- `L_GATEWAY/api_gateway/src/loadbalancer/health_checker.py` | python | LOC 496 | File: health_checker.py
+- `L_GATEWAY/api_gateway/src/loadbalancer/load_balancer.py` | python | LOC 399 | File: load_balancer.py
+- `L_GATEWAY/api_gateway/src/loadbalancer/service_discovery.py` | python | LOC 471 | File: service_discovery.py
+- `L_GATEWAY/api_gateway/src/loadbalancer/upstream_manager.py` | python | LOC 478 | File: upstream_manager.py
+- `L_GATEWAY/api_gateway/src/main.py` | python | LOC 499 | File: main.py
+- `L_GATEWAY/api_gateway/src/middleware/__init__.py` | python | LOC 31 | File: __init__.py
+- `L_GATEWAY/api_gateway/src/middleware/auth.py` | python | LOC 343 | File: auth.py
+- `L_GATEWAY/api_gateway/src/middleware/circuit_breaker.py` | python | LOC 453 | File: circuit_breaker.py
+- `L_GATEWAY/api_gateway/src/middleware/cors.py` | python | LOC 137 | File: cors.py  
+- `L_GATEWAY/api_gateway/src/middleware/logging.py` | python | LOC 257 | File: logging.py
+- `L_GATEWAY/api_gateway/src/middleware/rate_limiter.py` | python | LOC 279 | File: rate_limiter.py
+- `L_GATEWAY/api_gateway/src/routers/__init__.py` | python | LOC 39 | File: __init__.py
+- `L_GATEWAY/api_gateway/src/routers/ai_trading.py` | python | LOC 410 | File: ai_trading.py
+- `L_GATEWAY/api_gateway/src/routers/akshare_data.py` | python | LOC 404 | AKShare数据API路由
+- `L_GATEWAY/api_gateway/src/routers/anns_router.py` | python | LOC 70 | 股票公告数据网关API实现
+- `L_GATEWAY/api_gateway/src/routers/auth.py` | python | LOC 311 | File: auth.py
+- `L_GATEWAY/api_gateway/src/routers/dividend_router.py` | python | LOC 70 | 分红送股数据网关API实现
+- `L_GATEWAY/api_gateway/src/routers/financial_data.py` | python | LOC 496 | File Version: v1.0
+- `L_GATEWAY/api_gateway/src/routers/fut_basic_router.py` | python | LOC 70 | 期货主力合约网关API实现
+- `L_GATEWAY/api_gateway/src/routers/fx_oanda_router.py` | python | LOC 70 | 外汇汇率网关API实现
+- `L_GATEWAY/api_gateway/src/routers/gateway_router.py` | python | LOC 434 | 
+- `L_GATEWAY/api_gateway/src/routers/margin_router.py` | python | LOC 114 | 融资融券数据网关API实现
+- `L_GATEWAY/api_gateway/src/routers/market_data.py` | python | LOC 575 | File: market_data.py
+- `L_GATEWAY/api_gateway/src/routers/phase_45_unified_trading.py` | python | LOC 576 | Phase 4-5 统一交易API路由 - QMT实时交易+高价值分析双重实施
+- `L_GATEWAY/api_gateway/src/routers/portfolio.py` | python | LOC 213 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `L_GATEWAY/api_gateway/src/routers/risk_management.py` | python | LOC 549 | File: risk_management.py
+- `L_GATEWAY/api_gateway/src/routers/stk_holdertrade_router.py` | python | LOC 114 | 股东增减持网关API实现
+- `L_GATEWAY/api_gateway/src/routers/stk_surv_router.py` | python | LOC 114 | 机构评级数据网关API实现
+- `L_GATEWAY/api_gateway/src/routers/strategy.py` | python | LOC 399 | File: strategy.py
+- `L_GATEWAY/api_gateway/src/routers/suspend_d_router.py` | python | LOC 114 | 停复牌信息网关API实现
+- `L_GATEWAY/api_gateway/src/routers/top_list_router.py` | python | LOC 114 | 龙虎榜数据网关API实现
+- `L_GATEWAY/api_gateway/src/routers/trading.py` | python | LOC 333 | File: trading.py
+- `L_GATEWAY/api_gateway/src/routers/tushare_professional.py` | python | LOC 387 | Tushare专业数据API路由
+- `L_GATEWAY/api_gateway/src/routers/yc_cb_router.py` | python | LOC 70 | 债券收益率网关API实现
+- `L_GATEWAY/api_gateway/src/services/__init__.py` | python | LOC 53 | File: __init__.py
+- `L_GATEWAY/api_gateway/src/services/health_check.py` | python | LOC 239 | File: health_check.py
+- `L_GATEWAY/api_gateway/src/services/init_status.py` | python | LOC 650 | File: init_status.py
+- `L_GATEWAY/api_gateway/src/services/metrics.py` | python | LOC 273 | File: metrics.py
+- `L_GATEWAY/api_gateway/src/services/proxy.py` | python | LOC 320 | File: proxy.py
+- `L_GATEWAY/api_gateway/src/utils/__init__.py` | python | LOC 59 | File: __init__.py
+- `L_GATEWAY/auth_service/__init__.py` | python | LOC 86 | 🔐 独立认证服务 - 量化交易系统专用认证授权服务
+- `L_GATEWAY/auth_service/src/__init__.py` | python | LOC 7 | 认证服务核心模块
+- `L_GATEWAY/auth_service/src/database/__init__.py` | python | LOC 23 | 认证服务数据库模块初始化
+- `L_GATEWAY/auth_service/src/database/connection.py` | python | LOC 260 | 数据库连接管理 - 认证服务数据库连接池
+- `L_GATEWAY/auth_service/src/main.py` | python | LOC 212 | 认证服务主入口 - 量化交易系统专用认证服务
+- `L_GATEWAY/auth_service/src/models/__init__.py` | python | LOC 31 | 认证服务数据模型模块初始化
+- `L_GATEWAY/auth_service/src/models/user.py` | python | LOC 245 | 用户数据模型 - 量化交易系统认证相关模型
+- `L_GATEWAY/auth_service/src/routers/__init__.py` | python | LOC 11 | 认证服务路由模块初始化
+- `L_GATEWAY/auth_service/src/routers/auth.py` | python | LOC 403 | 认证API路由 - 量化交易系统认证接口
+- `L_GATEWAY/auth_service/src/services/auth_service.py` | python | LOC 422 | 认证服务核心模块 - 量化交易系统专用认证逻辑
+- `L_GATEWAY/auth_service/src/services/jwt_service.py` | python | LOC 332 | JWT服务模块 - 量化交易系统专用JWT处理
+- `L_GATEWAY/auth_service/src/services/rbac_service.py` | python | LOC 522 | RBAC权限服务模块 - 量化交易系统基于角色的访问控制
+- `L_GATEWAY/config/__init__.py` | python | LOC 106 | ⚙️ L_GATEWAY层统一配置管理
+- `L_GATEWAY/config/auth_settings.py` | python | LOC 228 | 认证服务配置管理 - 量化交易系统专用
+- `L_GATEWAY/config/integration.py` | python | LOC 219 | File: integration.py
+- `L_GATEWAY/config/load_balancer_settings.py` | python | LOC 268 | 负载均衡器配置管理 - 量化交易系统负载均衡配置
+- `L_GATEWAY/config/settings.py` | python | LOC 215 | File: settings.py
+- `L_GATEWAY/load_balancer/__init__.py` | python | LOC 77 | ⚖️ AI自适应负载均衡器 - 量化交易系统智能负载均衡服务
+- `L_GATEWAY/load_balancer/main.py` | python | LOC 266 | 负载均衡器主服务入口 - 量化交易系统负载均衡服务
+- `L_GATEWAY/load_balancer/src/__init__.py` | python | LOC 7 | 负载均衡器核心模块
+- `L_GATEWAY/load_balancer/src/algorithms/__init__.py` | python | LOC 24 | 负载均衡算法库
+- `L_GATEWAY/load_balancer/src/algorithms/ai_adaptive.py` | python | LOC 486 | AI自适应负载均衡算法 - 基于FinRL智能决策的自适应负载均衡
+- `L_GATEWAY/load_balancer/src/algorithms/base.py` | python | LOC 269 | 负载均衡算法基类 - 量化交易系统负载均衡算法基础框架
+- `L_GATEWAY/load_balancer/src/algorithms/round_robin.py` | python | LOC 114 | 轮询负载均衡算法 - 基础轮询策略实现
+- `L_GATEWAY/load_balancer/src/algorithms/weighted_round_robin.py` | python | LOC 161 | 加权轮询负载均衡算法 - 基于权重的轮询策略
+- `L_GATEWAY/load_balancer/src/main.py` | python | LOC 278 | 
+- `L_GATEWAY/load_balancer/src/routers/__init__.py` | python | LOC 3 | 负载均衡器API路由模块
+- `L_GATEWAY/load_balancer/src/routers/admin.py` | python | LOC 308 | 系统管理API路由 - 负载均衡器系统管理接口
+- `L_GATEWAY/load_balancer/src/routers/health.py` | python | LOC 196 | 健康检查API路由 - 负载均衡器健康检查管理接口
+- `L_GATEWAY/load_balancer/src/routers/load_balancer.py` | python | LOC 328 | 负载均衡核心API路由 - 负载均衡服务主要接口
+- `L_GATEWAY/load_balancer/src/routers/metrics.py` | python | LOC 308 | 负载均衡器指标监控API路由 - 量化交易系统监控集成
+- `L_GATEWAY/load_balancer/src/services/health_checker.py` | python | LOC 457 | 健康检查服务 - 基于多专家决策系统和量化库优秀设计
+- `L_GATEWAY/load_balancer/src/services/load_balancer.py` | python | LOC 475 | 负载均衡器核心服务 - 基于多专家决策系统设计
+- `L_GATEWAY/load_balancer/src/services/service_discovery.py` | python | LOC 414 | 服务发现管理器 - 量化交易系统负载均衡服务发现
+- `L_GATEWAY/routers/enhanced_data_router.py` | python | LOC 721 | 增强数据接口路由
+- `L_GATEWAY/tests/integration/test_gateway_integration.py` | python | LOC 345 | 网关层集成测试
+- `L_GATEWAY/模块分析_GPT5_2025-09-06.yaml` | yaml | LOC 101 | 
+- `main.py` | python | LOC 809 | lianghuakaifa_v2主入口文件
+
+### L_SERVICE
+- `L_SERVICE/CLAUDE_06_COMPLETION_REPORT.md` | md | LOC 111 | 🏆 Claude-06 Service Layer 完成报告 # 📋 基本信息
+- `L_SERVICE/CLAUDE_06_OPT_INITIALIZATION.md` | md | LOC 162 | 🚀 Claude-06-OPT 角色启动文档 # 📋 角色基本信息
+- `L_SERVICE/CLAUDE_06_OPT_STAGE_1_REPORT.md` | md | LOC 118 | 🎯 Claude-06-OPT 第一阶段完成报告 # 📋 阶段基本信息
+- `L_SERVICE/L_SERVICE_函数级分析报告_20250905.md` | md | LOC 285 | L_SERVICE业务服务层 - 函数级颗粒度分析报告 *生成时间**: 2025-09-05 *分析方法**: 多专家系统深度解析 *专家团队**: 量化架构...
+- `L_SERVICE/L_SERVICE_重构复查报告_20250905.md` | md | LOC 362 | L_SERVICE业务服务层重构复查报告 *创建日期**: 2025-09-05 *分析基准**: L_STORAGE重构计划_20250905.md + 模块...
+- `L_SERVICE/MODULE_REFACTOR_GUIDE.yaml` | yaml | LOC 1747 | 🔧 服务层 (L_SERVICE) 重构指南 v2.0 # 📋 模块概览
+- `L_SERVICE/README.md` | md | LOC 191 | 
+- `L_SERVICE/TESTING_FRAMEWORK_IMPLEMENTATION_PLAN.md` | md | LOC 567 | Service Layer测试框架实施计划 # 📋 计划概述 *文档版本**: v1.0 *创建日期**: 2025-08-28 *状态**: 待实施 *优先级...
+- `L_SERVICE/__init__.py` | python | LOC 285 | Service Layer Package - 统一入口
+- `L_SERVICE/api/__init__.py` | python | LOC 48 | 服务层API模块初始化
+- `L_SERVICE/api/controllers/backtest_controller.py` | python | LOC 20 | 回测服务API控制器
+- `L_SERVICE/api/controllers/market_data_controller.py` | python | LOC 442 | 市场数据服务API控制器
+- `L_SERVICE/api/controllers/notification_controller.py` | python | LOC 20 | 通知服务API控制器
+- `L_SERVICE/api/controllers/portfolio_controller.py` | python | LOC 28 | 组合管理服务API控制器
+- `L_SERVICE/api/controllers/risk_controller.py` | python | LOC 390 | 风控服务API控制器
+- `L_SERVICE/api/controllers/strategy_controller.py` | python | LOC 20 | 策略服务API控制器
+- `L_SERVICE/api/controllers/trading_controller.py` | python | LOC 22 | 交易服务API控制器
+- `L_SERVICE/api/models/api_models.py` | python | LOC 207 | API通用模型定义
+- `L_SERVICE/backtest_service/__init__.py` | python | LOC 12 | Backtest Service Package
+- `L_SERVICE/backtest_service/advanced_backtest_validator.py` | python | LOC 1229 | 高级回测验证器 - Phase 4-5策略过拟合风险控制
+- `L_SERVICE/backtest_service/backtest_engine.py` | python | LOC 604 | 策略回测引擎
+- `L_SERVICE/backtest_service/models/__init__.py` | python | LOC 13 | Backtest Service Models
+- `L_SERVICE/backtest_service/models/backtest_models.py` | python | LOC 299 | Backtest Service Data Models
+- `L_SERVICE/backtest_service/services/backtest_service.py` | python | LOC 630 | Core Backtest Service Implementation
+- `L_SERVICE/base/decorators/__init__.py` | python | LOC 46 | 服务层装饰器包
+- `L_SERVICE/base/decorators/cache_decorators.py` | python | LOC 61 | 缓存装饰器模块
+- `L_SERVICE/base/decorators/circuit_breaker.py` | python | LOC 112 | 熔断器装饰器模块
+- `L_SERVICE/base/decorators/service_decorators.py` | python | LOC 360 | 服务装饰器实现
+- `L_SERVICE/base/interfaces/__init__.py` | python | LOC 21 | 服务层基础接口包
+- `L_SERVICE/base/interfaces/event_interface.py` | python | LOC 194 | 事件总线统一接口定义
+- `L_SERVICE/base/interfaces/service_interface.py` | python | LOC 234 | 量化服务统一接口定义
+- `L_SERVICE/base/interfaces/workflow_interface.py` | python | LOC 207 | 工作流接口定义
+- `L_SERVICE/base/models/__init__.py` | python | LOC 49 | 服务层基础模型包
+- `L_SERVICE/base/models/event_models.py` | python | LOC 151 | 事件数据模型
+- `L_SERVICE/base/models/service_models.py` | python | LOC 197 | 服务基础数据模型
+- `L_SERVICE/base/models/workflow_models.py` | python | LOC 199 | 工作流数据模型
+- `L_SERVICE/base/services/__init__.py` | python | LOC 19 | 服务层基础服务包
+- `L_SERVICE/base/services/base_service.py` | python | LOC 452 | 服务基类实现
+- `L_SERVICE/base/services/event_bus.py` | python | LOC 363 | 事件总线实现
+- `L_SERVICE/base/services/service_registry.py` | python | LOC 259 | 服务注册中心实现
+- `L_SERVICE/compliance/compliance_manager.py` | python | LOC 639 | 合规管理模块
+- `L_SERVICE/compliance/regulatory_compliance_checker.py` | python | LOC 581 | 监管合规检查系统 (P0级合规要求)
+- `L_SERVICE/config/__init__.py` | python | LOC 49 | ⚙️ L_SERVICE层统一配置管理
+- `L_SERVICE/config/market_data_config.py` | python | LOC 108 | 📊 市场数据服务专业配置模型
+- `L_SERVICE/config/risk_management_config.py` | python | LOC 125 | 🛡️ 风险管理服务专业配置模型
+- `L_SERVICE/config/strategy_config.py` | python | LOC 152 | 🧠 策略服务专业配置模型
+- `L_SERVICE/external_services/__init__.py` | python | LOC 25 | 外部服务集成模块
+- `L_SERVICE/external_services/metagpt_client.py` | python | LOC 289 | MetaGPT量化交易系统客户端
+- `L_SERVICE/financial_data_service/__init__.py` | python | LOC 32 | File Version: v1.0
+- `L_SERVICE/financial_data_service/interfaces/__init__.py` | python | LOC 5 | 财务数据服务接口模块初始化
+- `L_SERVICE/financial_data_service/interfaces/financial_interface.py` | python | LOC 166 | File Version: v1.0
+- `L_SERVICE/financial_data_service/models/__init__.py` | python | LOC 27 | 财务数据服务模型模块初始化
+- `L_SERVICE/financial_data_service/models/financial_models.py` | python | LOC 243 | File Version: v1.0
+- `L_SERVICE/financial_data_service/services/__init__.py` | python | LOC 5 | 财务数据服务实现模块初始化
+- `L_SERVICE/financial_data_service/services/anns_service.py` | python | LOC 112 | !/usr/bin/env python3
+- `L_SERVICE/financial_data_service/services/dividend_service.py` | python | LOC 114 | !/usr/bin/env python3
+- `L_SERVICE/financial_data_service/services/financial_data_service.py` | python | LOC 619 | File Version: v1.0
+- `L_SERVICE/financial_data_service/services/fut_basic_service.py` | python | LOC 112 | !/usr/bin/env python3
+- `L_SERVICE/financial_data_service/services/fx_oanda_service.py` | python | LOC 118 | !/usr/bin/env python3
+- `L_SERVICE/financial_data_service/services/margin_service.py` | python | LOC 114 | 融资融券数据服务实现
+- `L_SERVICE/financial_data_service/services/stk_holdertrade_service.py` | python | LOC 114 | 股东增减持服务实现
+- `L_SERVICE/financial_data_service/services/stk_surv_service.py` | python | LOC 114 | 机构评级数据服务实现
+- `L_SERVICE/financial_data_service/services/suspend_d_service.py` | python | LOC 114 | 停复牌信息服务实现
+- `L_SERVICE/financial_data_service/services/top_list_service.py` | python | LOC 114 | 龙虎榜数据服务实现
+- `L_SERVICE/financial_data_service/services/yc_cb_service.py` | python | LOC 117 | !/usr/bin/env python3
+- `L_SERVICE/hybrid_data_service/hybrid_data_downloader.py` | python | LOC 330 | 混合架构数据下载器
+- `L_SERVICE/hybrid_data_service/unified_hybrid_downloader.py` | python | LOC 602 | 统一混合架构数据下载器
+- `L_SERVICE/market_data_service/__init__.py` | python | LOC 20 | 市场数据服务模块
+- `L_SERVICE/market_data_service/cache/redis_cache.py` | python | LOC 77 | Redis缓存管理器
+- `L_SERVICE/market_data_service/core/enhanced_data_manager.py` | python | LOC 826 | 增强版数据管理器 - 融合原项目 DataManager 与五层架构
+- `L_SERVICE/market_data_service/core/enhanced_intelligent_router.py` | python | LOC 499 | 增强版智能数据路由器 - 融合原项目智能路由能力与五层架构
+- `L_SERVICE/market_data_service/engines/enhanced_engine_factory.py` | python | LOC 550 | 增强版数据源引擎工厂 - 融合原项目引擎工厂与五层架构
+- `L_SERVICE/market_data_service/engines/enhanced_tushare_engine.py` | python | LOC 507 | 增强版Tushare数据引擎 - 融合原项目TushareEngine与五层架构
+- `L_SERVICE/market_data_service/interfaces/market_data_interface.py` | python | LOC 56 | 市场数据服务接口定义
+- `L_SERVICE/market_data_service/models/__init__.py` | python | LOC 43 | 市场数据模型包
+- `L_SERVICE/market_data_service/models/market_models.py` | python | LOC 297 | 市场数据核心模型
+- `L_SERVICE/market_data_service/models/realtime_models.py` | python | LOC 166 | 实时数据模型
+- `L_SERVICE/market_data_service/models/subscription_models.py` | python | LOC 50 | 订阅数据模型
+- `L_SERVICE/market_data_service/monitoring/enhanced_performance_monitor.py` | python | LOC 1389 | File Version: v1.0
+- `L_SERVICE/market_data_service/processors/data_quality_processor.py` | python | LOC 184 | 数据质量处理器
+- `L_SERVICE/market_data_service/quality/enhanced_quality_controller.py` | python | LOC 2076 | File Version: v1.0
+- `L_SERVICE/market_data_service/quality/quality_monitoring_manager.py` | python | LOC 987 | File Version: v1.0
+- `L_SERVICE/market_data_service/services/__init__.py` | python | LOC 10 | 市场数据服务包
+- `L_SERVICE/market_data_service/services/akshare_service.py` | python | LOC 336 | AKShare市场数据服务
+- `L_SERVICE/market_data_service/services/high_value_analysis_engine.py` | python | LOC 725 | File Version: v1.0
+- `L_SERVICE/market_data_service/services/market_data_download_service.py` | python | LOC 521 | File: market_data_download_service.py
+- `L_SERVICE/market_data_service/services/market_data_service.py` | python | LOC 435 | 
+- `L_SERVICE/market_data_service/services/realtime_kline_service.py` | python | LOC 687 | File Version: v2.0
+- `L_SERVICE/market_data_service/services/tushare_professional_service.py` | python | LOC 453 | File Version: v1.0
+- `L_SERVICE/market_data_service/validators/data_quality_validator.py` | python | LOC 340 | File: data_quality_validator.py  
+- `L_SERVICE/middleware/__init__.py` | python | LOC 225 | 中间件模块统一导出接口
+- `L_SERVICE/middleware/auth_middleware.py` | python | LOC 357 | 认证中间件模块
+- `L_SERVICE/middleware/logging_middleware.py` | python | LOC 473 | 日志中间件模块
+- `L_SERVICE/middleware/rate_limit_middleware.py` | python | LOC 444 | 限流中间件模块
+- `L_SERVICE/middleware/tracing_middleware.py` | python | LOC 499 | 链路追踪中间件模块
+- `L_SERVICE/ml_strategy_service/feature_engineering_platform.py` | python | LOC 778 | 特征工程平台 - Phase 7 AI增强交易特征处理核心
+- `L_SERVICE/ml_strategy_service/intelligent_signal_fusion.py` | python | LOC 681 | 智能信号融合系统 - Phase 7 AI增强交易信号集成核心
+- `L_SERVICE/ml_strategy_service/ml_strategy_engine.py` | python | LOC 792 | 机器学习策略引擎 - Phase 7 AI增强交易核心组件
+- `L_SERVICE/monitoring/__init__.py` | python | LOC 86 | Service Layer监控模块统一导出
+- `L_SERVICE/monitoring/circuit_breaker.py` | python | LOC 375 | Service Layer熔断器
+- `L_SERVICE/monitoring/health_checker.py` | python | LOC 432 | Service Layer健康检查器
+- `L_SERVICE/monitoring/metrics_collector.py` | python | LOC 307 | Service Layer指标收集器
+- `L_SERVICE/monitoring/performance_monitor.py` | python | LOC 428 | Service Layer性能监控器
+- `L_SERVICE/monitoring/personal_alert_config.py` | python | LOC 503 | 个人实盘告警配置模块
+- `L_SERVICE/monitoring/personal_dashboard.py` | python | LOC 791 | 个人使用监控仪表板
+- `L_SERVICE/monitoring/personal_health_checker.py` | python | LOC 630 | 个人实盘健康检查简化版
+- `L_SERVICE/monitoring/personal_monitoring_launcher.py` | python | LOC 437 | 个人监控系统启动器
+- `L_SERVICE/monitoring/personal_notification_service.py` | python | LOC 539 | 个人实盘通知服务
+- `L_SERVICE/monitoring/production_monitoring_system.py` | python | LOC 1072 | 生产级运维监控系统
+- `L_SERVICE/monitoring/qmt_connection_monitor.py` | python | LOC 514 | QMT连接监控器 - Phase 4-5稳定性增强组件
+- `L_SERVICE/monitoring/service_discovery.py` | python | LOC 375 | Service Layer服务发现
+- `L_SERVICE/monitoring/trading_status_monitor.py` | python | LOC 525 | 交易执行状态监控服务
+- `L_SERVICE/notification_service/__init__.py` | python | LOC 11 | Notification Service Package
+- `L_SERVICE/notification_service/models/notification_models.py` | python | LOC 182 | Notification Service Data Models
+- `L_SERVICE/notification_service/services/notification_service.py` | python | LOC 496 | Core Notification Service Implementation
+- `L_SERVICE/orchestration/__init__.py` | python | LOC 157 | 服务编排模块统一导出接口
+- `L_SERVICE/orchestration/enhanced_unified_downloader.py` | python | LOC 439 | 增强统一数据下载器 - 基于多专家系统决策实施
+- `L_SERVICE/orchestration/job_manager.py` | python | LOC 574 | 作业管理器模块
+- `L_SERVICE/orchestration/orchestration_service.py` | python | LOC 573 | 编排服务模块
+- `L_SERVICE/orchestration/task_scheduler.py` | python | LOC 525 | 任务调度器模块
+- `L_SERVICE/orchestration/workflow_engine.py` | python | LOC 451 | 工作流引擎实现
+- `L_SERVICE/performance_optimization/cache_manager.py` | python | LOC 490 | 缓存管理器 - Phase 4-5性能优化组件
+- `L_SERVICE/portfolio_service/__init__.py` | python | LOC 8 | 组合服务包
+- `L_SERVICE/portfolio_service/adapters/__init__.py` | python | LOC 12 | Portfolio Service Adapters
+- `L_SERVICE/portfolio_service/adapters/storage_adapter.py` | python | LOC 262 | 组合服务存储适配器
+- `L_SERVICE/portfolio_service/analyzers/basic_analyzer.py` | python | LOC 194 | 基础绩效分析器
+- `L_SERVICE/portfolio_service/interfaces/__init__.py` | python | LOC 22 | Portfolio Service Interfaces
+- `L_SERVICE/portfolio_service/interfaces/portfolio_interfaces.py` | python | LOC 225 | Portfolio Service Interface Definitions
+- `L_SERVICE/portfolio_service/models/portfolio_models.py` | python | LOC 412 | 组合管理数据模型
+- `L_SERVICE/portfolio_service/optimizers/__init__.py` | python | LOC 22 | Portfolio Optimization Components
+- `L_SERVICE/portfolio_service/optimizers/black_litterman_optimizer.py` | python | LOC 369 | Black-Litterman Model Optimizer Implementation
+- `L_SERVICE/portfolio_service/optimizers/mean_variance_optimizer.py` | python | LOC 344 | Mean Variance Optimizer Implementation
+- `L_SERVICE/portfolio_service/optimizers/performance_analyzer.py` | python | LOC 328 | Performance Analysis Implementation
+- `L_SERVICE/portfolio_service/optimizers/position_manager.py` | python | LOC 376 | Position Manager Implementation
+- `L_SERVICE/portfolio_service/optimizers/rebalancer.py` | python | LOC 364 | Portfolio Rebalancer Implementation
+- `L_SERVICE/portfolio_service/optimizers/risk_attributor.py` | python | LOC 440 | Risk Attribution Analysis Implementation
+- `L_SERVICE/portfolio_service/optimizers/risk_parity_optimizer.py` | python | LOC 359 | Risk Parity Optimizer Implementation
+- `L_SERVICE/portfolio_service/optimizers/simple_optimizer.py` | python | LOC 170 | 简单资产配置优化器
+- `L_SERVICE/portfolio_service/services/portfolio_service.py` | python | LOC 807 | 组合管理服务核心实现
+- `L_SERVICE/risk_management/emergency_response_system.py` | python | LOC 636 | 应急预案和风险控制系统
+- `L_SERVICE/risk_management/safety_control_system.py` | python | LOC 369 | 实盘模拟测试安全控制系统 (P0级安全要求)
+- `L_SERVICE/risk_service/__init__.py` | python | LOC 138 | 风险管理系统(RMS)模块 - 企业级风险控制核心
+- `L_SERVICE/risk_service/advanced_risk_control_system.py` | python | LOC 451 | 高级风险控制系统 - Phase 4-5 QMT实时交易+高价值分析双重实施
+- `L_SERVICE/risk_service/calculators/__init__.py` | python | LOC 22 | 风险计算器模块
+- `L_SERVICE/risk_service/calculators/correlation_calculator.py` | python | LOC 578 | 相关性计算器
+- `L_SERVICE/risk_service/calculators/cvar_calculator.py` | python | LOC 484 | CVaR计算器
+- `L_SERVICE/risk_service/calculators/drawdown_calculator.py` | python | LOC 589 | 最大回撤计算器
+- `L_SERVICE/risk_service/calculators/var_calculator.py` | python | LOC 544 | VaR计算器增强版
+- `L_SERVICE/risk_service/calculators/volatility_calculator.py` | python | LOC 515 | 波动率计算器
+- `L_SERVICE/risk_service/interfaces/__init__.py` | python | LOC 11 | 风险管理服务接口定义
+- `L_SERVICE/risk_service/interfaces/alert_interface.py` | python | LOC 159 | 风险告警服务接口定义
+- `L_SERVICE/risk_service/interfaces/risk_interface.py` | python | LOC 167 | 风险管理服务统一接口定义
+- `L_SERVICE/risk_service/models/__init__.py` | python | LOC 37 | 风险管理数据模型
+- `L_SERVICE/risk_service/models/limit_models.py` | python | LOC 309 | 风险限额管理数据模型
+- `L_SERVICE/risk_service/models/risk_models.py` | python | LOC 266 | 风险管理核心数据模型
+- `L_SERVICE/risk_service/models/scenario_models.py` | python | LOC 572 | 压力测试情景模型(Scenario Models) - 监管合规风险情景
+- `L_SERVICE/risk_service/risk_attribution_engine.py` | python | LOC 687 | 风险归因分析引擎
+- `L_SERVICE/risk_service/risk_management_service.py` | python | LOC 539 | 风险管理服务统一接口
+- `L_SERVICE/risk_service/services/__init__.py` | python | LOC 23 | 风险管理服务实现
+- `L_SERVICE/risk_service/services/alert_manager.py` | python | LOC 561 | 风险告警管理服务
+- `L_SERVICE/risk_service/services/circuit_breaker.py` | python | LOC 575 | 风险熔断器
+- `L_SERVICE/risk_service/services/intelligent_alert_system.py` | python | LOC 722 | 智能预警系统
+- `L_SERVICE/risk_service/services/live_trading_service.py` | python | LOC 218 | 实盘交易核心服务
+- `L_SERVICE/risk_service/services/personal_risk_manager.py` | python | LOC 431 | 个人实盘风控管理器
+- `L_SERVICE/risk_service/services/personal_stop_loss_service.py` | python | LOC 541 | 个人止损止盈服务
+- `L_SERVICE/risk_service/services/post_trade_risk.py` | python | LOC 407 | 事后风险分析服务(Post-Trade Risk Service) - 三层风控体系完善
+- `L_SERVICE/risk_service/services/pre_trade_risk.py` | python | LOC 940 | 事前风险控制服务
+- `L_SERVICE/risk_service/services/realtime_monitor_coordinator.py` | python | LOC 705 | 实时监控协调器
+- `L_SERVICE/risk_service/services/realtime_risk.py` | python | LOC 532 | 实时风险监控服务
+- `L_SERVICE/risk_service/services/risk_metrics_engine.py` | python | LOC 634 | 风险指标计算引擎
+- `L_SERVICE/risk_service/services/risk_service.py` | python | LOC 811 | 风险管理核心服务
+- `L_SERVICE/risk_service/services/var_calculator.py` | python | LOC 743 | 风险价值(VaR)计算引擎
+- `L_SERVICE/risk_service/var_cvar_risk_engine.py` | python | LOC 710 | VaR/CVaR风险测量引擎
+- `L_SERVICE/services/协同开发_基于rsi超买超卖信号的简化测试策略_service.py` | python | LOC 212 | @File: 协同开发_基于rsi超买超卖信号的简化测试策略_service.py
+- `L_SERVICE/services/协同开发_基于布林带突破的震荡市场策略_service.py` | python | LOC 111 | @File: 协同开发_基于布林带突破的震荡市场策略_service.py
+- `L_SERVICE/services/协同开发_基于缠论的牛市第二波上涨阶段的策略、基于_service.py` | python | LOC 111 | !/usr/bin/env python -*- coding: utf-8 -*-
+- `L_SERVICE/strategy_service/__init__.py` | python | LOC 19 | 策略服务包
+- `L_SERVICE/strategy_service/engines/base_strategy_engine.py` | python | LOC 339 | 基础策略引擎实现
+- `L_SERVICE/strategy_service/execution/async_execution_engine.py` | python | LOC 329 | 异步并发策略执行引擎
+- `L_SERVICE/strategy_service/execution/resource_scheduler.py` | python | LOC 495 | 智能资源调度系统
+- `L_SERVICE/strategy_service/factories/strategy_factory.py` | python | LOC 565 | 策略工厂模式 - 生产级策略创建和管理核心
+- `L_SERVICE/strategy_service/features/feature_pipeline.py` | python | LOC 554 | 特征工程管道系统
+- `L_SERVICE/strategy_service/graph/__init__.py` | python | LOC 33 | 策略知识图谱模块
+- `L_SERVICE/strategy_service/graph/claude_strategy_interface.py` | python | LOC 122 | Claude策略知识图谱接口
+- `L_SERVICE/strategy_service/graph/fallback_strategy_graph.py` | python | LOC 431 | 文件系统策略知识图谱
+- `L_SERVICE/strategy_service/graph/neo4j_strategy_model.py` | python | LOC 329 | Neo4j策略知识图谱模型
+- `L_SERVICE/strategy_service/graph/strategy_graph_data/indicators.json` | json | LOC 30 | 
+- `L_SERVICE/strategy_service/graph/strategy_graph_data/markets.json` | json | LOC 35 | 
+- `L_SERVICE/strategy_service/graph/strategy_graph_data/relationships.json` | json | LOC 92 | 
+- `L_SERVICE/strategy_service/graph/strategy_graph_data/strategies.json` | json | LOC 66 | 
+- `L_SERVICE/strategy_service/interfaces/strategy_interface.py` | python | LOC 87 | 策略服务接口定义
+- `L_SERVICE/strategy_service/models/strategy_models.py` | python | LOC 196 | 策略数据模型
+- `L_SERVICE/strategy_service/optimizers/parameter_optimizer.py` | python | LOC 475 | 策略参数优化器
+- `L_SERVICE/strategy_service/processors/signal_processor.py` | python | LOC 192 | 信号处理器实现
+- `L_SERVICE/strategy_service/services/strategy_execution_engine.py` | python | LOC 706 | File Version: v1.0
+- `L_SERVICE/strategy_service/services/strategy_service.py` | python | LOC 474 | 策略服务核心实现
+- `L_SERVICE/technical_indicators/__init__.py` | python | LOC 0 | Technical Indicators Service Module
+- `L_SERVICE/technical_indicators/ma_ema_calculator.py` | python | LOC 281 | MA/EMA技术指标计算模块
+- `L_SERVICE/tests/.coveragerc` | binary | LOC 90 | Service Layer 代码覆盖率配置 版本: v1.0 创建: 2025-08-28 作者: Claude-06 (Service Layer Devel...
+- `L_SERVICE/tests/conftest.py` | python | LOC 438 | Service Layer测试配置
+- `L_SERVICE/tests/continuous_quality_monitor.py` | python | LOC 671 | 持续质量监控系统
+- `L_SERVICE/tests/e2e/test_complete_workflows.py` | python | LOC 1027 | Service Layer 端到端测试
+- `L_SERVICE/tests/e2e/test_fusion_system_e2e.py` | python | LOC 448 | 融合系统端到端测试
+- `L_SERVICE/tests/e2e/test_system_resilience.py` | python | LOC 596 | 系统韧性端到端测试
+- `L_SERVICE/tests/framework_validation_report.md` | md | LOC 66 | Service Layer 测试框架验证报告 *报告生成时间**: 2025-08-29 02:48:42 *验证器版本**: v1.0 *Claude-06角...
+- `L_SERVICE/tests/integration/__init__.py` | python | LOC 43 | 集成测试包
+- `L_SERVICE/tests/integration/test_api_endpoints_integration.py` | python | LOC 276 | 服务层API端点集成测试
+- `L_SERVICE/tests/integration/test_cross_layer_integration.py` | python | LOC 461 | 跨层集成测试
+- `L_SERVICE/tests/integration/test_fusion_system_integration.py` | python | LOC 303 | 融合系统集成测试
+- `L_SERVICE/tests/integration/test_middleware_integration.py` | python | LOC 334 | 中间件栈基础集成测试套件
+- `L_SERVICE/tests/integration/test_orchestration_e2e.py` | python | LOC 475 | 编排系统端到端基础测试套件
+- `L_SERVICE/tests/integration/test_service_communication.py` | python | LOC 611 | Service Layer 服务间通信集成测试
+- `L_SERVICE/tests/junit_integration.xml` | xml | LOC 9 | 
+- `L_SERVICE/tests/junit_unit.xml` | xml | LOC 25 | 
+- `L_SERVICE/tests/performance/__init__.py` | python | LOC 54 | 性能测试包
+- `L_SERVICE/tests/performance/test_five_layer_integration.py` | python | LOC 537 | 五层架构集成性能测试套件
+- `L_SERVICE/tests/performance/test_fusion_system_performance.py` | python | LOC 380 | 融合系统性能验证测试
+- `L_SERVICE/tests/performance/test_performance_benchmarks.py` | python | LOC 783 | Service Layer 性能基准测试
+- `L_SERVICE/tests/performance/test_service_performance.py` | python | LOC 663 | Service Layer 性能测试
+- `L_SERVICE/tests/pytest.ini` | ini | LOC 52 | 
+- `L_SERVICE/tests/run_tests.py` | python | LOC 476 | Service Layer测试运行脚本
+- `L_SERVICE/tests/test_basic_imports.py` | python | LOC 213 | 基础导入测试
+- `L_SERVICE/tests/test_fusion_validation_suite.py` | python | LOC 666 | 融合系统验证测试套件
+- `L_SERVICE/tests/unit/config/__init__.py` | python | LOC 31 | 配置模块单元测试包
+- `L_SERVICE/tests/unit/config/test_discovery_config.py` | python | LOC 553 | 服务发现配置模块基础测试套件
+- `L_SERVICE/tests/unit/market_data/test_market_data_service.py` | python | LOC 517 | MarketDataService 单元测试
+- `L_SERVICE/tests/unit/middleware/__init__.py` | python | LOC 39 | 中间件单元测试包
+- `L_SERVICE/tests/unit/middleware/test_auth_middleware.py` | python | LOC 509 | 认证中间件企业级测试套件
+- `L_SERVICE/tests/unit/middleware/test_logging_middleware.py` | python | LOC 618 | 日志中间件企业级测试套件
+- `L_SERVICE/tests/unit/middleware/test_rate_limit_middleware.py` | python | LOC 745 | 限流中间件企业级测试套件
+- `L_SERVICE/tests/unit/middleware/test_tracing_middleware.py` | python | LOC 372 | 链路追踪中间件基础测试套件
+- `L_SERVICE/tests/unit/orchestration/test_job_manager.py` | python | LOC 563 | 作业管理器单元测试
+- `L_SERVICE/tests/unit/orchestration/test_orchestration_service.py` | python | LOC 471 | 编排服务综合测试套件
+- `L_SERVICE/tests/unit/orchestration/test_task_scheduler.py` | python | LOC 499 | 任务调度器单元测试
+- `L_SERVICE/tests/unit/orchestration/test_workflow_engine.py` | python | LOC 468 | 工作流引擎单元测试
+- `L_SERVICE/tests/unit/risk/test_risk_service.py` | python | LOC 550 | RiskService 单元测试
+- `L_SERVICE/tests/unit/trading/test_trading_service.py` | python | LOC 529 | TradingService 单元测试
+- `L_SERVICE/tests/utils/mock_services.py` | python | LOC 556 | Mock服务管理器
+- `L_SERVICE/tests/utils/test_helpers.py` | python | LOC 461 | 测试辅助工具
+- `L_SERVICE/tests/validate_test_framework.py` | python | LOC 567 | 测试框架验证脚本
+- `L_SERVICE/trading_service/__init__.py` | python | LOC 12 | Trading Service Package
+- `L_SERVICE/trading_service/enhanced_trading_service.py` | python | LOC 453 | 增强交易服务层
+- `L_SERVICE/trading_service/interfaces/__init__.py` | python | LOC 20 | Trading Service Interfaces
+- `L_SERVICE/trading_service/interfaces/trading_interfaces.py` | python | LOC 191 | Trading Service Interface Definitions
+- `L_SERVICE/trading_service/models/__init__.py` | python | LOC 13 | Trading Service Models
+- `L_SERVICE/trading_service/models/trading_models.py` | python | LOC 344 | Trading Service Data Models
+- `L_SERVICE/trading_service/services/__init__.py` | python | LOC 18 | Trading Service Core Services
+- `L_SERVICE/trading_service/services/trading_service.py` | python | LOC 545 | Core Trading Service Implementation
+- `L_SERVICE/trading_service/unified_trading_interface.py` | python | LOC 441 | 统一交易接口 - Phase 4-5 QMT实时交易+高价值分析双重实施
+- `L_SERVICE/模块分析_GPT5_2025-09-06.yaml` | yaml | LOC 115 | 
+- `L_SERVICE/模块分析_claude.yaml` | yaml | LOC 435 | 🔧 L_SERVICE 模块分析报告 - Claude 深度分析 ===============================================...
+
+### L_STORAGE
+- `L_STORAGE/AI友好架构重构_编排职责澄清.md` | md | LOC 181 | 🤖 AI友好架构重构：编排职责澄清 # 📊 问题分析 ## 🔍 发现的职责重叠
+- `L_STORAGE/DEVELOPMENT_PATTERNS_GUIDE.md` | md | LOC 784 | 🚨 存储层开发范式指南 v1.0
+- `L_STORAGE/FINAL_PERFORMANCE_VERIFICATION_SUMMARY.md` | md | LOC 184 | 🏆 L_STORAGE四层存储完整性能验证总结报告 # 📋 执行概述 *验证日期**: 2025年9月9日 *执行人员**: Senior Developer ...
+- `L_STORAGE/GPT_vs_Claude_重构对比分析.md` | md | LOC 79 | ChatGPT vs Claude L_STORAGE重构对比分析 # 🎯 问题识别对比
+- `L_STORAGE/L_STORAGE_Performance_Verification_Report.md` | md | LOC 128 | L_STORAGE四层存储完整性能验证报告 # 📋 执行概述 *验证时间**: 2025-09-09 *测试负责人**: Senior Developer *验...
+- `L_STORAGE/L_STORAGE_performance_report_20250909_112247.json` | json | LOC 206 | 
+- `L_STORAGE/L_STORAGE_performance_report_20250909_175513.json` | json | LOC 206 | 
+- `L_STORAGE/L_STORAGE_performance_summary_20250909_112247.txt` | txt | LOC 36 | 
+- `L_STORAGE/L_STORAGE_performance_summary_20250909_175513.txt` | txt | LOC 36 | 
+- `L_STORAGE/L_STORAGE_real_test_report_20250909_112441.json` | json | LOC 91 | 
+- `L_STORAGE/L_STORAGE_real_test_report_20250909_175329.json` | json | LOC 69 | 
+- `L_STORAGE/L_STORAGE_real_test_summary_20250909_112441.txt` | txt | LOC 23 | 
+- `L_STORAGE/L_STORAGE_real_test_summary_20250909_175329.txt` | txt | LOC 21 | 
+- `L_STORAGE/L_STORAGE_重复分析报告_20250905.md` | md | LOC 238 | L_STORAGE模块重复分析报告
+- `L_STORAGE/L_STORAGE_重构计划_20250905.md` | md | LOC 203 | L_STORAGE存储层重构计划 *创建日期**: 2025-09-05 *最后更新**: 2025-09-05 16:00 *当前版本**: v1.3 (多专...
+- `L_STORAGE/L_STORAGE架构演化历史文档.md` | md | LOC 259 | L_STORAGE 架构演化历史文档 *文档类型**: 架构演化史 + 设计决策记录 *创建时间**: 2025-09-06 *维护责任**: 量化架构师 + ...
+- `L_STORAGE/MODULE_REFACTOR_GUIDE.yaml` | yaml | LOC 1703 | 🗄️ 存储层 (L_STORAGE) 重构指南 v2.0 # 📋 模块概览
+- `L_STORAGE/README.md` | md | LOC 117 | 
+- `L_STORAGE/StorageLayer_定义映射与使用指南.md` | md | LOC 68 | 
+- `L_STORAGE/StorageLayer_定义映射和使用指南.md` | md | LOC 251 | StorageLayer 定义映射和使用指南 *创建时间**: 2025-09-06 *创建依据**: 阶段二多专家评估建议 *维护责任**: 量化架构师 + ...
+- `L_STORAGE/ai_friendly_validation_script.py` | python | LOC 280 | AI友好架构改进自动化验证脚本
+- `L_STORAGE/cold_storage/__init__.py` | python | LOC 167 | 🗄️ COLD存储层(MinIO) - 企业级对象存储服务
+- `L_STORAGE/cold_storage/interfaces/__init__.py` | python | LOC 8 | COLD存储层接口定义模块
+- `L_STORAGE/cold_storage/interfaces/archive_interface.py` | python | LOC 288 | File Version: v1.0
+- `L_STORAGE/cold_storage/interfaces/object_interface.py` | python | LOC 45 | COLD存储层对象存储接口定义
+- `L_STORAGE/cold_storage/models/__init__.py` | python | LOC 23 | COLD存储层数据模型模块
+- `L_STORAGE/cold_storage/models/archive_schemas.py` | python | LOC 167 | File Version: v1.0
+- `L_STORAGE/cold_storage/models/object_models.py` | python | LOC 151 | File Version: v1.0
+- `L_STORAGE/cold_storage/services/__init__.py` | python | LOC 23 | COLD存储层服务模块
+- `L_STORAGE/cold_storage/services/archive_manager.py` | python | LOC 584 | File Version: v1.0
+- `L_STORAGE/cold_storage/services/intelligent_optimization.py` | python | LOC 555 | File Version: v1.0
+- `L_STORAGE/cold_storage/services/large_file_optimizer.py` | python | LOC 667 | COLD层MinIO大文件传输性能优化 (集成版)
+- `L_STORAGE/cold_storage/services/lifecycle_manager.py` | python | LOC 622 | File Version: v1.0
+- `L_STORAGE/cold_storage/services/minio_service.py` | python | LOC 449 | File Version: v1.0
+- `L_STORAGE/cold_storage/tests/__init__.py` | python | LOC 6 | COLD存储层测试模块
+- `L_STORAGE/cold_storage/tests/test_archive.py` | python | LOC 497 | File Version: v1.0
+- `L_STORAGE/cold_storage/tests/test_lifecycle.py` | python | LOC 385 | File Version: v1.0
+- `L_STORAGE/cold_storage/tests/test_minio_service.py` | python | LOC 447 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `L_STORAGE/cold_storage/utils/__init__.py` | python | LOC 23 | COLD存储层工具函数模块
+- `L_STORAGE/cold_storage/utils/compression.py` | python | LOC 623 | File Version: v1.0
+- `L_STORAGE/cold_storage/utils/minio_utils.py` | python | LOC 621 | File Version: v1.0
+- `L_STORAGE/comprehensive_performance_benchmark.py` | python | LOC 510 | L_STORAGE四层存储完整性能验证脚本
+- `L_STORAGE/config/__init__.py` | python | LOC 34 | ⚙️ 存储路由器配置管理 - 路由策略和性能配置
+- `L_STORAGE/config/router_config.py` | python | LOC 545 | ⚙️ 统一存储路由器配置管理中心 - 解决配置分散问题
+- `L_STORAGE/cool_storage/__init__.py` | python | LOC 262 | 🗄️ COOL存储层(MySQL) - 企业级结构化数据存储服务
+- `L_STORAGE/cool_storage/exceptions/__init__.py` | python | LOC 15 | MySQL存储层异常处理
+- `L_STORAGE/cool_storage/exceptions/mysql_exceptions.py` | python | LOC 29 | MySQL存储层异常处理 - 简化版
+- `L_STORAGE/cool_storage/interfaces/__init__.py` | python | LOC 23 | File: __init__.py
+- `L_STORAGE/cool_storage/interfaces/query_interface.py` | python | LOC 236 | File: query_interface.py
+- `L_STORAGE/cool_storage/models/__init__.py` | python | LOC 45 | File: __init__.py
+- `L_STORAGE/cool_storage/models/market_data_models.py` | python | LOC 358 | File: market_data_models.py
+- `L_STORAGE/cool_storage/models/mysql_models.py` | python | LOC 288 | File: mysql_models.py
+- `L_STORAGE/cool_storage/models/trade_models.py` | python | LOC 399 | File: trade_models.py
+- `L_STORAGE/cool_storage/models/user_models.py` | python | LOC 48 | 用户模型定义
+- `L_STORAGE/cool_storage/services/__init__.py` | python | LOC 23 | File: __init__.py
+- `L_STORAGE/cool_storage/services/connection_pool_optimizer.py` | python | LOC 541 | COOL层MySQL连接池和事务性能优化 (集成版)
+- `L_STORAGE/cool_storage/services/market_data_storage_service.py` | python | LOC 435 | File: market_data_storage_service.py
+- `L_STORAGE/cool_storage/services/migration_service.py` | python | LOC 67 | 数据库迁移服务
+- `L_STORAGE/cool_storage/services/mysql_service.py` | python | LOC 763 | File: mysql_service.py
+- `L_STORAGE/cool_storage/services/transaction_manager.py` | python | LOC 481 | File: transaction_manager.py
+- `L_STORAGE/cool_storage/tests/__init__.py` | python | LOC 27 | File: __init__.py
+- `L_STORAGE/cool_storage/tests/test_basic.py` | python | LOC 89 | File: test_basic.py
+- `L_STORAGE/cool_storage/tests/test_mysql_service.py` | python | LOC 467 | File: test_mysql_service.py
+- `L_STORAGE/cool_storage/tests/test_transaction.py` | python | LOC 562 | File: test_transaction.py
+- `L_STORAGE/cool_storage/utils/__init__.py` | python | LOC 42 | File: __init__.py
+- `L_STORAGE/cool_storage/utils/mysql_utils.py` | python | LOC 606 | File: mysql_utils.py
+- `L_STORAGE/cool_storage/utils/query_builder.py` | python | LOC 319 | MySQL查询构建器
+- `L_STORAGE/data_interface_manager/__init__.py` | python | LOC 7 | 数据接口管理器
+- `L_STORAGE/data_interface_manager/data_validator.py` | python | LOC 550 | 数据验证器
+- `L_STORAGE/deployment/deploy.sh` | shell | LOC 420 | !/bin/bash 四层存储架构自动化部署脚本 File Version: v1.0 Created Date: 2025-08-28 Author: Cla...
+- `L_STORAGE/deployment/docker-compose.yml` | yml | LOC 312 | 四层存储架构 Docker Compose 配置 File Version: v1.0 Created Date: 2025-08-28 Author: Cla...
+- `L_STORAGE/download_engines/__init__.py` | python | LOC 104 | 🤖 AI友好的数据下载引擎模块化架构
+- `L_STORAGE/download_engines/pipelines/standardizer.py` | python | LOC 464 | 数据标准化管道 - AI友好的数据处理组件
+- `L_STORAGE/download_engines/sources/base_adapter.py` | python | LOC 321 | 数据源基础适配器 - AI友好的统一数据源接口
+- `L_STORAGE/download_engines/unified_downloader.py` | python | LOC 393 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `L_STORAGE/download_engines/utils/retry_handler.py` | python | LOC 482 | 重试处理器 - AI友好的智能重试机制
+- `L_STORAGE/exceptions/__init__.py` | python | LOC 312 | 📊 存储层异常体系 - 统一异常处理标准
+- `L_STORAGE/exceptions/clickhouse_exceptions.py` | python | LOC 468 | 📊 ClickHouse专用异常处理体系 - ClickHouse存储层异常管理
+- `L_STORAGE/exceptions/minio_exceptions.py` | python | LOC 463 | 📊 MinIO专用异常处理体系 - MinIO存储层异常管理
+- `L_STORAGE/exceptions/mysql_exceptions.py` | python | LOC 403 | 📊 MySQL专用异常处理体系 - MySQL存储层异常管理
+- `L_STORAGE/exceptions/redis_exceptions.py` | python | LOC 309 | 📊 Redis专用异常处理体系 - Redis存储层异常管理
+- `L_STORAGE/exceptions/storage_exceptions.py` | python | LOC 485 | File Version: v1.0
+- `L_STORAGE/hot_storage/__init__.py` | python | LOC 144 | 🔥 HOT存储层(Redis) - 企业级高性能缓存服务
+- `L_STORAGE/hot_storage/interfaces/__init__.py` | python | LOC 23 | File Version: v1.0
+- `L_STORAGE/hot_storage/interfaces/realtime_interface.py` | python | LOC 257 | File Version: v1.0
+- `L_STORAGE/hot_storage/models/__init__.py` | python | LOC 39 | File Version: v1.0
+- `L_STORAGE/hot_storage/models/cache_schemas.py` | python | LOC 314 | File Version: v1.0
+- `L_STORAGE/hot_storage/models/redis_models.py` | python | LOC 241 | File Version: v1.0
+- `L_STORAGE/hot_storage/services/__init__.py` | python | LOC 37 | File Version: v1.0
+- `L_STORAGE/hot_storage/services/cache_manager.py` | python | LOC 251 | File Version: v2.0.0 - 重构使用统一工具类 (集成版)
+- `L_STORAGE/hot_storage/services/cache_manager_backup.py` | python | LOC 671 | File Version: v2.0 - 重构使用统一工具类
+- `L_STORAGE/hot_storage/services/cache_manager_refactored.py` | python | LOC 250 | File Version: v2.0 - 重构使用统一工具类
+- `L_STORAGE/hot_storage/services/performance_monitor.py` | python | LOC 397 | HOT层性能监控增强模块 (集成版)
+- `L_STORAGE/hot_storage/services/pub_sub_service.py` | python | LOC 138 | File Version: v1.0
+- `L_STORAGE/hot_storage/services/redis_service.py` | python | LOC 807 | File Version: v1.0
+- `L_STORAGE/hot_storage/tests/__init__.py` | python | LOC 34 | File Version: v1.0
+- `L_STORAGE/hot_storage/tests/test_cache_manager.py` | python | LOC 132 | File Version: v1.0
+- `L_STORAGE/hot_storage/tests/test_performance.py` | python | LOC 233 | File Version: v1.0
+- `L_STORAGE/hot_storage/tests/test_pub_sub.py` | python | LOC 251 | File Version: v1.0
+- `L_STORAGE/hot_storage/tests/test_redis_service.py` | python | LOC 435 | File Version: v1.0
+- `L_STORAGE/hot_storage/utils/__init__.py` | python | LOC 41 | File Version: v1.0
+- `L_STORAGE/hot_storage/utils/redis_utils.py` | python | LOC 802 | File Version: v1.0
+- `L_STORAGE/hot_storage/utils/serialization.py` | python | LOC 451 | File Version: v1.0
+- `L_STORAGE/interfaces/__init__.py` | python | LOC 188 | 🔌 存储层统一接口定义 - Claude-22 (统一接口专家)
+- `L_STORAGE/interfaces/compatibility_tester.py` | python | LOC 660 | File Version: v1.0
+- `L_STORAGE/interfaces/interface_utils.py` | python | LOC 557 | File Version: v1.0
+- `L_STORAGE/interfaces/storage_interface.py` | python | LOC 462 | File Version: v1.0
+- `L_STORAGE/interfaces/storage_models.py` | python | LOC 442 | File Version: v1.0
+- `L_STORAGE/interfaces/storage_types.py` | python | LOC 374 | File Version: v1.0
+- `L_STORAGE/managers/financial_data_storage.py` | python | LOC 424 | File Version: v1.0
+- `L_STORAGE/managers/qmt_kline_storage.py` | python | LOC 625 | File Version: v1.0
+- `L_STORAGE/managers/unified_storage_manager.py` | python | LOC 975 | 统一存储管理器
+- `L_STORAGE/monitoring/__init__.py` | python | LOC 253 | 📊 存储层监控体系(Monitoring System) - QUANTAXIS优化版企业级监控平台
+- `L_STORAGE/monitoring/alerting_service.py` | python | LOC 659 | 存储层监控体系 - 告警服务
+- `L_STORAGE/monitoring/health_checker.py` | python | LOC 614 | 存储层监控体系 - 健康检查器
+- `L_STORAGE/monitoring/metrics_collector.py` | python | LOC 393 | 存储层监控体系 - 指标收集器
+- `L_STORAGE/monitoring/performance_monitor.py` | python | LOC 526 | 性能监控器 - 核心监控管理器
+- `L_STORAGE/monitoring/unified_monitoring_service.py` | python | LOC 400 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `L_STORAGE/monitoring/unified_performance_monitor.py` | python | LOC 783 | 四层存储统一性能监控体系 (集成版)
+- `L_STORAGE/one_click_downloader.py` | python | LOC 152 | 🔧 one_click_downloader 兼容性包装模块
+- `L_STORAGE/orchestration/__init__.py` | python | LOC 84 | L_STORAGE.orchestration - AI友好架构的统一存储编排模块
+- `L_STORAGE/orchestration/compatibility_wrapper.py` | python | LOC 240 | 向后兼容包装器 - 确保原有代码无需修改
+- `L_STORAGE/orchestration/storage_orchestration_service.py` | python | LOC 667 | File Version: v1.0
+- `L_STORAGE/orchestration/tests/__init__.py` | python | LOC 0 | AI友好架构改进测试套件
+- `L_STORAGE/orchestration/tests/test_ai_friendly_architecture.py` | python | LOC 367 | AI友好架构改进综合测试套件
+- `L_STORAGE/performance_benchmark.py` | python | LOC 107 | L_STORAGE模块性能基准测试
+- `L_STORAGE/performance_monitoring_dashboard.py` | python | LOC 334 | L_STORAGE性能监控仪表板
+- `L_STORAGE/real_environment_performance_test.py` | python | LOC 435 | L_STORAGE真实环境性能验证脚本
+- `L_STORAGE/scripts/__init__.py` | python | LOC 95 | 存储层运维脚本模块
+- `L_STORAGE/scripts/automated_deployment.py` | python | LOC 885 | File Version: v1.0
+- `L_STORAGE/scripts/automated_monitoring.py` | python | LOC 732 | File Version: v1.0
+- `L_STORAGE/scripts/backup_data.py` | python | LOC 398 | 数据备份脚本
+- `L_STORAGE/scripts/cleanup_old_data.py` | python | LOC 593 | 数据清理脚本
+- `L_STORAGE/scripts/disaster_recovery_executor.py` | python | LOC 860 | File Version: v1.0
+- `L_STORAGE/scripts/enhanced_dr_backup_orchestrator.py` | python | LOC 682 | File Version: v1.0
+- `L_STORAGE/scripts/migrate_data.py` | python | LOC 549 | 数据迁移脚本
+- `L_STORAGE/scripts/restore_data.py` | python | LOC 411 | 数据恢复脚本
+- `L_STORAGE/scripts/setup_databases.py` | python | LOC 210 | 数据库初始化脚本
+- `L_STORAGE/security_report.json` | json | LOC 21079 | 
+- `L_STORAGE/services/__init__.py` | python | LOC 16 | 存储层服务模块
+- `L_STORAGE/services/database_startup_manager.py` | python | LOC 419 | lianghuakaifa_v2 数据库启动管理器
+- `L_STORAGE/shared/cache_utils.py` | python | LOC 331 | 统一缓存工具类 - 整合CacheManager功能，消除代码重复 (集成版)
+- `L_STORAGE/shared/connection_pool_base.py` | python | LOC 231 | 统一连接池基础类 - 消除连接池重复实现 (集成版)
+- `L_STORAGE/shared/storage_utils.py` | python | LOC 296 | 统一存储工具类 - 消除各层重复的工具函数 (集成版)
+- `L_STORAGE/storage_layer_converter.py` | python | LOC 59 | StorageLayer 类型转换工具（精简且无 BOM/保留字符）
+- `L_STORAGE/storage_router/README.md` | md | LOC 216 | 存储路由器 (Storage Router) - Claude-21 开发完成 # 🎯 项目概述
+- `L_STORAGE/storage_router/__init__.py` | python | LOC 283 | 🎯 存储路由器 - 智能存储选择和路由管理
+- `L_STORAGE/storage_router/interfaces/__init__.py` | python | LOC 69 | File Version: v1.0
+- `L_STORAGE/storage_router/interfaces/routing_interface.py` | python | LOC 241 | File Version: v1.0
+- `L_STORAGE/storage_router/models/routing_models.py` | python | LOC 174 | File Version: v1.0
+- `L_STORAGE/storage_router/models/storage_models.py` | python | LOC 280 | 存储层数据模型定义
+- `L_STORAGE/storage_router/models/strategy_models.py` | python | LOC 287 | File Version: v1.0
+- `L_STORAGE/storage_router/services/adaptive_storage_service.py` | python | LOC 390 | 存储层数据源自适应连接服务
+- `L_STORAGE/storage_router/services/coordinator_service.py` | python | LOC 348 | 🎯 存储路由器组件协调中心 - 解决组件通信断裂问题
+- `L_STORAGE/storage_router/services/health_monitor.py` | python | LOC 503 | File Version: v1.0
+- `L_STORAGE/storage_router/services/intelligent_router.py` | python | LOC 665 | 四层存储路由性能优化 (集成版)
+- `L_STORAGE/storage_router/services/strategy_engine.py` | python | LOC 525 | File Version: v1.0
+- `L_STORAGE/storage_router/strategies/__init__.py` | python | LOC 257 | File Version: v1.0
+- `L_STORAGE/storage_router/strategies/access_based_strategy.py` | python | LOC 494 | File Version: v1.0
+- `L_STORAGE/storage_router/strategies/size_based_strategy.py` | python | LOC 400 | File Version: v1.0
+- `L_STORAGE/storage_router/strategies/time_based_strategy.py` | python | LOC 336 | File Version: v1.0
+- `L_STORAGE/storage_router/tests/__init__.py` | python | LOC 11 | 🧪 存储路由器测试套件
+- `L_STORAGE/storage_router/tests/test_health_monitor.py` | python | LOC 25 | 🧪 健康监控测试
+- `L_STORAGE/storage_router/tests/test_router_service.py` | python | LOC 38 | 🧪 路由服务测试
+- `L_STORAGE/storage_router/tests/test_strategies.py` | python | LOC 21 | 🧪 路由策略测试
+- `L_STORAGE/storage_router/utils/__init__.py` | python | LOC 107 | 🛠️ 存储路由器工具函数集 - 路由辅助功能和性能监控
+- `L_STORAGE/storage_router/utils/metrics_collector.py` | python | LOC 375 | 📊 路由指标收集器 - 性能监控和分析工具
+- `L_STORAGE/storage_router/utils/routing_utils.py` | python | LOC 409 | 🎯 路由工具函数集 - 智能路由决策核心工具
+- `L_STORAGE/storage_router/utils/shared_resource_manager.py` | python | LOC 420 | 🔧 共享资源管理器 - 解决资源重复和冗余问题
+- `L_STORAGE/storage_scenario_validation_results_20250906_214108.json` | json | LOC 244 | 
+- `L_STORAGE/test_ai_friendly_monitoring.py` | python | LOC 133 | AI友好监控服务测试验证
+- `L_STORAGE/test_existing_functionality_fixed.py` | python | LOC 223 | L_STORAGE模块功能场景验证脚本 - 修复版
+- `L_STORAGE/test_storage_scenarios.py` | python | LOC 842 | L_STORAGE模块功能场景验证脚本
+- `L_STORAGE/tests/test_configuration_manager.py` | python | LOC 193 | File: test_configuration_manager.py
+- `L_STORAGE/unified_data_downloader.py` | python | LOC 143 | 🚨 统一数据下载器 - 向新模块化架构的兼容性重定向
+- `L_STORAGE/warm_storage/__init__.py` | python | LOC 235 | 📊 WARM存储层(ClickHouse) - 高性能分析数据存储服务
+- `L_STORAGE/warm_storage/interfaces/__init__.py` | python | LOC 20 | File Version: v1.0
+- `L_STORAGE/warm_storage/interfaces/analytics_interface.py` | python | LOC 321 | File Version: v1.0
+- `L_STORAGE/warm_storage/interfaces/batch_interface.py` | python | LOC 286 | File Version: v1.0
+- `L_STORAGE/warm_storage/models/__init__.py` | python | LOC 50 | File Version: v1.0
+- `L_STORAGE/warm_storage/models/aggregation_models.py` | python | LOC 343 | File Version: v1.0
+- `L_STORAGE/warm_storage/models/analytics_models.py` | python | LOC 307 | File Version: v1.0
+- `L_STORAGE/warm_storage/models/clickhouse_models.py` | python | LOC 220 | File Version: v1.0
+- `L_STORAGE/warm_storage/schemas/__init__.py` | python | LOC 22 | File Version: v1.0
+- `L_STORAGE/warm_storage/schemas/analytics_data.sql` | sql | LOC 203 | 
+- `L_STORAGE/warm_storage/schemas/market_data.sql` | sql | LOC 112 | 
+- `L_STORAGE/warm_storage/schemas/trade_data.sql` | sql | LOC 190 | 
+- `L_STORAGE/warm_storage/services/__init__.py` | python | LOC 22 | File Version: v1.0
+- `L_STORAGE/warm_storage/services/analytics_service.py` | python | LOC 690 | File Version: v1.0
+- `L_STORAGE/warm_storage/services/batch_processor.py` | python | LOC 785 | File Version: v1.0
+- `L_STORAGE/warm_storage/services/clickhouse_service.py` | python | LOC 688 | File Version: v1.0
+- `L_STORAGE/warm_storage/services/query_optimizer.py` | python | LOC 403 | WARM层ClickHouse查询性能优化 (集成版)
+- `L_STORAGE/warm_storage/tests/__init__.py` | python | LOC 19 | File Version: v1.0
+- `L_STORAGE/warm_storage/tests/test_analytics.py` | python | LOC 592 | File Version: v1.0
+- `L_STORAGE/warm_storage/tests/test_batch_processing.py` | python | LOC 1024 | File Version: v1.0
+- `L_STORAGE/warm_storage/tests/test_clickhouse_service.py` | python | LOC 582 | File Version: v1.0
+- `L_STORAGE/warm_storage/utils/__init__.py` | python | LOC 42 | File Version: v1.0
+- `L_STORAGE/warm_storage/utils/clickhouse_utils.py` | python | LOC 591 | File Version: v1.0
+- `L_STORAGE/warm_storage/utils/sql_generator.py` | python | LOC 581 | File Version: v1.0
+- `L_STORAGE/三阶段完整修复总结报告.md` | md | LOC 288 | L_STORAGE 三阶段完整修复总结报告 *项目完成时间**: 2025-09-06 *执行方法**: 基于历史分析的三阶段渐进式修复 *总体成果**: **...
+- `L_STORAGE/功能验证场景分析报告.md` | md | LOC 168 | L_STORAGE 功能验证场景分析报告 *验证时间**: 2025-09-06 *验证目的**: 基于三阶段修复成果，实际验证模块功能 *验证方法**: 分场...
+- `L_STORAGE/模块修复计划_基于历史分析.yaml` | yaml | LOC 286 | 🔧 L_STORAGE模块修复计划 - 基于完整历史分析 ===================================================...
+- `L_STORAGE/模块分析_GPT5_2025-09-06.yaml` | yaml | LOC 261 | 
+- `L_STORAGE/模块分析_claude.yaml` | yaml | LOC 615 | 🗄️ L_STORAGE 模块分析报告 - Claude 深度分析 ==============================================...
+- `L_STORAGE/模块功能验证问题与改进建议报告.md` | md | LOC 228 | L_STORAGE 模块功能验证问题与改进建议报告 *验证时间**: 2025-09-06 21:40:32 *验证方法**: 五大核心场景功能验证 *验证工具...
+- `L_STORAGE/现有功能修复方案.md` | md | LOC 220 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `L_STORAGE/穷尽式现状分析与精准修复方案.md` | md | LOC 193 | L_STORAGE 穷尽式现状分析与精准修复方案 *分析时间**: 2025-09-06 22:50 *分析方法**: 穷尽式查找 + 现有功能验证 *分析目标...
+- `L_STORAGE/阶段一函数级别验证报告.md` | md | LOC 184 | L_STORAGE 阶段一技术债务修复 - 函数级别验证报告 *验证时间**: 2025-09-06 *验证范围**: 阶段一修复的8个文件 *验证方法**: ...
+- `L_STORAGE/阶段二多专家评估报告_StorageLayer架构.md` | md | LOC 212 | StorageLayer多重定义多专家评估报告 *评估时间**: 2025-09-06 *评估对象**: StorageLayer在L_STORAGE中的多重定...
+- `L_STORAGE/阶段二接口多层设计业务价值评估.md` | md | LOC 268 | 接口多层设计业务价值多专家评估报告 *评估时间**: 2025-09-06 *评估对象**: L_STORAGE接口多层设计架构 *评估方法**: 9位专家动态...
+- `L_STORAGE/阶段二深入分析总结报告.md` | md | LOC 142 | L_STORAGE 阶段二深入分析总结报告 *阶段时间**: 2025-09-06 *评估方法**: 多专家动态选择系统 + 历史发展分析 *参与专家**: 2...
+- `L_STORAGE/阶段二编排职责分层合理性评估.md` | md | LOC 217 | 编排职责分层合理性多专家评估报告 *评估时间**: 2025-09-06 *评估对象**: L_STORAGE层编排职责分层设计 *评估方法**: 8位专家动态...
+
+### L_UI
+- `L_UI/MODULE_REFACTOR_GUIDE.yaml` | yaml | LOC 609 | 
+- `L_UI/README.md` | md | LOC 341 | 量化交易系统 - UI层前端
+- `L_UI/__init__.py` | python | LOC 337 | 🎨 UI层 (用户界面层) - 现代化量化交易前端界面
+- `L_UI/api_docs/index.html` | html | LOC 297 | 
+- `L_UI/api_docs/package.json` | json | LOC 32 | 
+- `L_UI/api_docs/public/openapi.json` | json | LOC 1137 | 🏷️ CLAUDE_WORKSPACE集成状态 状态: 🔄整理中 整理时间: 2025-09-01 14:35 整理人员: Claude-FileMarker-...
+- `L_UI/api_docs/src/components/ApiTester.css` | css | LOC 449 | API测试器样式 */
+- `L_UI/api_docs/src/components/ApiTester.tsx` | tsx | LOC 468 | * API测试器组件
+- `L_UI/api_docs/src/redoc/index.html` | html | LOC 348 | 
+- `L_UI/api_docs/src/swagger-ui/index.html` | html | LOC 261 | 
+- `L_UI/config/__init__.py` | python | LOC 27 | ⚙️ L_UI层统一配置管理
+- `L_UI/mobile_app/App.tsx` | tsx | LOC 117 | * 量化交易系统移动端主应用
+- `L_UI/mobile_app/package.json` | json | LOC 54 | 
+- `L_UI/mobile_app/src/components/MarketSummary.tsx` | tsx | LOC 315 | * 市场概况组件
+- `L_UI/mobile_app/src/components/StockListItem.tsx` | tsx | LOC 232 | * 股票列表项组件
+- `L_UI/mobile_app/src/screens/HomeScreen.tsx` | tsx | LOC 236 | * 移动端首页 - 实时行情监控
+- `L_UI/mobile_app/src/screens/TradingScreen.tsx` | tsx | LOC 509 | * 移动端交易下单页面
+- `L_UI/mobile_app/src/services/MarketDataService.ts` | ts | LOC 316 | * 市场数据服务
+- `L_UI/mobile_app/src/services/WebSocketService.ts` | ts | LOC 377 | * WebSocket实时数据服务
+- `L_UI/mobile_app/src/types/index.ts` | ts | LOC 224 | * 移动端应用TypeScript类型定义
+- `L_UI/trading_terminal/package.json` | json | LOC 57 | 
+- `L_UI/trading_terminal/src/App.tsx` | tsx | LOC 144 | * 专业量化交易终端主应用
+- `L_UI/trading_terminal/src/components/OrderBook/OrderBook.css` | css | LOC 409 | * 订单簿组件样式
+- `L_UI/trading_terminal/src/components/OrderBook/OrderBook.tsx` | tsx | LOC 272 | * 订单簿组件
+- `L_UI/trading_terminal/src/components/OrderPanel/OrderPanel.css` | css | LOC 495 | * 订单面板组件样式
+- `L_UI/trading_terminal/src/components/OrderPanel/OrderPanel.tsx` | tsx | LOC 458 | * 订单面板组件
+- `L_UI/trading_terminal/src/components/PositionPanel/PositionPanel.css` | css | LOC 543 | * 持仓面板组件样式
+- `L_UI/trading_terminal/src/components/PositionPanel/PositionPanel.tsx` | tsx | LOC 535 | * 持仓面板组件
+- `L_UI/trading_terminal/src/components/TradingView/TradingViewChart.tsx` | tsx | LOC 391 | * TradingView图表组件
+- `L_UI/trading_terminal/src/hooks/useWebSocketService.ts` | ts | LOC 490 | * WebSocket服务Hook
+- `L_UI/web_dashboard/.env.local` | local | LOC 1 | 
+- `L_UI/web_dashboard/index.html` | html | LOC 54 | 
+- `L_UI/web_dashboard/jest.config.js` | js | LOC 125 | * Jest测试配置 量化交易系统前端测试环境配置 /
+- `L_UI/web_dashboard/package-lock.json` | json | LOC 6389 | 
+- `L_UI/web_dashboard/package.json` | json | LOC 62 | 
+- `L_UI/web_dashboard/playwright.config.ts` | ts | LOC 79 | * Playwright E2E测试配置 端到端测试环境配置 /
+- `L_UI/web_dashboard/src/App.css` | css | LOC 316 | * 量化交易系统全局样式 响应式设计和主题配置 / 全局重置 */ {
+- `L_UI/web_dashboard/src/App.tsx` | tsx | LOC 52 | 
+- `L_UI/web_dashboard/src/__tests__/__mocks__/fileMock.js` | js | LOC 5 | * 静态资源模拟 用于Jest测试中模拟图片、字体等静态文件 /
+- `L_UI/web_dashboard/src/__tests__/components/Dashboard.test.tsx` | tsx | LOC 196 | * Dashboard组件测试 测试主仪表盘功能和数据显示 /
+- `L_UI/web_dashboard/src/__tests__/components/charts/KLineChart.test.tsx` | tsx | LOC 219 | * K线图表组件测试 测试专业金融图表功能 /
+- `L_UI/web_dashboard/src/__tests__/e2e/dashboard.spec.ts` | ts | LOC 186 | * Dashboard E2E测试 端到端用户交互测试 /
+- `L_UI/web_dashboard/src/__tests__/services/api.test.ts` | ts | LOC 212 | * API服务测试 测试Gateway API接口调用功能 /
+- `L_UI/web_dashboard/src/__tests__/services/websocket.test.ts` | ts | LOC 182 | * WebSocket服务测试 测试实时数据连接和消息处理 /
+- `L_UI/web_dashboard/src/__tests__/setup.ts` | ts | LOC 97 | * Jest测试环境配置 配置测试框架和模拟环境 /
+- `L_UI/web_dashboard/src/components/charts/BaseChart.tsx` | tsx | LOC 235 | * 基础图表组件 为所有图表组件提供统一的基础功能和接口 支持实时数据更新、主题切换、响应式布局 /
+- `L_UI/web_dashboard/src/components/charts/HeatmapChart.tsx` | tsx | LOC 269 | * 热力图组件 用于展示市场板块涨跌分布、个股热力图、风险热力图等 支持自定义色彩映射和交互功能 /
+- `L_UI/web_dashboard/src/components/charts/KLineChart.tsx` | tsx | LOC 502 | * K线图表组件 专业的股票K线图表，支持技术指标、画线工具、实时更新 基于ECharts实现，符合中国A股市场习惯 /
+- `L_UI/web_dashboard/src/components/charts/PieChart.tsx` | tsx | LOC 266 | * 饼图组件 用于展示持仓分布、行业分布、资产配置等占比数据 支持环形图、玫瑰图等多种样式 /
+- `L_UI/web_dashboard/src/components/charts/TechnicalChart.tsx` | tsx | LOC 463 | * 技术指标图表组件 专门展示各种技术指标的独立图表组件 支持RSI、MACD、KDJ、布林线等常用指标 /
+- `L_UI/web_dashboard/src/components/charts/index.ts` | ts | LOC 18 | * 图表组件统一导出 提供完整的量化交易图表组件库 / 基础图表组件
+- `L_UI/web_dashboard/src/components/common/AuthGuard.tsx` | tsx | LOC 48 | 
+- `L_UI/web_dashboard/src/components/forms/SearchForm.tsx` | tsx | LOC 375 | * 搜索表单组件 统一的搜索功能，支持股票搜索、策略搜索、历史记录搜索等 集成自动完成、搜索建议、历史记录功能 /
+- `L_UI/web_dashboard/src/components/forms/StrategyForm.tsx` | tsx | LOC 658 | * 策略配置表单组件 用于创建和编辑量化交易策略参数 支持多种策略类型和动态参数配置 /
+- `L_UI/web_dashboard/src/components/forms/TradingForm.tsx` | tsx | LOC 511 | * 交易下单表单组件 专业的股票交易下单界面，支持市价单、限价单、止损单等 集成实时价格、仓位检查、风控验证 /
+- `L_UI/web_dashboard/src/components/forms/index.ts` | ts | LOC 12 | * 表单组件统一导出 提供完整的量化交易表单组件库 / 核心表单组件
+- `L_UI/web_dashboard/src/components/index.ts` | ts | LOC 14 | * 组件库统一导出 提供完整的量化交易UI组件库 / 图表组件库
+- `L_UI/web_dashboard/src/components/layouts/MainLayout.css` | css | LOC 368 | * 主布局样式 量化交易系统专业界面样式 /
+- `L_UI/web_dashboard/src/components/layouts/MainLayout.tsx` | tsx | LOC 210 | * 主布局组件 量化交易系统的核心布局，包含侧边导航、顶部栏、内容区域 /
+- `L_UI/web_dashboard/src/components/widgets/MarketWidget.tsx` | tsx | LOC 550 | * 市场行情组件 实时展示股票行情数据、涨跌排行、热门板块等 支持自选股管理和快速交易入口 /
+- `L_UI/web_dashboard/src/components/widgets/PositionWidget.tsx` | tsx | LOC 603 | * 持仓管理组件 显示当前持仓情况、盈亏统计、仓位分析 支持持仓调整、风险监控、快速平仓等功能 /
+- `L_UI/web_dashboard/src/components/widgets/StrategyWidget.tsx` | tsx | LOC 626 | * 策略监控组件 实时监控策略运行状态、性能表现、信号生成 支持策略启停、参数调整、性能分析 /
+- `L_UI/web_dashboard/src/components/widgets/index.ts` | ts | LOC 12 | * 业务组件统一导出 提供完整的量化交易业务组件库 / 核心业务组件
+- `L_UI/web_dashboard/src/hooks/index.ts` | ts | LOC 44 | * React Hooks统一导出 提供完整的数据获取和状态管理能力 / WebSocket实时数据Hooks
+- `L_UI/web_dashboard/src/hooks/useAPI.ts` | ts | LOC 307 | * API React Query Hooks 基于React Query的API数据获取和缓存管理 /
+- `L_UI/web_dashboard/src/hooks/useWebSocket.ts` | ts | LOC 200 | * WebSocket React Hooks 提供便捷的WebSocket数据订阅能力 /
+- `L_UI/web_dashboard/src/index.css` | css | LOC 142 | 量化交易系统全局样式 */
+- `L_UI/web_dashboard/src/index.ts` | ts | LOC 18 | * UI层主导出文件 量化交易系统前端统一入口 / 页面组件
+- `L_UI/web_dashboard/src/main.tsx` | tsx | LOC 42 | 
+- `L_UI/web_dashboard/src/pages/Dashboard/index.tsx` | tsx | LOC 588 | * 交易主仪表盘页面 集成市场行情、持仓管理、策略监控、交易界面等核心功能 提供量化交易系统的统一操作入口 /
+- `L_UI/web_dashboard/src/pages/Portfolio/index.tsx` | tsx | LOC 589 | * Portfolio组合管理页面 提供组合分析、资产配置、绩效评估等功能 /
+- `L_UI/web_dashboard/src/pages/Risk/index.tsx` | tsx | LOC 633 | * Risk风险监控页面 提供实时风险监控、风险指标分析、预警系统等功能 /
+- `L_UI/web_dashboard/src/pages/Settings/index.tsx` | tsx | LOC 127 | 
+- `L_UI/web_dashboard/src/pages/Strategy/index.tsx` | tsx | LOC 612 | * Strategy策略管理页面 提供策略创建、编辑、回测、监控等完整功能 /
+- `L_UI/web_dashboard/src/pages/index.ts` | ts | LOC 11 | * 页面组件统一导出 提供完整的量化交易管理界面 /
+- `L_UI/web_dashboard/src/services/api.ts` | ts | LOC 326 | * Gateway API服务接口 提供与后端Gateway层的HTTP通信能力 /
+- `L_UI/web_dashboard/src/services/api/trading.ts` | ts | LOC 246 | * 交易API服务 与Gateway Layer的统一API接口 /
+- `L_UI/web_dashboard/src/services/http.ts` | ts | LOC 231 | * HTTP客户端配置 基于axios的统一HTTP请求客户端，集成认证、拦截器、错误处理 /
+- `L_UI/web_dashboard/src/services/index.ts` | ts | LOC 141 | * 服务统一导出 提供完整的Gateway API和WebSocket服务 /
+- `L_UI/web_dashboard/src/services/websocket.tsx` | tsx | LOC 536 | * WebSocket实时数据服务 管理与后端Gateway API的WebSocket连接 支持市场数据、交易状态、策略信号的实时推送 /
+- `L_UI/web_dashboard/src/stores/auth.ts` | ts | LOC 222 | * 用户认证状态管理 基于Zustand的轻量级状态管理，支持持久化存储 /
+- `L_UI/web_dashboard/src/stores/index.ts` | ts | LOC 6 | * 状态管理统一导出 Zustand stores集中管理 /
+- `L_UI/web_dashboard/src/stores/trading.ts` | ts | LOC 303 | * 交易状态管理 管理市场数据、持仓、订单、策略等核心交易状态 /
+- `L_UI/web_dashboard/src/styles/design-tokens.ts` | ts | LOC 114 | * 设计系统令牌 - 量化交易系统UI规范 基于中国A股市场UI习惯和专业金融界面设计 /
+- `L_UI/web_dashboard/src/test/setup.ts` | ts | LOC 69 | 
+- `L_UI/web_dashboard/src/types/index.ts` | ts | LOC 285 | * 量化交易系统TypeScript类型定义 统一管理所有接口类型，确保类型安全 / ============= 基础数据类型 =============
+- `L_UI/web_dashboard/src/utils/index.ts` | ts | LOC 8 | * 工具函数统一导出 提供完整的前端工具库 / 懒加载工具
+- `L_UI/web_dashboard/src/utils/lazyLoad.tsx` | tsx | LOC 146 | * 懒加载工具 实现组件懒加载和代码分割优化 /
+- `L_UI/web_dashboard/src/utils/performance.ts` | ts | LOC 318 | * 性能优化工具 提供性能监控、内存管理、渲染优化等功能 / 性能指标类型
+- `L_UI/web_dashboard/tsconfig.json` | json | LOC 37 | 
+- `L_UI/web_dashboard/tsconfig.node.json` | json | LOC 11 | 
+- `L_UI/web_dashboard/vite.config.ts` | ts | LOC 45 | 
+- `L_UI/web_dashboard/vitest.config.ts` | ts | LOC 36 | 
+- `L_UI/模块分析_GPT5_2025-09-06.yaml` | yaml | LOC 61 | 
+
+### config
+- `config/__init__.py` | python | LOC 79 | 配置管理模块初始化
+- `config/call_auction_config.py` | python | LOC 289 | File: call_auction_config.py
+- `config/claude/ai_friendly_error_handler.py` | python | LOC 531 | AI友好错误处理机制
+- `config/claude/claude_config_helper.py` | python | LOC 469 | File Version: v1.0
+- `config/claude/claude_project_status_api.py` | python | LOC 390 | Claude项目状态API
+- `config/claude/claude_workspace_manager.py` | python | LOC 579 | !/usr/bin/env python3
+- `config/claude/intelligent_config_detector.py` | python | LOC 471 | Claude专用智能配置检测和自动修复系统
+- `config/configuration_manager.py` | python | LOC 468 | File: configuration_manager.py
+- `config/data_download_config.py` | python | LOC 191 | File: data_download_config.py
+- `config/disaster_recovery/production_disaster_recovery.py` | python | LOC 819 | 生产级灾难恢复系统
+- `config/neo4j_config.py` | python | LOC 101 | File: neo4j_config.py
+- `config/performance/cache_optimizer.py` | python | LOC 431 | File Version: v1.0
+- `config/schemas/adapter.yaml` | yaml | LOC 15 | 数据源适配器配置
+- `config/schemas/backup_routing.yaml` | yaml | LOC 309 | 备用接口路由配置 基于多专家决策系统评估结果（8.92/10分）实现的智能备用配置 支持三层数据源配置：主数据源 -> 备用数据源 -> 应急数据源 全局配置
+- `config/schemas/gateway.yaml` | yaml | LOC 92 | 网关层配置 - API网关和认证服务 支持环境变量覆盖: ${VAR:-default}
+- `config/schemas/neo4j.yaml` | yaml | LOC 38 | Neo4j配置YAML文件 支持环境变量替换: ${VAR:-default_value}
+- `config/schemas/services.yaml` | yaml | LOC 81 | 服务层配置 - 五层架构业务服务 支持环境变量覆盖: ${VAR:-default}
+- `config/schemas/storage.yaml` | yaml | LOC 65 | 存储层配置 - 四层存储架构 支持环境变量覆盖: ${VAR:-default} 敏感信息通过环境变量提供，不写入此文件
+- `config/security/production_security_config.py` | python | LOC 632 | 生产级安全配置
+- `config/service_config.py` | python | LOC 156 | 服务配置管理
+
+### deployment
+- `deployment/docker/README.md` | md | LOC 60 | Docker 配置目录 *Docker容器化配置文件集中管理** # 📂 目录结构
+- `deployment/docker/development/Dockerfile.dev` | dev | LOC 40 | 开发环境Dockerfile
+- `deployment/docker/development/docker-compose.dev.yml` | yml | LOC 153 | 
+- `deployment/docker/production/Dockerfile.prod` | prod | LOC 58 | 生产环境多阶段构建Dockerfile
+- `deployment/docker/production/docker-compose.prod.yml` | yml | LOC 234 | 
+- `deployment/kubernetes/manifests.yaml` | yaml | LOC 689 | Kubernetes部署配置 - 量化交易系统 生产级五层架构 Kubernetes 部署
+
+### docs
+- `docs/01_项目管理文档/16个接口补充实施完成报告_2025-09-03.md` | md | LOC 200 | 16个接口补充实施完成报告 *项目名称**: lianghuakaifa_v2 - 41个数据内容100%覆盖补充实施 *实施时间**: 2025年9月3日 0...
+- `docs/01_项目管理文档/IMPLEMENTATION_PLAN.md` | md | LOC 293 | lianghuakaifa_v2 项目总实施计划
+- `docs/01_项目管理文档/P1级功能完成报告.md` | md | LOC 176 | P1级功能开发完成报告 *项目**: lianghuakaifa_v2 五层架构量化交易系统 *开发者**: Claude-Sonnet4 (P1级功能开发专家...
+- `docs/01_项目管理文档/后续Phase工作规划.md` | md | LOC 247 | lianghuakaifa_v2 后续Phase工作规划 *文档版本**: v1.0 *创建时间**: 2025-08-31 *规划对象**: Phase 6-...
+- `docs/01_项目管理文档/实施路线图.md` | md | LOC 407 | 🗺️ lianghuakaifa_v2 实施路线图 # 📋 实施概览
+- `docs/01_项目管理文档/接口补充后模块同步审核报告_2025-09-03.md` | md | LOC 158 | 接口补充后模块同步审核报告 *审核时间**: 2025年9月3日 02:30 *审核内容**: 16个接口补充后的模块同步更新状态 *审核结果**: ✅ 大部分...
+- `docs/01_项目管理文档/智能路由系统实施完成报告_20250902_144001.json` | json | LOC 56 | 
+- `docs/01_项目管理文档/混合架构实现完成报告_2025-09-02.md` | md | LOC 210 | 混合架构数据下载系统实现完成报告 *项目名称**: lianghuakaifa_v2 混合架构数据下载系统 *实施时间**: 2025年9月2日 *项目状态**...
+- `docs/01_项目管理文档/版本管理结构化方案.md` | md | LOC 1985 | 版本管理结构化方案 # 📋 文档信息
+- `docs/01_项目管理文档/项目重置声明.md` | md | LOC 79 | 
+- `docs/02_系统架构文档/全架构分层日志管理设计方案.md` | md | LOC 1672 | 全架构分层日志管理设计方案 # 📋 文档概述 *文件版本**: v1.0 *创建日期**: 2025-08-29 *最后修改**: 2025-08-29 *作者...
+- `docs/02_系统架构文档/增强多专家决策记录.md` | md | LOC 344 | 
+- `docs/02_系统架构文档/架构优化总结.md` | md | LOC 129 | 文件架构优化完成总结 *优化时间**: 2025-08-29 *执行者**: Claude-Sonnet4 架构优化专家 *优化范围**: 全项目文件结构重组 ...
+- `docs/02_系统架构文档/重构多专家决策记录.md` | md | LOC 586 | 🏛️ lianghuakaifa_v2量化交易系统重构 - 多专家决策系统辩论记录 # 🎯 决策背景
+- `docs/03_开发指南文档/AI_OPTIMIZATION_README.md` | md | LOC 199 | Claude AI友好性优化系统使用指南 # 🎯 系统概述
+- `docs/03_开发指南文档/Claude策略开发辅助规范_v1.0.md` | md | LOC 695 | Claude策略开发辅助规范 v1.0 *文档类型**: 开发指南文档 - Claude专用规范 *创建时间**: 2025-08-31 *版本**: v1.0...
+- `docs/03_开发指南文档/Claude角色精简指令范式.md` | md | LOC 137 | 
+- `docs/03_开发指南文档/Claude高效策略开发方法论_v1.0.md` | md | LOC 943 | Claude高效策略开发方法论 v1.0 *文档类型**: 开发指南文档 - 方法论指导 *创建时间**: 2025-08-31 *版本**: v1.0 *适用...
+- `docs/03_开发指南文档/GPT-Prompt-Hub开发指南中文版.md` | md | LOC 119 | 
+- `docs/03_开发指南文档/L_STORAGE四层存储架构参考.md` | md | LOC 442 | L_STORAGE四层存储架构参考
+- `docs/03_开发指南文档/L_STORAGE存储层开发完整指南.md` | md | LOC 419 | L_STORAGE存储层开发完整指南
+- `docs/03_开发指南文档/README.md` | md | LOC 88 | 开发指南文档索引 *文档分类**: 03_开发指南文档 *创建时间**: 2025-08-31 *维护状态**: Active *适用项目**: lianghu...
+- `docs/03_开发指南文档/README_Neo4j_Integration.md` | md | LOC 173 | Neo4j数据接口集成 - 快速使用指南 # 🚀 快速启动 ## 1. 环境准备
+- `docs/03_开发指南文档/akshare_apis_summary.md` | md | LOC 22720 | AKShare API 完整汇总
+- `docs/03_开发指南文档/tushare_api_complete_list.md` | md | LOC 1842 | Tushare Pro API 完整接口列表
+- `docs/03_开发指南文档/优秀设计复用机制指南.md` | md | LOC 963 | 
+- `docs/03_开发指南文档/多实例并行开发冲突预防指南.md` | md | LOC 201 | 
+- `docs/03_开发指南文档/多实例并行开发指南.md` | md | LOC 1736 | 
+- `docs/03_开发指南文档/并行开发指令.md` | md | LOC 725 | 
+- `docs/03_开发指南文档/并行开发预防机制指南.md` | md | LOC 242 | 
+- `docs/03_开发指南文档/开发模式指南.md` | md | LOC 793 | 
+- `docs/03_开发指南文档/数据库配置说明.md` | md | LOC 106 | 数据库配置说明（ClickHouse / Win11 + WSL2）
+- `docs/03_开发指南文档/策略开发框架模板库_v1.0.md` | md | LOC 1355 | 策略开发框架模板库 v1.0 *文档类型**: 开发指南文档 - 框架模板库 *创建时间**: 2025-08-31 *版本**: v1.0 *适用范围**: ...
+- `docs/03_开发指南文档/配置管理/Claude配置管理指南.md` | md | LOC 87 | Claude Code配置管理指南 *文档版本**: v1.0 *生成时间**: 2025-09-01 00:34:47 *专为Claude Code AI优化...
+- `docs/03_开发指南文档/配置管理/README.md` | md | LOC 74 | 配置管理文档索引 *文档版本**: v1.0 *生成时间**: 2025-09-01 00:34:47 *文档路径**: `docs/03_开发指南文档/配置管...
+- `docs/03_开发指南文档/配置管理/统一配置管理使用指南.md` | md | LOC 68 | 统一配置管理系统使用指南 *文档版本**: v1.0 *生成时间**: 2025-09-01 00:34:47 *适用范围**: lianghuakaifa_v...
+- `docs/03_开发指南文档/配置管理/配置管理API文档.md` | md | LOC 45 | 配置管理API文档 *文档版本**: v1.0 *生成时间**: 2025-09-01 00:34:47 # 📋 API概览
+- `docs/03_开发指南文档/配置管理/配置管理故障排除指南.md` | md | LOC 59 | 配置管理故障排除指南 *文档版本**: v1.0 *生成时间**: 2025-09-01 00:34:47 # 🚨 常见问题和解决方案 ## 配置管理器初始化失...
+- `docs/03_开发指南文档/配置管理/配置管理最佳实践.md` | md | LOC 62 | 配置管理最佳实践 *文档版本**: v1.0 *生成时间**: 2025-09-01 00:34:47 # 🎯 设计原则 ## Single Source of...
+- `docs/03_开发指南文档/配置管理/配置项参考手册.md` | md | LOC 65 | 配置项参考手册 *文档版本**: v1.0 *生成时间**: 2025-09-01 00:34:47 # 📋 概述
+- `docs/03_开发指南文档/量化交易系统前端界面使用指南.md` | md | LOC 151 | 量化交易系统前端界面使用指南 # 🚀 系统启动 ## 启动命令
+- `docs/03_开发指南文档/量化策略开发完整实施方案_v1.0.md` | md | LOC 1077 | 量化策略开发完整实施方案 v1.0 *文档类型**: 开发指南文档 *创建时间**: 2025-08-31 *版本**: v1.0 *适用项目**: liang...
+- `docs/03_开发指南文档/项目状态同步完整性工作流.md` | md | LOC 313 | 项目状态同步完整性工作流 # 🎯 设计背景
+- `docs/04_系统报告文档/A股龙虎榜和资金流向接口补充完成报告.md` | md | LOC 199 | A股龙虎榜和资金流向接口补充完成报告 *文档版本**: v1.0 *完成日期**: 2025-09-01 *实施范围**: A股龙虎榜和资金流向接口完整补充 *...
+- `docs/04_系统报告文档/A股龙虎榜和资金流向接口补充方案.md` | md | LOC 262 | A股龙虎榜和资金流向接口补充方案 *文档版本**: v1.0 *创建日期**: 2025-08-31 *需求**: 补充A股龙虎榜接口实现 *基础**: 资金流...
+- `docs/04_系统报告文档/Claude-05-QMT实盘连接优化多专家审核记录.md` | md | LOC 228 | 多专家审核记录 - Claude-05 QMT实盘连接优化工作 *文件/模块**: QMT实盘连接优化完整工作包 *审核类型**: 综合审核 (设计审核/实现审...
+- `docs/04_系统报告文档/Claude-05-QMT实盘连接优化完成报告.md` | md | LOC 201 | Claude-05 QMT实盘连接优化完成报告 *文档版本**: v1.0 *创建日期**: 2025-08-31 *完成时间**: 2025-08-31 12...
+- `docs/04_系统报告文档/Claude-09_UI层多专家审核记录.md` | md | LOC 155 | Claude-09 UI层工作多专家审核记录 *审核对象**: Claude-09在L_UI的工作成果 *审核类型**: 实现审核 + 集成审核 *审核时间**...
+- `docs/04_系统报告文档/Claude-10_UI层多专家审核记录.md` | md | LOC 198 | Claude-10 UI层工作多专家审核记录 *审核对象**: Claude-10在L_UI的补充完善工作成果 *审核类型**: 实现审核 + 集成审核 + 完...
+- `docs/04_系统报告文档/ClickHouse数据库清理完成报告_2025-09-02.md` | md | LOC 106 | ClickHouse数据库清理完成报告 *报告时间**: 2025-09-02 22:35:00 *操作类型**: 数据库删除和标准化验证 *执行状态**: ✅...
+- `docs/04_系统报告文档/ClickHouse数据库配置完成报告_2025-09-02.md` | md | LOC 142 | ClickHouse数据库配置完成报告 *配置时间**: 2025-09-02 03:15:00 *配置状态**: ✅ 成功完成 *数据库版本**: Click...
+- `docs/04_系统报告文档/L_STORAGE存储层代码优化分析报告_2025-09-03.md` | md | LOC 366 | 📊 L_STORAGE存储层代码优化分析报告 *报告版本**: v1.0 *分析日期**: 2025-09-03 *分析类型**: 深度代码结构分析 *分析范围...
+- `docs/04_系统报告文档/MetaGPT迁移完成报告.md` | md | LOC 204 | MetaGPT系统迁移完成报告 *报告类型**: MetaGPT多智能体量化交易系统迁移报告 *项目名称**: lianghuakaifa_v2 → MetaG...
+- `docs/04_系统报告文档/Neo4j数据接口集成方案.md` | md | LOC 302 | Neo4j数据接口集成方案 *文档版本**: 1.0.0 *创建时间**: 2025-09-02 *作者**: 量化交易系统 - Neo4j集成专家 *项目**...
+- `docs/04_系统报告文档/Neo4j策略知识图谱实施完成报告.md` | md | LOC 150 | Neo4j策略知识图谱实施完成报告 *项目**: lianghuakaifa_v2 *报告日期**: 2025-09-01 *实施负责人**: Claude-S...
+- `docs/04_系统报告文档/QMT实时K线实施完成报告_2025-08-31.md` | md | LOC 219 | QMT实时K线数据接口实施完成报告 *文档版本**: v1.0 *完成时间**: 2025-08-31 *实施阶段**: 第二阶段 - QMT实时K线接口完成 ...
+- `docs/04_系统报告文档/QMT实时K线实现质量审核报告_2025-08-31.md` | md | LOC 270 | QMT实时K线实现质量多专家审核报告 *文档版本**: v1.0 *审核日期**: 2025-08-31 *审核范围**: QMT实时K线数据接口五层架构完整实...
+- `docs/04_系统报告文档/api_requirements_analysis_report.json` | json | LOC 595 | 
+- `docs/04_系统报告文档/database_creation_summary.md` | md | LOC 50 | 数据库表结构创建总结报告 *创建时间**: 2025-09-02 22:04:33 *基于标准**: 完整多调用方式数据源API清单v5.2 *表名规范**: ...
+- `docs/04_系统报告文档/database_table_creation_report_20250902_033128.json` | json | LOC 49 | 
+- `docs/04_系统报告文档/database_table_creation_report_20250902_033159.json` | json | LOC 49 | 
+- `docs/04_系统报告文档/interface_14_validation_report_20250902_233522.json` | json | LOC 232 | 
+- `docs/04_系统报告文档/interface_14_validation_report_20250902_233611.json` | json | LOC 232 | 
+- `docs/04_系统报告文档/interface_14_validation_report_20250902_233914.json` | json | LOC 231 | 
+- `docs/04_系统报告文档/interface_database_integration_final_report.md` | md | LOC 113 | 14个新增接口数据库集成完成报告 # 🎉 项目完成总结 *时间**: 2025-09-02 23:45 *状态**: ✅ 完全成功 *覆盖率**: 从26.8%...
+- `docs/04_系统报告文档/interface_lifecycle_verification.log` | log | LOC 0 | 
+- `docs/04_系统报告文档/interface_lifecycle_verification_report_20250902_034235.json` | json | LOC 1047 | 
+- `docs/04_系统报告文档/interface_lifecycle_verification_report_20250902_034523.json` | json | LOC 1037 | 
+- `docs/04_系统报告文档/interface_lifecycle_verification_report_20250902_233411.json` | json | LOC 1037 | 
+- `docs/04_系统报告文档/interface_priority_compliance_report.json` | json | LOC 55 | 
+- `docs/04_系统报告文档/lianghuakaifa_v2项目综合分析与解决方案报告.md` | md | LOC 591 | 
+- `docs/04_系统报告文档/phase1_implementation_report_20250902_033441.json` | json | LOC 71 | 
+- `docs/04_系统报告文档/phase2_implementation_report_20250902_033946.json` | json | LOC 71 | 
+- `docs/04_系统报告文档/precise_table_name_fix_report_20250902_124738.json` | json | LOC 149 | 
+- `docs/04_系统报告文档/quick_31_interfaces_debug_report_20250902_031401.json` | json | LOC 61 | 
+- `docs/04_系统报告文档/real_data_validation_report.json` | json | LOC 99 | 
+- `docs/04_系统报告文档/storage_fix_20250902_200208.log` | log | LOC 7 | 
+- `docs/04_系统报告文档/storage_health_report_20250902_200244.json` | json | LOC 75 | 
+- `docs/04_系统报告文档/strategy_report_20250902_024853.txt` | txt | LOC 27 | 
+- `docs/04_系统报告文档/临时报告/AKShare接口实现多专家审核记录_2025-08-31.md` | md | LOC 315 | 多专家审核记录 *文件/模块**: AKShare补充数据接口第三阶段完整实现 *审核类型**: 集成审核 (开发后) *审核时间**: 2025-08-31 ...
+- `docs/04_系统报告文档/临时报告/Claude策略开发辅助规范制定多专家审核报告_2025-08-31.md` | md | LOC 715 | Claude策略开发辅助规范制定多专家审核报告 *报告类型**: 多专家决策系统扩展审核报告 *生成时间**: 2025-08-31 17:20:00 *项目名...
+- `docs/04_系统报告文档/临时报告/ClickHouse项目配置复查更新报告_20250904.md` | md | LOC 210 | ClickHouse项目配置复查更新报告 *报告类型**: ClickHouse项目配置复查和更新 *复查时间**: 2025-09-04 14:00 *复查人...
+- `docs/04_系统报告文档/临时报告/README.md` | md | LOC 28 | 临时报告目录 # 📋 目录说明
+- `docs/04_系统报告文档/临时报告/comprehensive_service_test_results.json` | json | LOC 141 | 
+- `docs/04_系统报告文档/临时报告/market_data_service_test_results.json` | json | LOC 83 | 
+- `docs/04_系统报告文档/临时报告/production_readiness_report_20250830_162931.json` | json | LOC 156 | 
+- `docs/04_系统报告文档/临时报告/service_infrastructure_test_results.json` | json | LOC 44 | 
+- `docs/04_系统报告文档/临时报告/strategy_service_test_results.json` | json | LOC 33 | 
+- `docs/04_系统报告文档/临时报告/track_a_test_results.json` | json | LOC 51 | 
+- `docs/04_系统报告文档/临时报告/track_b_completion.json` | json | LOC 111 | 
+- `docs/04_系统报告文档/临时报告/track_c_completion.json` | json | LOC 75 | 
+- `docs/04_系统报告文档/临时报告/track_f_completion.json` | json | LOC 46 | 
+- `docs/04_系统报告文档/临时报告/track_f_dataflow_test_results_1756598315.json` | json | LOC 79 | 
+- `docs/04_系统报告文档/临时报告/track_f_dataflow_test_results_1756598507.json` | json | LOC 154 | 
+- `docs/04_系统报告文档/临时报告/track_f_e2e_test_results_1756598203.json` | json | LOC 224 | 
+- `docs/04_系统报告文档/临时报告/track_f_e2e_test_results_1756598282.json` | json | LOC 224 | 
+- `docs/04_系统报告文档/临时报告/多专家系统数据下载器完善验证报告_20250904.md` | md | LOC 205 | 多专家系统数据下载器完善验证报告 *报告类型**: 多专家系统架构完善验证 *验证时间**: 2025-09-04 20:52 *验证人员**: 多专家决策系统...
+- `docs/04_系统报告文档/临时报告/实施演示报告_20250829.json` | json | LOC 32 | 
+- `docs/04_系统报告文档/临时报告/接口配置方案多专家审核记录_2025-08-31.md` | md | LOC 174 | 接口配置方案多专家审核记录 *文件/模块**: 用户配置优势接口优化分析报告 *审核类型**: 架构设计审核 + 实施方案审核 *审核时间**: 2025-08...
+- `docs/04_系统报告文档/临时报告/数据接口扩展建议多专家审核记录_2025-08-31.md` | md | LOC 242 | 数据接口扩展建议多专家审核记录 *文件/模块**: Tushare专业数据接口扩展建议 (P2/P3级优化) *审核类型**: 技术方案评估和规划审核 *审核时...
+- `docs/04_系统报告文档/临时报告/用户配置优势接口优化分析_2025-08-31.md` | md | LOC 388 | 用户配置优势接口优化分析报告 *报告版本**: v1.0 *生成时间**: 2025-08-31 15:30:00 *分析范围**: lianghuakaifa...
+- `docs/04_系统报告文档/临时报告/策略开发多专家决策审核报告_2025-08-31.md` | md | LOC 438 | 量化策略开发方案多专家决策审核报告 *报告类型**: 多专家决策系统审核报告 *生成时间**: 2025-08-31 16:45:00 *项目名称**: lia...
+- `docs/04_系统报告文档/五层架构多专家审核报告_2025-09-03.md` | md | LOC 258 | 🏗️ 五层架构多专家审核报告 *报告版本**: v1.0 *审核日期**: 2025-09-03 *审核类型**: 架构全面评估 *项目名称**: liangh...
+- `docs/04_系统报告文档/多专家决策系统数据库架构深度审核报告_2025-08-31.md` | md | LOC 293 | 多专家决策系统数据库架构深度审核报告 *文档版本**: v1.0 *审核日期**: 2025-08-31 *审核范围**: lianghuakaifa_v2四层...
+- `docs/04_系统报告文档/导入问题修复报告.md` | md | LOC 95 | 导入问题修复报告 *修复时间**: 2025-09-02 01:20 *修复版本**: 导入问题彻底解决版 *修复状态**: ✅ 已完成 # 🎯 修复目标
+- `docs/04_系统报告文档/接口补充后优化完成报告_2025-09-02.md` | md | LOC 183 | 接口补充后优化完成报告 *完成时间**: 2025年9月2日 02:40 *优化内容**: 数据库配置修复、测试用例补充、API路由扩展 *优化结果**: ✅ ...
+- `docs/04_系统报告文档/数据库优化分析报告.md` | md | LOC 178 | 数据库优化分析报告 *文档版本**: v1.0 *创建日期**: 2025-08-31 *分析基准**: 现有数据库表结构穷尽式分析 *优化目标**: 历史数据...
+- `docs/04_系统报告文档/数据库清理方案修正版.md` | md | LOC 127 | 数据库清理方案修正版 *文档版本**: v1.1 *修正日期**: 2025-08-31 *修正原因**: 发现资金流向和龙虎榜接口已配置，需保留相关表 # 🎯...
+- `docs/04_系统报告文档/数据库重建和数据全生命周期管理方案_多专家决策_2025-09-02.md` | md | LOC 233 | 数据库表重建和数据全生命周期管理方案 # 多专家决策系统评估报告 *报告编号**: EXPERT-DB-REBUILD-001 *评估时间**: 2025-09...
+- `docs/04_系统报告文档/数据库重建完成报告_2025-09-02.md` | md | LOC 253 | 数据库重建和数据全生命周期管理完成报告 *项目名称**: lianghuakaifa_v2 数据库表重建和数据接口实施 *完成日期**: 2025-09-02 ...
+- `docs/04_系统报告文档/数据接口和存储机制多专家验证报告_2025-09-02.md` | md | LOC 218 | 数据接口和存储机制多专家验证报告 *报告时间**: 2025-09-02 22:45:00 *验证范围**: 数据下载、存储路由、四层存储架构、统一配置管理 *...
+- `docs/04_系统报告文档/数据接口实施进度更新_2025-08-31.md` | md | LOC 135 | 数据接口实施进度更新报告 *文档版本**: v1.0 *更新时间**: 2025-08-31 *更新内容**: QMT实时K线数据接口第二阶段完成 *项目状态*...
+- `docs/04_系统报告文档/数据接口实现对比分析报告_2025-09-02.md` | md | LOC 77 | 数据接口实现情况分析报告 *分析时间**: 2025-09-02 23:16:41 *项目版本**: lianghuakaifa_v2 五层架构版 *分析范围*...
+- `docs/04_系统报告文档/文件结构分析报告.md` | md | LOC 194 | 文件架构整理分析报告 *分析时间**: 2025-08-29 *分析范围**: Claude生成的所有文件 *目的**: 优化文件位置，保持五层架构清晰 # 📋...
+- `docs/04_系统报告文档/模块配置引用状态分析报告.md` | md | LOC 90 | 模块配置引用状态分析报告 *分析时间**: 2025-08-31 *分析范围**: 各个模块实际使用的配置系统 *核心发现**: **各模块仍在使用分散的旧配置...
+- `docs/04_系统报告文档/监管合规申报材料.md` | md | LOC 364 | A股程序化交易系统监管合规申报材料 *文件版本**: v1.0 *创建时间**: 2025-09-01 *申报主体**: 量化交易系统 lianghuakaif...
+- `docs/04_系统报告文档/第一阶段预生产部署完成报告.md` | md | LOC 343 | 第一阶段预生产部署完成报告 *报告类型**: 阶段性完成报告 *报告时间**: 2025年9月1日 *阶段名称**: 第一阶段预生产部署 *执行团队**: 多专...
+- `docs/04_系统报告文档/策略模块开发方案与实施计划_v1.0.md` | md | LOC 735 | 
+- `docs/04_系统报告文档/系统集成更新报告_20250829.md` | md | LOC 238 | lianghuakaifa_v2项目系统集成测试框架更新报告 *报告编号**: SIUR-20250829 *生成时间**: 2025-08-29 *负责专家*...
+- `docs/04_系统报告文档/系统验证报告.md` | md | LOC 151 | lianghuakaifa_v2 系统功能验证报告 *生成时间**: 2025-08-28 *验证范围**: 五层架构系统功能完整性 *验证原则**: 仅验证不...
+- `docs/04_系统报告文档/绝对导入转换验证报告_2025-09-03.md` | md | LOC 142 | 绝对导入转换完整验证报告 *文档版本**: v1.0 *创建日期**: 2025-09-03 *验证时间**: 2025-09-03 14:30 *验证范围**...
+- `docs/04_系统报告文档/统一配置管理系统完成报告.md` | md | LOC 234 | 统一配置管理系统实施完成报告 *报告版本**: v1.0 *完成时间**: 2025-08-31 *项目负责人**: 配置管理专家 + Claude Code ...
+- `docs/04_系统报告文档/融合系统Phase6完成报告_2025-09-01.md` | md | LOC 385 | 融合系统 Phase 6 完成报告 - 系统集成测试和性能验证 *文档版本**: v1.0 *完成日期**: 2025-09-01 *项目阶段**: Phase...
+- `docs/04_系统报告文档/表名一致性验证最终报告.md` | md | LOC 113 | 表名一致性验证最终报告 *验证时间**: 2025-09-02 23:58 *验证状态**: ✅ 完全成功 *一致性比例**: 100% *验证范围**: 14...
+- `docs/04_系统报告文档/表名冲突问题分析报告.md` | md | LOC 75 | 数据库表名冲突问题分析报告 *问题发现时间**: 2025-09-02 02:51 *问题类型**: 数据库表命名规范冲突 *严重程度**: 高 (影响系统集成...
+- `docs/04_系统报告文档/财务数据接口实现状态报告_2025-08-31.md` | md | LOC 169 | 财务数据接口实现状态报告 *文档版本**: v1.0 *创建时间**: 2025-08-31 *实施阶段**: 第一阶段 - Tushare财务数据接口完成 *...
+- `docs/04_系统报告文档/轨道A_存储层测试报告.md` | md | LOC 139 | 🗄️ 存储层测试报告 - 轨道A *测试时间**: 2025-08-31 03:57:08 *测试专家**: 存储层测试专家 (轨道A) *测试类型**: P0...
+- `docs/04_系统报告文档/配置系统状态核实报告.md` | md | LOC 96 | 配置系统状态核实报告 *核实时间**: 2025-08-31 *核实范围**: 20个config目录的具体状态和新统一配置管理器的使用情况 *核实结论**: ...
+- `docs/04_系统报告文档/配置统一迁移完成报告.md` | md | LOC 268 | 配置统一迁移完成报告 *文档版本**: v1.0 *创建日期**: 2025-08-31 *完成日期**: 2025-08-31 *报告类型**: 系统配置优化...
+- `docs/04_系统报告文档/量化交易系统功能完善专家评估报告.md` | md | LOC 1135 | 📊 量化交易系统功能完善专家评估报告 *报告版本**: v1.0 *评估日期**: 2025-08-28 *专家团队**: 11位专业角色深度审核 *评估对象*...
+- `docs/04_系统报告文档/项目实际状态分析报告.md` | md | LOC 87 | 项目实际状态分析报告 *分析时间**: 2025-08-31 *分析对象**: IMPLEMENTATION_PLAN.md中声称完成的工作 *分析结论**: ...
+- `docs/04_系统报告文档/项目清理分析完成报告.md` | md | LOC 152 | 项目清理分析完成报告 *报告类型**: 项目代码清理和问题识别分析报告 *项目名称**: lianghuakaifa_v2 (五层架构量化交易系统) *生成时间...
+- `docs/04_系统报告文档/项目清理最终完成报告.md` | md | LOC 176 | 项目清理最终完成报告 *报告类型**: 项目代码清理和优化最终报告 *项目名称**: lianghuakaifa_v2 (五层架构量化交易系统) *完成时间**...
+- `docs/05_知识积累文档/工作总结.md` | md | LOC 140 | 
+- `docs/06_工具配置文档/API文档/akshare_apis_structured.json` | json | LOC 0 | 
+- `docs/06_工具配置文档/API文档/tushare_api_compact_summary.json` | json | LOC 3351 | 
+- `docs/06_工具配置文档/API文档/tushare_apis_structured.json` | json | LOC 11920 | 
+- `docs/06_工具配置文档/WSL免密sudo手动配置指南.md` | md | LOC 59 | WSL免密sudo手动配置指南 # 🎯 当前状态
+- `docs/06_工具配置文档/WSL免密sudo统一配置方案.md` | md | LOC 84 | WSL免密sudo统一配置方案 # 🎯 配置目标
+- `docs/06_工具配置文档/create_clickhouse_tables.sql` | sql | LOC 60 | 
+- `docs/06_工具配置文档/create_clickhouse_tables_fixed.sql` | sql | LOC 65 | 
+- `docs/06_工具配置文档/redis_structure_design.md` | md | LOC 22 | Redis键命名规范和结构定义 基于四层存储架构HOT层设计 # 实时行情数据
+- `docs/06_工具配置文档/开发工具/README.md` | md | LOC 54 | 开发工具目录 # 📋 目录说明
+- `docs/06_工具配置文档/开发工具/coverage_report` | binary | LOC 472 | 
+- `docs/08_深度测试体系/00_测试执行总指南.md` | md | LOC 253 | 
+- `docs/08_深度测试体系/01_存储层测试指令_轨道A.md` | md | LOC 821 | 
+- `docs/08_深度测试体系/02_适配器层测试指令_轨道B.md` | md | LOC 1082 | 轨道B测试指令 - 适配器层测试专家 # 📋 角色定义 *角色**: 适配器层测试专家 (Track B) *层级**: L_ADAPTER *优先级**: P...
+- `docs/08_深度测试体系/03_服务层测试指令_轨道C.md` | md | LOC 1507 | 轨道C测试指令 - 服务层测试专家 # 📋 角色定义 *角色**: 服务层测试专家 (Track C) *层级**: L_SERVICE *优先级**: P0 ...
+- `docs/08_深度测试体系/04_网关层测试指令_轨道D.md` | md | LOC 1934 | 轨道D测试指令 - 网关层测试专家 # 📋 角色定义 *角色**: 网关层测试专家 (Track D) *层级**: L_GATEWAY *优先级**: P1 ...
+- `docs/08_深度测试体系/05_UI层测试指令_轨道E.md` | md | LOC 1787 | 轨道E测试指令 - UI层测试专家 # 📋 角色定义 *角色**: UI层测试专家 (Track E) *层级**: L_UI *优先级**: P2 (中等优先...
+- `docs/08_深度测试体系/06_集成测试指令_轨道F.md` | md | LOC 1601 | 轨道F测试指令 - 集成测试专家 # 📋 角色定义 *角色**: 集成测试专家 (Track F) *层级**: 全系统集成层 *优先级**: P0 (最高优先...
+- `docs/08_深度测试体系/07_实盘模拟测试指令_轨道G.md` | md | LOC 898 | 轨道G-实盘模拟测试指令 *角色**: 实盘模拟测试专家 *优先级**: P3-VALIDATION (系统验收前最终验证) *依赖关系**: 依赖轨道A-F全...
+- `docs/08_深度测试体系/07_实盘模拟测试指令_轨道G_修订版.md` | md | LOC 516 | 轨道G-实盘模拟测试指令 (修订版v2.0) *基于多专家决策系统v3.0评估结果的安全强化版本** *角色**: 实盘模拟测试专家 *优先级**: P0-CR...
+- `docs/08_深度测试体系/track_a_concurrent_test.py` | python | LOC 121 | 并发压力测试
+- `docs/08_深度测试体系/track_a_consistency_test.py` | python | LOC 156 | 数据一致性和ACID测试
+- `docs/08_深度测试体系/track_a_final_report.py` | python | LOC 173 | 生成存储层测试报告
+- `docs/08_深度测试体系/track_a_performance_test.py` | python | LOC 244 | 存储层性能基准测试
+- `docs/08_深度测试体系/track_a_storage_health_test.py` | python | LOC 173 | 存储服务连接验证脚本
+- `docs/08_深度测试体系/track_b_test_report.md` | md | LOC 46 | 轨道B适配器层测试完成报告 *测试完成时间**: 2025-08-31T04:19:05.936507 *总体评分**: 94.5/100 *测试状态**: C...
+- `docs/08_深度测试体系/track_c_gateway_test_comprehensive_report.md` | md | LOC 130 | 轨道C服务层测试综合报告 *文档版本**: v1.0 *测试执行时间**: 2025-08-31 *测试专家**: 服务层测试专家 (轨道C) *测试状态**:...
+- `docs/08_深度测试体系/track_d_gateway_test_comprehensive_report.md` | md | LOC 229 | Track D - 网关层深度测试综合报告 *文档版本**: v1.0 *创建日期**: 2025-08-30 *测试执行人**: Claude Code AI...
+- `docs/08_深度测试体系/track_e_ui_test_comprehensive_report.md` | md | LOC 242 | 轨道E测试完成报告 - UI层测试专家 *测试时间**: 2025-08-30 04:25-04:45 (20分钟) *测试专家**: UI层测试专家 (轨道E...
+- `docs/08_深度测试体系/track_f_integration_test_comprehensive_report.md` | md | LOC 236 | Track F - 集成测试深度测试综合报告 *文档版本**: v1.0 *创建日期**: 2025-08-31 *测试执行人**: Claude Code A...
+- `docs/08_深度测试体系/track_g_comprehensive_test_report.md` | md | LOC 264 | 轨道G实盘模拟测试综合报告 *测试轨道**: 轨道G - 实盘模拟测试 *报告类型**: 综合评估与实施就绪报告 *报告版本**: v2.0 (基于多专家决策系...
+- `docs/08_深度测试体系/track_g_expert_evaluation_comparison.md` | md | LOC 333 | 轨道G多专家决策系统评估对比详情 *评估框架**: 多专家决策系统v3.0 *评估专家**: 7位核心专家 *评估时间**: 2025-08-31 *对比版本*...
+- `docs/08_深度测试体系/文档目录索引.md` | md | LOC 189 | 深度测试体系文档目录索引 *文档版本**: v1.0 *创建日期**: 2025-08-30 *维护状态**: 生产级 *适用范围**: lianghuakai...
+- `docs/08_深度测试体系/轨道G修订版多专家审核记录.md` | md | LOC 211 | 轨道G修订版实盘模拟测试方案 - 多专家决策系统v3.0二次审核记录 *文件版本**: v1.0 *审核类型**: 修订方案二次评估 *审核时间**: 2025...
+- `docs/99_AI助手工作流/MetaGPT_使用指南.md` | md | LOC 29 | MetaGPT 使用指南（lianghuakaifa_v2）
+- `docs/DRY核心设计理念提取.md` | md | LOC 254 | 
+- `docs/GPT-Prompt-Hub-main/American-Buddy-Language-Coach.md` | md | LOC 20 | **Role: American Buddy Language Coach** # **Profile**
+- `docs/GPT-Prompt-Hub-main/Book-Recommendation-Expert.md` | md | LOC 28 | Book Recommendation Expert # **Role: Book Recommendation Expert** # **Profile:**
+- `docs/GPT-Prompt-Hub-main/GPT-GeniusBoost.md` | md | LOC 35 | Intro
+- `docs/GPT-Prompt-Hub-main/Project-Naming-Master.md` | md | LOC 33 | Intro
+- `docs/GPT-Prompt-Hub-main/README.md` | md | LOC 21 | GPT-Prompt-Hub
+- `docs/README.md` | md | LOC 277 | lianghuakaifa_v2 量化交易系统 *现代化五层架构的专业量化交易平台**
+- `docs/api_reference.md` | md | LOC 503 | API 接口文档 *lianghuakaifa_v2 RESTful API 完整参考**
+- `docs/deployment_guide.md` | md | LOC 521 | 生产环境部署指南 *lianghuakaifa_v2 生产部署完整方案**
+- `docs/reports/README.md` | md | LOC 31 | Reports 目录说明 *系统报告和分析文档集合** # 📊 报告分类 ## 性能报告
+- `docs/reports/performance_benchmark_report.md` | md | LOC 134 | lianghuakaifa_v2 性能基准测试报告 *测试时间**: 2025-08-29 *测试环境**: Windows 11, Python 3.12.3...
+- `docs/user_guide.md` | md | LOC 711 | 用户使用指南 *lianghuakaifa_v2 量化交易系统完整使用教程**
+- `docs/临时对话.ipynb` | ipynb | LOC 1576 | 
+- `docs/文档目录索引.md` | md | LOC 82 | lianghuakaifa_v2 文档目录索引 # 📁 文档重新组织说明
+- `docs/新方案用户监督控制系统设计_v1.0.md` | md | LOC 297 | 用户监督控制系统设计 - Claude Code多智能体协同 # 🎯 设计理念 *用户始终掌控全局**：AI是执行工具，用户是决策者和监督者。通过多层次监督机制...
+- `docs/新架构_Claude_Code原生多智能体协同开发方案_v1.0.md` | md | LOC 234 | Claude Code原生多智能体协同开发方案 v1.0 # 🎯 方案概述
+- `docs/配置架构最佳实践指南.md` | md | LOC 201 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `docs/项目历史分析/00_导航文档/README.md` | md | LOC 154 | lianghuakaifa_v2项目历史分析文档导航 (已重构为分层管理)
+- `docs/项目历史分析/00_导航文档/分层目录说明.md` | md | LOC 140 | 项目历史分析 - 分层目录说明
+- `docs/项目历史分析/00_导航文档/文档索引.yaml` | yaml | LOC 111 | lianghuakaifa_v2项目历史分析文档索引
+- `docs/项目历史分析/01_核心分析报告/lianghuakaifa_v2项目完整开发历程分析报告.md` | md | LOC 1824 | lianghuakaifa_v2项目完整开发历程分析报告
+- `docs/项目历史分析/01_核心分析报告/多智能体协同开发标准方案.md` | md | LOC 764 | 多智能体协同开发标准方案
+- `docs/项目历史分析/02_附属专业文档/附属文档1_多智能体协同开发实施指南.md` | md | LOC 596 | 多智能体协同开发实施指南
+- `docs/项目历史分析/02_附属专业文档/附属文档2_协作模式最佳实践库.yaml` | yaml | LOC 855 | 
+- `docs/项目历史分析/02_附属专业文档/附属文档3_问题解决方案知识库.md` | md | LOC 829 | 问题解决方案知识库
+- `docs/项目历史分析/02_附属专业文档/附属文档4_技术架构演进史.yaml` | yaml | LOC 934 | 
+- `docs/项目历史分析/02_附属专业文档/附属文档5_用户-AI协作案例集.md` | md | LOC 825 | 用户-AI协作案例集
+- `docs/项目历史分析/02_附属专业文档/附属文档补充_Claude响应质量分析.md` | md | LOC 237 | Claude响应质量分析
+- `docs/项目历史分析/02_附属专业文档/附属文档补充_反复强调要点清单.md` | md | LOC 151 | 反复强调要点清单
+- `docs/项目历史分析/02_附属专业文档/附属文档补充_用户需求演进时间线.md` | md | LOC 125 | 用户需求演进时间线
+- `docs/项目历史分析/03_分析工作文档/00_完整数据源分析.md` | md | LOC 128 | 完整对话数据源分析报告
+- `docs/项目历史分析/03_分析工作文档/01_内容分类标记.md` | md | LOC 134 | 项目历史对话内容分类标记
+- `docs/项目历史分析/03_分析工作文档/02_对话深度分析.yaml` | yaml | LOC 274 | 项目历史对话深度分析报告 根据历史整理.md的YAML模板对关键对话进行结构化分析 生成时间: 2025-09-07
+- `docs/项目历史分析/03_分析工作文档/03_模式趋势分析.md` | md | LOC 173 | 项目历史对话模式识别和趋势分析
+- `docs/项目历史分析/03_分析工作文档/04_总协调员核心发现汇总.yaml` | yaml | LOC 143 | 总协调员核心发现汇总报告 基于前10个subagent分析结果的核心模式提取 生成时间: 2025-09-07 协调状态: 5对话50subagent并发执行中
+- `docs/项目历史分析/03_分析工作文档/05_内容分类标记汇总.md` | md | LOC 130 | 项目历史对话内容分类标记汇总报告
+- `docs/项目历史分析/03_分析工作文档/06_第一阶段交叉验证汇总.yaml` | yaml | LOC 180 | 
+- `docs/项目历史分析/03_分析工作文档/07_核心模式深度识别报告.yaml` | yaml | LOC 317 | 
+- `docs/项目历史分析/04_重构指导文档/Claude原生多智能体V2到V3重构完整信息包.md` | md | LOC 684 | Claude原生多智能体协同 - V2到V3重构完整信息包
+- `docs/项目历史分析/04_重构指导文档/MGX专用_lianghuakaifa_v3重构信息包.md` | md | LOC 399 | MGX专用 - lianghuakaifa_v3重构完整信息包
+- `docs/项目历史分析/04_重构指导文档/MGX快速启动指南.md` | md | LOC 195 | MGX快速启动指南 - lianghuakaifa_v3重构
+- `docs/项目历史分析/05_根目录历史文档/Agent_P6_文档同步问题分析报告.yaml` | yaml | LOC 275 | lianghuakaifa_v2 项目文档同步问题分析报告
+- `docs/项目历史分析/05_根目录历史文档/Agent_P7_开发流程问题分析报告.yaml` | yaml | LOC 627 | Agent-P7 开发流程问题分析报告 专注分析：随意开发到规范化的转变过程 生成时间: 2025-09-08 分析范围: lianghuakaifa_v2项目...
+- `docs/项目历史分析/05_根目录历史文档/Claude协作模式演进与经验总结分析报告.yaml` | yaml | LOC 199 | Claude协作模式演进与经验总结分析报告
+- `docs/项目历史分析/05_根目录历史文档/README.md` | md | LOC 108 | 根目录历史文档 - 原始分析文档集合
+- `docs/项目历史分析/05_根目录历史文档/lianghuakaifa_v2_四层存储架构设计和数据处理分析报告.yaml` | yaml | LOC 264 | lianghuakaifa_v2项目四层存储架构设计和数据处理分析报告 # 报告元信息
+- `docs/项目历史分析/05_根目录历史文档/lianghuakaifa_v2_架构演进与协作模式分析.yaml` | yaml | LOC 189 | lianghuakaifa_v2 项目架构演进与协作模式建立分析 基于9.2MB对话日志的深度分析报告 分析时间: 2025-09-07 分析范围: 项目初期架...
+- `docs/项目历史分析/05_根目录历史文档/lianghuakaifa_v2五层架构技术债务分析报告.yaml` | yaml | LOC 793 | 🏗️ lianghuakaifa_v2 五层架构技术债务分析报告 # 📋 报告概览
+- `docs/项目历史分析/05_根目录历史文档/代码质量问题分析报告_Agent-P4.yaml` | yaml | LOC 531 | lianghuakaifa_v2 代码质量问题分析报告 Agent-P4 专业分析: 代码质量问题识别与改进过程研究 分析时间: 2025-09-07 数据源:...
+- `docs/项目历史分析/05_根目录历史文档/历史整理.md` | md | LOC 453 | 完整对话记录分析与需求整理方案 # 🎯 方案目标
+- `docs/项目历史分析/05_根目录历史文档/多专家审核机制建立分析报告.yaml` | yaml | LOC 356 | 多专家审核机制建立分析报告 基于项目启动期Claude对话日志分析 分析时间: 2025-09-07 数据源: a0afc358-31ea-4d8a-91b2-...
+- `docs/项目历史分析/05_根目录历史文档/多智能体体系技术债务匹配分析与优化建议.yaml` | yaml | LOC 296 | 多智能体体系技术债务匹配分析与优化建议 生成时间: 2025-09-08 分析基础: 五层架构技术债务分析 + 智能体系统验证报告
+- `docs/项目历史分析/05_根目录历史文档/时间段T5_核心开发爆发期_2025-09-01_分析报告.yaml` | yaml | LOC 168 | 
+- `docs/项目历史分析/05_根目录历史文档/架构混乱问题分析报告_Agent-P1.yaml` | yaml | LOC 384 | Agent-P1架构混乱问题分析报告 专注分析架构混乱问题（接口重复、组件冗余的发现和解决）
+- `docs/项目历史分析/05_根目录历史文档/模块重构指南制定和应用过程分析报告.yaml` | yaml | LOC 274 | 
+- `docs/项目历史分析/README.md` | md | LOC 143 | lianghuakaifa_v2项目历史分析 - 分层文档管理体系
+- `docs/项目历史分析/文档体系呼应关系图.md` | md | LOC 176 | 项目历史分析 - 文档体系呼应关系图
+
+### examples
+- `examples/implementation_demo.py` | python | LOC 375 | 多专家决策系统实施效果演示
+
+### other
+- `.claude/README-AGENTS.md` | md | LOC 73 | Claude Code 标准化Agent系统
+- `.claude/agents/agent-system-validator.py` | python | LOC 510 | 智能体系统验证器
+- `.claude/agents/agent-testing-suite.py` | python | LOC 463 | Claude Sub-Agent 系统测试验证套件
+- `.claude/agents/api-specialist.md` | md | LOC 55 | 
+- `.claude/agents/claude-optimization-specialist-enhanced.md` | md | LOC 42 | 
+- `.claude/agents/claude-optimizer.md` | md | LOC 72 | 
+- `.claude/agents/comprehensive-multi-agent-development-plan.md` | md | LOC 471 | 完善的多智能体开发方案
+- `.claude/agents/coordination-workflow-enhanced.md` | md | LOC 42 | 
+- `.claude/agents/coordination-workflow.yaml` | yaml | LOC 279 | Claude Sub-Agent 协调工作流配置 量化交易系统五层架构协同开发工作流
+- `.claude/agents/data-engineer.md` | md | LOC 55 | 
+- `.claude/agents/deployment-summary.json` | json | LOC 17 | 
+- `.claude/agents/devops-specialist.md` | md | LOC 55 | 
+- `.claude/agents/documentation-specialist.md` | md | LOC 55 | 
+- `.claude/agents/dynamic-agent-enhancer.py` | python | LOC 823 | 动态智能体完善系统
+- `.claude/agents/dynamic-enhancement-report.md` | md | LOC 125 | 动态智能体完善报告
+- `.claude/agents/dynamic-enhancement-results.json` | json | LOC 207 | 
+- `.claude/agents/frontend-specialist.md` | md | LOC 55 | 
+- `.claude/agents/historical-analysis-specialist-enhanced.md` | md | LOC 42 | 
+- `.claude/agents/historical-analyst.md` | md | LOC 72 | 
+- `.claude/agents/innovation-coordinator.md` | md | LOC 72 | 
+- `.claude/agents/innovation-management-specialist-enhanced.md` | md | LOC 42 | 
+- `.claude/agents/l-adapter-specialist.md` | md | LOC 125 | 
+- `.claude/agents/l-gateway-specialist.md` | md | LOC 149 | 
+- `.claude/agents/l-service-specialist.md` | md | LOC 100 | 
+- `.claude/agents/l-storage-specialist.md` | md | LOC 69 | 
+- `.claude/agents/l-ui-specialist.md` | md | LOC 210 | 
+- `.claude/agents/market-data-specialist.md` | md | LOC 67 | 
+- `.claude/agents/project-coordinator.md` | md | LOC 55 | 
+- `.claude/agents/qa-coordinator.md` | md | LOC 238 | 
+- `.claude/agents/qa-engineer.md` | md | LOC 55 | 
+- `.claude/agents/quant-analyst.md` | md | LOC 67 | 
+- `.claude/agents/quant-architect-enhanced.md` | md | LOC 42 | 
+- `.claude/agents/quant-architect.md` | md | LOC 172 | 
+- `.claude/agents/senior-developer.md` | md | LOC 55 | 
+- `.claude/agents/standard-coordination-workflow.yaml` | yaml | LOC 110 | 标准化Agent协调工作流 基于Claude Code原生协作机制
+- `.claude/agents/standardized-agent-system.py` | python | LOC 445 | 标准化智能体系统设计器
+- `.claude/agents/system-architect.md` | md | LOC 55 | 
+- `.claude/agents/system-validation-report.md` | md | LOC 122 | 智能体系统验证报告
+- `.claude/agents/validation-results.json` | json | LOC 578 | 
+- `.claude/settings.local.json` | json | LOC 9 | 
+- `.coverage` | binary | LOC 74 | 
+- `.env` | binary | LOC 113 | 生产环境配置 - lianghuakaifa_v2项目 ============================================= 创建时间: ...
+- `.github/workflows/ci.yml` | yml | LOC 107 | 
+- `.gitignore` | binary | LOC 324 | Lianghua Quantitative Trading System v2 - Git Ignore Configuration Generated for...
+- `.idea/.gitignore` | binary | LOC 8 | 默认忽略的文件
+- `.idea/inspectionProfiles/Project_Default.xml` | xml | LOC 6 | 
+- `.idea/inspectionProfiles/profiles_settings.xml` | xml | LOC 6 | 
+- `.idea/lianghuakaifa_v2.iml` | iml | LOC 8 | 
+- `.idea/misc.xml` | xml | LOC 7 | 
+- `.idea/modules.xml` | xml | LOC 8 | 
+- `.idea/vcs.xml` | xml | LOC 7 | 
+- `.idea/workspace.xml` | xml | LOC 109 | 
+- `.roo/mcp.json` | json | LOC 1 | 
+- `AGENTS.md` | md | LOC 8 | Repository Guidelines
+- `CLAUDE.md` | md | LOC 525 | Claude工作指南 - lianghuakaifa_v2项目
+- `CLICKHOUSE_CONFIG_STATUS_FOR_GPT5.md` | md | LOC 131 | 🔧 ClickHouse配置状态报告 - GPT5更新参考 # 📊 当前配置状态 ## ✅ **已完成的配置更新** ### **1. 配置管理器已更新**
+- `Claude文档体系/00_文档导航/01_文档地图.yaml` | yaml | LOC 47 | Claude文档体系导航地图
+- `Claude文档体系/00_文档导航/02_项目架构概述.yaml` | yaml | LOC 90 | 
+- `Claude文档体系/00_文档导航/03_常见场景快速定位.yaml` | yaml | LOC 51 | 常见场景快速定位指南
+- `Claude文档体系/00_文档导航/04_Claude使用提示.yaml` | yaml | LOC 65 | Claude高效使用文档体系指南
+- `Claude文档体系/00_文档导航/05_Claude智能选择指南.yaml` | yaml | LOC 86 | Claude文档体系智能选择总指南 # 🤖 Claude大模型专用决策系统 ## 核心选择原理
+- `Claude文档体系/00_文档导航/_编写指南.yaml` | yaml | LOC 61 | 文档导航模块编写指南 # 🤖 大模型使用指导 (新增核心指导) ## 何时使用本目录文档:
+- `Claude文档体系/01_每日高频/01_1_快速启动命令.yaml` | yaml | LOC 70 | 快速启动命令集合
+- `Claude文档体系/01_每日高频/01_关键命令速查.yaml` | yaml | LOC 67 | 
+- `Claude文档体系/01_每日高频/02_统一配置管理.yaml` | yaml | LOC 225 | 
+- `Claude文档体系/01_每日高频/03_五层架构定位.yaml` | yaml | LOC 25 | 五层架构功能定位指南
+- `Claude文档体系/01_每日高频/04_问题诊断路径.yaml` | yaml | LOC 8 | 问题诊断路径指南 - 待填充
+- `Claude文档体系/01_每日高频/05_代码变更影响.yaml` | yaml | LOC 8 | 代码变更影响评估 - 待填充
+- `Claude文档体系/01_每日高频/06_质量检查清单.yaml` | yaml | LOC 8 | 质量检查清单 - 待填充
+- `Claude文档体系/01_每日高频/_编写指南.yaml` | yaml | LOC 61 | 每日高频模块编写指南 # 🤖 Claude大模型文档选择指导 ## Claude何时读取本目录文档:
+- `Claude文档体系/01_每日高频/_重新规划方案.yaml` | yaml | LOC 33 | # 01_每日高频目录内容重新定义 ## 🎯 目录重新定位 *核心原则**: 01_每日高频专门存放Claude日常工作中80%时间会用到的**操作性**文档，...
+- `Claude文档体系/02_量化业务专业/01_量化库集成开发.yaml` | yaml | LOC 117 | 
+- `Claude文档体系/02_量化业务专业/02_策略开发流程.yaml` | yaml | LOC 5 | 策略开发流程 - 待填充
+- `Claude文档体系/02_量化业务专业/03_回测验证标准.yaml` | yaml | LOC 6 | 回测验证标准 - 待填充
+- `Claude文档体系/02_量化业务专业/04_风险控制实施.yaml` | yaml | LOC 6 | 风险控制实施 - 待填充
+- `Claude文档体系/02_量化业务专业/05_数据源集成指导.yaml` | yaml | LOC 6 | 数据源集成指导 - 待填充
+- `Claude文档体系/02_量化业务专业/06_四层存储策略.yaml` | yaml | LOC 265 | 四层存储策略配置与启动验证报告
+- `Claude文档体系/02_量化业务专业/_编写指南.yaml` | yaml | LOC 15 | 量化业务专业模块编写指南 # 模块目标
+- `Claude文档体系/03_开发工具链/01_DRY理念应用.yaml` | yaml | LOC 6 | DRY理念应用 - 待填充
+- `Claude文档体系/03_开发工具链/02_测试策略指导.yaml` | yaml | LOC 6 | 测试策略指导 - 待填充
+- `Claude文档体系/03_开发工具链/03_调试工具使用.yaml` | yaml | LOC 6 | 调试工具使用 - 待填充
+- `Claude文档体系/03_开发工具链/04_性能优化指导.yaml` | yaml | LOC 6 | 性能优化指导 - 待填充
+- `Claude文档体系/03_开发工具链/05_安全合规检查.yaml` | yaml | LOC 6 | 安全合规检查 - 待填充
+- `Claude文档体系/03_开发工具链/_编写指南.yaml` | yaml | LOC 6 | _编写指南 - 待填充
+- `Claude文档体系/03_开发工具链/架构误判预防指南_v1.0.md` | md | LOC 361 | 架构误判预防指南 v1.0 *创建时间**: 2025-09-06 *基于经验**: L_STORAGE项目100%避免重大架构误判的成功实践 *指南等级**:...
+- `Claude文档体系/03_开发工具链/模块重构完整指南_v3.0.md` | md | LOC 587 | 模块重构完整指南 v3.0 *创建时间**: 2025-09-06 *基于经验**: L_STORAGE三阶段完整修复项目100%成功实践 *指南等级**: P...
+- `Claude文档体系/03_开发工具链/辅助参考" && mv E:AIcode_2lianghualianghuakaifa_v2Claude文档体系03_开发工具链架构误判预防指南_v1.0.md E:AIcode_2lianghualianghuakaifa_v2Claude文档体系03_开发工具链辅助参考"` | md e:aicode_2lianghualianghuakaifa_v2claude文档体系03_开发工具链辅助参考" | LOC 337 | 基于历史分析的模块重构方法论 v2.0 *创建时间**: 2025-09-06 *基于经验**: L_STORAGE三阶段完整修复项目成功实践 *方法论等级**...
+- `Claude文档体系/03_开发工具链/辅助参考/README.md` | md | LOC 39 | 模块重构辅助参考文档 # 📁 目录说明
+- `Claude文档体系/03_开发工具链/辅助参考/多专家评估体系完整指南_v2.0.md` | md | LOC 605 | 多专家评估体系完整指南 v2.0 *创建时间**: 2025-09-06 *基于实践**: L_STORAGE项目24位专家7轮评估成功经验 *指南等级**: ...
+- `Claude文档体系/04_协作管理/01_并行开发快速启动.yaml` | yaml | LOC 99 | 
+- `Claude文档体系/04_协作管理/02_Claude协作规范.yaml` | yaml | LOC 6 | Claude协作规范 - 待填充
+- `Claude文档体系/04_协作管理/03_Claude工作流执行引导系统_v1.0.yaml` | yaml | LOC 172 | Claude工作流执行引导系统 v1.0 确保Claude按照标准工作流执行任务的完整机制 创建时间: 2025-09-04 =================...
+- `Claude文档体系/04_协作管理/03_任务状态管理.yaml` | yaml | LOC 6 | 任务状态管理 - 待填充
+- `Claude文档体系/04_协作管理/04_Claude工作流自动执行示例演示_v1.0.yaml` | yaml | LOC 194 | Claude工作流自动执行示例演示 v1.0 展示Claude如何自动识别任务并执行相应工作流 创建时间: 2025-09-04 ===============...
+- `Claude文档体系/04_协作管理/04_问题记录追踪.yaml` | yaml | LOC 6 | 问题记录追踪 - 待填充
+- `Claude文档体系/04_协作管理/05_文档维护流程.yaml` | yaml | LOC 220 | 文档维护流程指南
+- `Claude文档体系/04_协作管理/05_用户简明使用指南_v1.0.md` | md | LOC 44 | 如何让Claude按工作流执行 - 用户简明指南 # 🎯 核心解决方案 ## 方法1: 使用标准关键词（推荐，自动识别）
+- `Claude文档体系/04_协作管理/06_版本发布流程.yaml` | yaml | LOC 6 | 版本发布流程 - 待填充
+- `Claude文档体系/04_协作管理/_编写指南.yaml` | yaml | LOC 6 | _编写指南 - 待填充
+- `Claude文档体系/05_参考手册/01_数据库配置参考.yaml` | yaml | LOC 153 | 
+- `Claude文档体系/05_参考手册/02_配置参数大全.yaml` | yaml | LOC 6 | 配置参数大全 - 待填充
+- `Claude文档体系/05_参考手册/03_完整API参考.yaml` | yaml | LOC 6 | 完整API参考 - 待填充
+- `Claude文档体系/05_参考手册/04_故障排查手册.yaml` | yaml | LOC 6 | 故障排查手册 - 待填充
+- `Claude文档体系/05_参考手册/05_依赖库使用手册.yaml` | yaml | LOC 6 | 依赖库使用手册 - 待填充
+- `Claude文档体系/05_参考手册/06_量化交易术语.yaml` | yaml | LOC 6 | 量化交易术语 - 待填充
+- `Claude文档体系/05_参考手册/_编写指南.yaml` | yaml | LOC 6 | _编写指南 - 待填充
+- `Claude文档体系/06_模块开发指南/01_L_UI开发指南.yaml` | yaml | LOC 109 | L_UI用户界面层开发指南
+- `Claude文档体系/06_模块开发指南/02_L_GATEWAY开发指南.yaml` | yaml | LOC 128 | L_GATEWAY网关层开发指南
+- `Claude文档体系/06_模块开发指南/03_L_SERVICE开发指南.yaml` | yaml | LOC 79 | L_SERVICE业务服务层开发指南
+- `Claude文档体系/06_模块开发指南/04_L_ADAPTER开发指南.yaml` | yaml | LOC 82 | L_ADAPTER适配器层开发指南
+- `Claude文档体系/06_模块开发指南/05_L_STORAGE开发指南.yaml` | yaml | LOC 142 | L_STORAGE存储层开发指南
+- `Claude文档体系/06_模块开发指南/06_数据下载器开发指南.yaml` | yaml | LOC 208 | 数据下载器开发指南
+- `Claude文档体系/06_模块开发指南/_编写指南.yaml` | yaml | LOC 91 | 模块开发指南编写规范 # 🤖 Claude大模型文档选择指导 ## Claude何时读取本目录文档:
+- `Claude文档体系/07_工作流程体系/00_工作流设计元框架_v1.0.yaml` | yaml | LOC 169 | 工作流设计元框架 v1.1 基于多专家决策系统审核优化版本 (评分: 9.2/10 A级通过) 创建时间: 2025-09-04，冲突管理增强: 2025-09...
+- `Claude文档体系/07_工作流程体系/01_工作流设计元工作流_v1.0.yaml` | yaml | LOC 250 | 工作流设计元工作流 v1.0 制造工作流的工作流 - 铲子中的铲子 基于多专家决策系统审核 (综合评分: 8.9/10) 创建时间: 2025-09-04 下次...
+- `Claude文档体系/07_工作流程体系/02_文档整理工作流_v1.0.yaml` | yaml | LOC 301 | 文档整理工作流 v1.0 三目录整合专用 - 核心整理铲子 基于工作流设计元工作流_v1.0创建 创建时间: 2025-09-04 预计首次优化: 实际使用5次...
+- `Claude文档体系/07_工作流程体系/03_模块重构工作流_v1.0.yaml` | yaml | LOC 393 | 模块重构工作流 v1.0 五层架构专用重构铲子 - P1级核心开发工作流 基于工作流设计元工作流_v1.0创建 创建时间: 2025-09-04 适用范围: L...
+- `Claude文档体系/07_工作流程体系/04_新模块开发全生命周期工作流_v1.0.yaml` | yaml | LOC 344 | 新模块开发全生命周期工作流 v1.0 从需求到部署的完整开发铲子 - P1级核心开发工作流 基于工作流设计元工作流_v1.0创建 创建时间: 2025-09-0...
+- `Claude文档体系/07_工作流程体系/05_三目录整合迁移详细计划_v1.0.yaml` | yaml | LOC 221 | 三目录整合迁移详细计划 v1.0 基于多专家决策系统审核 + 已建成工作流体系 执行时间预估: 总计4-6小时，可分阶段执行 创建时间: 2025-09-04 ...
+- `Claude文档体系/07_工作流程体系/06_数据库启动与健康监控工作流_v1.0.yaml` | yaml | LOC 327 | 数据库启动与健康监控工作流 v1.0 P0级关键业务工作流 - 系统基础设施 基于工作流设计元工作流_v1.0创建 创建时间: 2025-09-04 触发频率:...
+- `Claude文档体系/07_工作流程体系/07_量化数据获取与存储路由工作流_v1.0.yaml` | yaml | LOC 356 | 量化数据获取与存储路由工作流 v1.0 P0级关键业务工作流 - 数据管道核心 基于工作流设计元工作流_v1.0创建 创建时间: 2025-09-04 触发频率...
+- `Claude文档体系/07_工作流程体系/08_风险控制与紧急处理工作流_v1.0.yaml` | yaml | LOC 363 | 风险控制与紧急处理工作流 v1.0 P0级关键业务工作流 - 资金安全核心 基于工作流设计元工作流_v1.0创建 创建时间: 2025-09-04 触发频率: ...
+- `Claude文档体系/07_工作流程体系/09_量化策略回测与验证工作流_v1.0.yaml` | yaml | LOC 339 | 量化策略回测与验证工作流 v1.0 P1级重要业务工作流 - 策略验证核心 基于工作流设计元工作流_v1.0创建 创建时间: 2025-09-04 触发频率: ...
+- `Claude文档体系/07_工作流程体系/10_系统监控与告警工作流_v1.0.yaml` | yaml | LOC 181 | 系统监控与告警工作流 v1.0 P2级运维支持工作流 - 运维效率优化 基于工作流设计元工作流_v1.0创建 创建时间: 2025-09-04 触发频率: 持续...
+- `Claude文档体系/07_工作流程体系/11_工作流冲突快速处理指南_v1.0.yaml` | yaml | LOC 235 | 工作流冲突快速处理指南 v1.0 Claude执行友好的冲突检测与解决方案 创建时间: 2025-09-04 基于工作流设计元框架_v1.1创建
+- `Claude文档体系/07_工作流程体系/11_系统部署与环境切换工作流_v1.0.yaml` | yaml | LOC 443 | 系统部署与环境切换工作流 v1.0 P1级重要业务工作流 - 生产部署核心 基于工作流设计元工作流_v1.0创建 创建时间: 2025-09-04 触发频率: ...
+- `Claude文档体系/07_工作流程体系/12_自动化测试与质量保证工作流_v1.0.yaml` | yaml | LOC 503 | 自动化测试与质量保证工作流 v1.0 P1级重要业务工作流 - 质量保证核心 基于工作流设计元工作流_v1.0创建 创建时间: 2025-09-04 触发频率:...
+- `Claude文档体系/07_工作流程体系/13_数据备份与灾难恢复工作流_v1.0.yaml` | yaml | LOC 406 | 数据备份与灾难恢复工作流 v1.0 P2级运维支持工作流 - 业务连续性保障 基于工作流设计元工作流_v1.0创建 创建时间: 2025-09-04 触发频率:...
+- `Claude文档体系/07_工作流程体系/14_工作流程体系总索引与使用指南_v1.0.yaml` | yaml | LOC 531 | 工作流程体系总索引与使用指南 v1.0 07_工作流程体系完整导航手册 创建时间: 2025-09-04 维护责任: 系统架构团队 ==============...
+- `Claude文档体系/07_工作流程体系/15_数据下载模块功能验证工作流_v1.0.yaml` | yaml | LOC 521 | 数据下载模块功能验证工作流 v1.0 P1级重要业务工作流 - 数据质量保障核心 基于工作流设计元工作流_v1.0创建 创建时间: 2025-09-04 触发频...
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/完整多调用方式数据源API清单_v5.2.csv` | csv | LOC 608 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/完整详细数据源API接口清单_v6.0.json` | json | LOC 619 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/QMT_API_标准使用模板.md` | md | LOC 284 | QMT API 标准使用模板 # 版本信息
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/README.md` | md | LOC 158 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/akshare数据接口/AKShare_LLM_Reference.json` | json | LOC 0 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/akshare数据接口/README.md` | md | LOC 178 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/akshare数据接口/akshare_apis_from_docs.json` | json | LOC 0 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/tushare数据接口/README.md` | md | LOC 73 | Tushare API 数据汇总报告
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/tushare数据接口/Tushare_API_Guide.ipynb` | ipynb | LOC 479 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/tushare数据接口/Tushare_Complete_API_Docs.ipynb` | ipynb | LOC 6478 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/tushare数据接口/interface_index.json` | json | LOC 1731 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/tushare数据接口/tushare_apis_full.json` | json | LOC 12724 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/tushare数据接口/tushare_apis_summary.json` | json | LOC 3686 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/迅投API文档/README.md` | md | LOC 255 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/迅投API文档/XtQuant_Final_Reference.json` | json | LOC 1933 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/迅投API文档/XtQuant_Focused_Reference.json` | json | LOC 4063 | 
+- `Claude文档体系/11_扩展资料/02.1_数据获取与接口设计/数据源API/迅投API文档/XtQuant_Ultimate_Reference.json` | json | LOC 1389 | 
+- `Claude文档体系/_以模块为对象的内容组织原则.yaml` | yaml | LOC 175 | 以模块为对象的内容组织原则 (多专家系统v9.0评分通过) # 🎯 核心设计原则 ## 模块内聚原则 (专家共识) *定义**: 模块开发指南只包含该模块特有的...
+- `Claude文档体系/_模块开发指南体系设计.yaml` | yaml | LOC 79 | 项目模块级开发指南体系设计 # 🎯 设计理念 ## 核心原则
+- `Claude文档体系/_模块指南与现有体系边界定义.yaml` | yaml | LOC 157 | 模块开发指南与现有体系的清晰边界定义 # 🚨 核心边界原则 ## 内容所有权明确化 (Single Ownership) *原则**: 每类内容只有一个主要负责...
+- `Dockerfile` | dockerfile | LOC 50 | 量化交易系统容器化部署 基于Python 3.10官方镜像
+- `L_STORAGE-codex审查/L_STORAGE_审查报告.md` | md | LOC 91 | L_STORAGE 模块深度审查报告（只读）
+- `L_STORAGE-codex审查/README.txt` | txt | LOC 11 | 
+- `L_STORAGE-codex审查/待办清单.yaml` | yaml | LOC 60 | L_STORAGE 收尾与改进待办清单（只读） 注意：本清单仅描述工作项与优先级，不包含代码修改。
+- `L_STORAGE-codex审查/接口与模型对齐说明.md` | md | LOC 36 | 接口与模型对齐说明（只读）
+- `L_STORAGE-codex审查/验证现状摘录.md` | md | LOC 21 | 验证现状摘录（只读）
+- `L_STORAGE_功能验证测试.py` | python | LOC 246 | L_STORAGE功能验证测试
+- `L_STORAGE_当前状态评估报告.md` | md | LOC 159 | L_STORAGE当前状态评估报告 # 全面验证结果与使用建议 *评估时间**: 2025-09-09 17:56 *评估方法**: 综合状态验证 + 功能验证...
+- `L_STORAGE_综合状态验证.py` | python | LOC 261 | L_STORAGE综合状态验证工具
+- `Makefile` | make | LOC 228 | lianghuakaifa_v2 量化交易系统开发工具集 使用 make <command> 执行各种开发任务
+- `MetaGPT/__init__.py` | python | LOC 0 | Make MetaGPT a package to support module imports.
+- `MetaGPT/config/metagpt.yaml` | yaml | LOC 33 | MetaGPT 配置（不包含敏感信息，请使用环境变量注入）
+- `MetaGPT/llm_client.py` | python | LOC 66 | 
+- `MetaGPT/outputs/20250906_154900/design_plan.md` | md | LOC 10 | 
+- `MetaGPT/playbooks/architecture_refactor.md` | md | LOC 14 | MetaGPT 架构评审与重构 Playbook
+- `MetaGPT/playbooks/feature_delivery.md` | md | LOC 14 | MetaGPT 功能交付 Playbook
+- `MetaGPT/playbooks/product_design.md` | md | LOC 16 | MetaGPT 需求分析与产品设计 Playbook
+- `MetaGPT/run_metagpt.py` | python | LOC 157 | 
+- `MinIO_配置修复工具.py` | python | LOC 178 | MinIO配置修复工具
+- `README.md` | md | LOC 175 | 🚀 lianghuakaifa_v2 - 量化交易系统 v2.0 # 📋 项目概述
+- `__init__.py` | python | LOC 83 | lianghuakaifa_v2 - 现代化量化交易系统重构项目
+- `ccstatusline/.gitignore` | binary | LOC 27 | dependencies (bun install)
+- `ccstatusline/.npmignore` | binary | LOC 29 | Source files
+- `ccstatusline/.vscode/settings.json` | json | LOC 26 | 
+- `ccstatusline/AUTHORS` | binary | LOC 4 | 
+- `ccstatusline/CLAUDE.md` | md | LOC 77 | CLAUDE.md
+- `ccstatusline/LICENSE` | binary | LOC 17 | 
+- `ccstatusline/NOTICE` | binary | LOC 5 | 
+- `ccstatusline/README.md` | md | LOC 317 | 
+- `ccstatusline/bun.lock` | lock | LOC 484 | 
+- `ccstatusline/eslint.config.js` | js | LOC 158 | 
+- `ccstatusline/package-lock.json` | json | LOC 6686 | 
+- `ccstatusline/package.json` | json | LOC 70 | 
+- `ccstatusline/patches/ink@6.2.0.patch` | patch | LOC 17 | 
+- `ccstatusline/screenshots/autoAlign.png` | png | LOC 641 | 
+- `ccstatusline/screenshots/blockTimer.png` | png | LOC 6813 | 
+- `ccstatusline/screenshots/blockTimerSmall.png` | png | LOC 515 | 
+- `ccstatusline/screenshots/ccusage.png` | png | LOC 506 | 
+- `ccstatusline/screenshots/cwdAndSessionCost.png` | png | LOC 750 | 
+- `ccstatusline/screenshots/emojiSupport.png` | png | LOC 1095 | 
+- `ccstatusline/screenshots/global.png` | png | LOC 7694 | 
+- `ccstatusline/scripts/.gitignore` | binary | LOC 2 | 
+- `ccstatusline/scripts/payload.example.json` | json | LOC 25 | 
+- `ccstatusline/scripts/replace-version.ts` | ts | LOC 21 | !/usr/bin/env bun
+- `ccstatusline/src/ccstatusline.ts` | ts | LOC 171 | !/usr/bin/env node
+- `ccstatusline/src/tui/App.tsx` | tsx | LOC 449 | 
+- `ccstatusline/src/tui/components/ColorMenu.tsx` | tsx | LOC 548 | 
+- `ccstatusline/src/tui/components/ConfirmDialog.tsx` | tsx | LOC 57 | 
+- `ccstatusline/src/tui/components/GlobalOverridesMenu.tsx` | tsx | LOC 297 | 
+- `ccstatusline/src/tui/components/InstallMenu.tsx` | tsx | LOC 96 | 
+- `ccstatusline/src/tui/components/ItemsEditor.tsx` | tsx | LOC 431 | 
+- `ccstatusline/src/tui/components/LineSelector.tsx` | tsx | LOC 232 | 
+- `ccstatusline/src/tui/components/MainMenu.tsx` | tsx | LOC 108 | 
+- `ccstatusline/src/tui/components/PowerlineSeparatorEditor.tsx` | tsx | LOC 296 | 
+- `ccstatusline/src/tui/components/PowerlineSetup.tsx` | tsx | LOC 439 | 
+- `ccstatusline/src/tui/components/PowerlineThemeSelector.tsx` | tsx | LOC 205 | 
+- `ccstatusline/src/tui/components/StatusLinePreview.tsx` | tsx | LOC 95 | 
+- `ccstatusline/src/tui/components/TerminalOptionsMenu.tsx` | tsx | LOC 220 | 
+- `ccstatusline/src/tui/components/TerminalWidthMenu.tsx` | tsx | LOC 163 | 
+- `ccstatusline/src/tui/components/index.ts` | ts | LOC 12 | Barrel file - exports all components and their types
+- `ccstatusline/src/tui/index.tsx` | tsx | LOC 1 | 
+- `ccstatusline/src/types/BlockMetrics.ts` | ts | LOC 4 | 
+- `ccstatusline/src/types/ClaudeSettings.ts` | ts | LOC 12 | 
+- `ccstatusline/src/types/ColorEntry.ts` | ts | LOC 9 | 
+- `ccstatusline/src/types/ColorLevel.ts` | ts | LOC 25 | 
+- `ccstatusline/src/types/FlexMode.ts` | ts | LOC 5 | 
+- `ccstatusline/src/types/PowerlineConfig.ts` | ts | LOC 13 | 
+- `ccstatusline/src/types/PowerlineFontStatus.ts` | ts | LOC 4 | 
+- `ccstatusline/src/types/RenderContext.ts` | ts | LOC 13 | 
+- `ccstatusline/src/types/Settings.ts` | ts | LOC 65 | 
+- `ccstatusline/src/types/StatusJSON.ts` | ts | LOC 25 | 
+- `ccstatusline/src/types/TokenMetrics.ts` | ts | LOC 18 | 
+- `ccstatusline/src/types/Widget.ts` | ts | LOC 50 | 
+- `ccstatusline/src/types/index.ts` | ts | LOC 20 | Central export file for all types
+- `ccstatusline/src/utils/claude-settings.ts` | ts | LOC 64 | 
+- `ccstatusline/src/utils/colors.ts` | ts | LOC 403 | 
+- `ccstatusline/src/utils/config.ts` | ts | LOC 106 | 
+- `ccstatusline/src/utils/guid.ts` | ts | LOC 11 | * Generate a GUID (UUID v4) Format: xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx /
+- `ccstatusline/src/utils/jsonl.ts` | ts | LOC 290 | 
+- `ccstatusline/src/utils/migrations.ts` | ts | LOC 136 | 
+- `ccstatusline/src/utils/powerline.ts` | ts | LOC 296 | 
+- `ccstatusline/src/utils/renderer.ts` | ts | LOC 880 | 
+- `ccstatusline/src/utils/terminal.ts` | ts | LOC 110 | 
+- `ccstatusline/src/utils/widgets.ts` | ts | LOC 48 | 
+- `ccstatusline/src/widgets/BlockTimer.ts` | ts | LOC 111 | 
+- `ccstatusline/src/widgets/ContextLength.ts` | ts | LOC 26 | 
+- `ccstatusline/src/widgets/ContextPercentage.ts` | ts | LOC 26 | 
+- `ccstatusline/src/widgets/ContextPercentageUsable.ts` | ts | LOC 26 | 
+- `ccstatusline/src/widgets/CurrentWorkingDir.tsx` | tsx | LOC 123 | 
+- `ccstatusline/src/widgets/CustomCommand.tsx` | tsx | LOC 223 | 
+- `ccstatusline/src/widgets/CustomText.tsx` | tsx | LOC 154 | 
+- `ccstatusline/src/widgets/GitBranch.ts` | ts | LOC 66 | 
+- `ccstatusline/src/widgets/GitChanges.ts` | ts | LOC 85 | 
+- `ccstatusline/src/widgets/GitWorktree.ts` | ts | LOC 69 | 
+- `ccstatusline/src/widgets/Model.ts` | ts | LOC 25 | 
+- `ccstatusline/src/widgets/OutputStyle.ts` | ts | LOC 25 | 
+- `ccstatusline/src/widgets/SessionClock.ts` | ts | LOC 25 | 
+- `ccstatusline/src/widgets/SessionCost.ts` | ts | LOC 29 | 
+- `ccstatusline/src/widgets/TerminalWidth.ts` | ts | LOC 28 | 
+- `ccstatusline/src/widgets/TokensCached.ts` | ts | LOC 26 | 
+- `ccstatusline/src/widgets/TokensInput.ts` | ts | LOC 26 | 
+- `ccstatusline/src/widgets/TokensOutput.ts` | ts | LOC 26 | 
+- `ccstatusline/src/widgets/TokensTotal.ts` | ts | LOC 26 | 
+- `ccstatusline/src/widgets/Version.ts` | ts | LOC 25 | 
+- `ccstatusline/src/widgets/__tests__/GitWorktree.test.ts` | ts | LOC 59 | 
+- `ccstatusline/src/widgets/index.ts` | ts | LOC 20 | 
+- `ccstatusline/tsconfig.json` | json | LOC 26 | 
+- `ccstatusline/vitest.config.ts` | ts | LOC 3 | / <reference types="vitest" />
+- `claude_workspace/CLAUDE_MAIN.md` | md | LOC 607 | 
+- `claude_workspace/CLAUDE_QUICK_REFERENCE.md` | md | LOC 225 | 🚀 Claude 快速参考手册 *版本**: v1.0 *用途**: Claude开发工作的一站式参考 *更新**: 2025-09-01 16:25 # ⚡ ...
+- `claude_workspace/CURRENT_STATUS.md` | md | LOC 209 | 📊 项目当前状态跟踪 *更新时间**: 2025-09-01 16:30 *当前阶段**: 文件整理和claude_workspace系统建设 *总体进度**:...
+- `claude_workspace/DISCARDED_SOLUTIONS_DB.yaml` | yaml | LOC 191 | 🗑️ 淘汰方案记录数据库 版本: v1.0 用途: 记录开发过程中被淘汰的方案和原因，避免后续反复 更新: 2025-09-01 17:50 =========...
+- `claude_workspace/LAYERED_RECORDING_STRATEGY.md` | md | LOC 435 | 📋 Claude Workspace 分层记录策略规范 *策略版本**: v2.0 (基于多专家决策系统优化) *创建时间**: 2025-09-01 15:1...
+- `claude_workspace/MULTI_CLAUDE_COORDINATION.yaml` | yaml | LOC 207 | 🤖 多Claude并行开发协调系统 版本: v1.0 用途: 支持多个Claude实例并行开发，避免冲突，提升效率 更新: 2025-09-01 17:45 =...
+- `claude_workspace/PROBLEM_SOLUTIONS_DB.yaml` | yaml | LOC 277 | 🔧 Claude问题解决方案数据库 版本: v1.0 用途: 避免Claude重复踩坑，快速定位解决方案 更新: 2025-09-01 16:20 ======...
+- `claude_workspace/PROJECT_FILES_REGISTRY.yaml` | yaml | LOC 192 | 🗂️ 项目文件注册表 版本: v1.1 用途: 全局文件状态跟踪，支持多Claude并行开发，关键文件重点记录 更新: 2025-09-01 17:50 ===...
+- `claude_workspace/PROJECT_TREE.md` | md | LOC 587 | 🌳 项目结构树 - 模块级任务管理 *项目**: lianghuakaifa_v2 *架构**: 五层DRY架构 + 四层存储 *更新时间**: 2025-09...
+- `claude_workspace/README.md` | md | LOC 183 | 🤖 Claude Workspace - 智能工作管理体系
+- `claude_workspace/WORKFLOW_GUIDE.md` | md | LOC 1111 | 🔄 Claude 工作流指南 *版本**: v1.0 *更新**: 2025-09-01 *用途**: Claude开发流程标准化指南 # 🎯 核心工作流程
+- `claude_workspace/archive/ARCHIVE_INDEX.md` | md | LOC 64 | 📚 历史项目信息归档索引 *归档时间**: 2025-09-01 *归档原因**: claude_workspace系统建立后，整理历史项目信息以保持项目目录清...
+- `claude_workspace/archive/COMPLETION_SUMMARY.md` | md | LOC 153 | claude_workspace 系统建立完成总结 *完成时间**: 2025-09-01 11:15 *工作会话**: 多对话协作完成 *总工作量**: 约4...
+- `claude_workspace/archive/MIGRATION_MAP.md` | md | LOC 162 | 📋 信息迁移映射表 *创建时间**: 2025-09-01 *迁移版本**: v1.0 *状态**: 🔄 迁移进行中 # 🎯 迁移策略概览
+- `claude_workspace/archive/NEO4J_MIGRATION_PLAN.md` | md | LOC 268 | 📊 Neo4j迁移规划 - 知识图谱升级方案 *创建时间**: 2025-09-01 *规划版本**: v1.0 *当前状态**: 📋 规划阶段 *目标时间**...
+- `claude_workspace/archive/README.md` | md | LOC 84 | claude_workspace 历史信息档案馆 *创建时间**: 2025-09-01 *维护状态**: 活跃归档 *归档原则**: 保持完整历史记录，支持快...
+- `claude_workspace/archive/VERSION_HISTORY.md` | md | LOC 103 | claude_workspace 系统版本历史 *系统名称**: claude_workspace 智能工作管理系统 *创建时间**: 2025-09-01 *...
+- `claude_workspace/archive/completed_modules/decision_records/README.md` | md | LOC 55 | 技术决策记录(ADR) - Claude_Workspace系统 *决策记录格式**: Architecture Decision Records (ADR) ...
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_121322.json` | json | LOC 5707 | 
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_123621.json` | json | LOC 5707 | 
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_123949.json` | json | LOC 15393 | 
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_124020.json` | json | LOC 15401 | 
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_124818.json` | json | LOC 10145 | 
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_124852.json` | json | LOC 10145 | 
+- `claude_workspace/archive/file_tracking_history/file_tracking_20250901_125427.json` | json | LOC 9908 | 
+- `claude_workspace/archive/legacy/IMPLEMENTATION_PLAN_backup_2025-09-01.md` | md | LOC 288 | lianghuakaifa_v2 项目总实施计划 *项目名称**: 量化交易系统全栈重构项目 (lianghuakaifa_v2) *项目描述**: 基于五层渐...
+- `claude_workspace/archive/legacy_plans/IMPLEMENTATION_PLAN_backup.md` | md | LOC 293 | lianghuakaifa_v2 项目总实施计划
+- `claude_workspace/archive/legacy_versions/04_ADAPTER_LAYER_v2/CLAUDE_05_IMPLEMENTATION_GUIDE.md` | md | LOC 305 | 
+- `claude_workspace/archive/legacy_versions/04_ADAPTER_LAYER_v2/HYBRID_STRATEGY_SPECIFICATIONS.md` | md | LOC 119 | 
+- `claude_workspace/archive/legacy_versions/04_ADAPTER_LAYER_v2/THIRD_PARTY_INTEGRATION_EXAMPLES.md` | md | LOC 188 | 
+- `claude_workspace/archive/legacy_versions/04_ADAPTER_LAYER_v2/V2_ADAPTER_DEVELOPMENT_GUIDE.md` | md | LOC 1385 | 🔧 V2适配器统一目录开发指南 v1.0 # 📋 模块概览
+- `claude_workspace/archive/legacy_versions/04_ADAPTER_LAYER_v2/__init__.py` | python | LOC 2 | V2_适配器层文档目录
+- `claude_workspace/archive/project_reports/模块配置引用状态分析报告.md` | md | LOC 90 | 模块配置引用状态分析报告 *分析时间**: 2025-08-31 *分析范围**: 各个模块实际使用的配置系统 *核心发现**: **各模块仍在使用分散的旧配置...
+- `claude_workspace/archive/project_reports/配置系统状态核实报告.md` | md | LOC 96 | 配置系统状态核实报告 *核实时间**: 2025-08-31 *核实范围**: 20个config目录的具体状态和新统一配置管理器的使用情况 *核实结论**: ...
+- `claude_workspace/archive/project_reports/项目实际状态分析报告.md` | md | LOC 87 | 项目实际状态分析报告 *分析时间**: 2025-08-31 *分析对象**: IMPLEMENTATION_PLAN.md中声称完成的工作 *分析结论**: ...
+- `claude_workspace/archive/temp_cleanup/daily_tracking_report_20250901.md` | md | LOC 23 | 📊 每日文件追踪报告 *生成时间**: 2025-09-01 12:48:52 *项目路径**: E:\AI\code_2\lianghua\lianghuak...
+- `claude_workspace/cross_file_issues/TypeScript配置统一问题.md` | md | LOC 91 | 🔧 TypeScript配置统一问题汇总 *问题发现时间**: 2025-09-01 14:55 *影响范围**: UI层多个模块 *问题优先级**: P1-重...
+- `claude_workspace/cross_file_issues/依赖版本统一问题.md` | md | LOC 366 | 📦 依赖版本统一问题汇总 *问题发现时间**: 2025-09-01 15:35 *影响范围**: UI层多个模块 *问题优先级**: P1-重要（影响开发效率...
+- `claude_workspace/cross_file_issues/配置管理完整方案.md` | md | LOC 785 | 配置管理完整方案 *文档类型**: YAML+环境变量混合配置方案完整解决方案 *创建日期**: 2025-08-31 *最后更新**: 2025-09-01 ...
+- `claude_workspace/scripts/claude_workspace_query.py` | python | LOC 306 | claude_workspace智能查询脚本
+- `claude_workspace/scripts/file_tracking_automator.py` | python | LOC 414 | claude_workspace 文件追踪自动化脚本
+- `docker-compose.yml` | yml | LOC 343 | 量化交易系统 Docker Compose 配置 五层架构完整部署方案
+- `dump.rdb` | rdb | LOC 1 | 
+- `l_storage_verification.log` | log | LOC 3 | 
+- `l_storage_verification_report.json` | json | LOC 368 | 
+- `lianghuakaifa_v2.egg-info/PKG-INFO` | binary | LOC 249 | 
+- `lianghuakaifa_v2.egg-info/SOURCES.txt` | txt | LOC 8 | 
+- `lianghuakaifa_v2.egg-info/dependency_links.txt` | txt | LOC 0 | 
+- `lianghuakaifa_v2.egg-info/entry_points.txt` | txt | LOC 4 | 
+- `lianghuakaifa_v2.egg-info/requires.txt` | txt | LOC 72 | 
+- `lianghuakaifa_v2.egg-info/top_level.txt` | txt | LOC 0 | 
+- `nul` | binary | LOC 5 | 
+- `pyproject.toml` | toml | LOC 204 | 
+- `requirements-dev.txt` | txt | LOC 40 | 开发环境专用依赖 包含完整的开发、测试、调试工具
+- `requirements.txt` | txt | LOC 104 | lianghuakaifa_v2 项目依赖清单 File Version: v1.0 Created Date: 2025-08-29 Purpose: 完整的...
+- `requirements_backup.txt` | txt | LOC 97 | 
+- `storage_fix_20250907_191946.log` | log | LOC 20 | 
+- `storage_health_report_20250907_192024.json` | json | LOC 75 | 
+- `temp_view.txt` | txt | LOC 65 | 
+- `tmp_converter_full.txt` | txt | LOC 359 | 
+- `并行协同/Claude-1-架构分析设计/ClickHouse层架构重构方案.yaml` | yaml | LOC 377 | ClickHouse WARM层统一架构重构方案 Version: v1.0 Created: 2025-09-08 Author: Claude-1 SubA...
+- `并行协同/Claude-1-架构分析设计/L_STORAGE_架构现状深度分析报告.yaml` | yaml | LOC 402 | L_STORAGE 四层存储架构现状深度分析报告 # 📋 报告基本信息
+- `并行协同/Claude-1-架构分析设计/MinIO层架构设计方案.yaml` | yaml | LOC 552 | MinIO COLD层分布式存储架构设计方案 Version: v1.0 Created: 2025-09-08 Author: Claude-1 SubAge...
+- `并行协同/Claude-1-架构分析设计/MySQL层架构优化方案.yaml` | yaml | LOC 504 | MySQL COOL层关系型数据架构优化方案 Version: v1.0 Created: 2025-09-08 Author: Claude-1 SubAge...
+- `并行协同/Claude-1-架构分析设计/Redis层架构设计方案.yaml` | yaml | LOC 344 | Redis HOT层标准架构设计方案 Version: v1.0 Created: 2025-09-08 Author: Claude-1 SubAgent-2...
+- `并行协同/Claude-1-架构分析设计/storage_router统一路由系统重构方案.yaml` | yaml | LOC 383 | 
+- `并行协同/Claude-1-架构分析设计/四层存储数据一致性机制设计方案.yaml` | yaml | LOC 477 | 
+- `并行协同/Claude-1-架构分析设计/扩展性架构和弹性伸缩策略设计方案.yaml` | yaml | LOC 632 | 
+- `并行协同/Claude-1-架构分析设计/架构合规验证标准和自动化检查工具方案.yaml` | yaml | LOC 624 | 
+- `并行协同/Claude-1-架构分析设计/统一四层存储配置管理方案.yaml` | yaml | LOC 552 | 
+- `并行协同/Claude-2-代码去重重构/Claude-2纠正完成报告_协作集成版.md` | md | LOC 307 | Claude-2代码去重重构专家 - 协作集成纠正完成报告 基于Claude-1架构分析、Claude-3接口标准化、Claude-4性能优化的协作集成纠正
+- `并行协同/Claude-2-代码去重重构/代码减少统计报告.yaml` | yaml | LOC 171 | 
+- `并行协同/Claude-2-代码去重重构/代码减少统计报告_协作集成版.yaml` | yaml | LOC 190 | Claude-2 代码去重重构专家 - 协作集成版代码减少统计报告 基于Claude-1架构分析、Claude-3接口标准化、Claude-4性能优化的协作集成...
+- `并行协同/Claude-2-代码去重重构/最终验证报告.md` | md | LOC 201 | L_STORAGE代码去重重构 - 最终验证报告
+- `并行协同/Claude-2-代码去重重构/重复代码检测报告.json` | json | LOC 213 | 
+- `并行协同/Claude-3-接口标准化/Claude-3接口标准化项目完整报告.yaml` | yaml | LOC 433 | Claude-3 接口标准化项目完整报告 L_STORAGE 四层存储架构接口标准化实现 Project ID: Claude-3-Interface-Stan...
+- `并行协同/Claude-3-接口标准化/ClickHouse层标准接口实现+测试.py` | python | LOC 976 | File: ClickHouse层标准接口实现+测试.py
+- `并行协同/Claude-3-接口标准化/IStorageService标准接口定义.py` | python | LOC 668 | File: IStorageService标准接口定义.py
+- `并行协同/Claude-3-接口标准化/MinIO层标准接口实现+测试.py` | python | LOC 1013 | File: MinIO层标准接口实现+测试.py
+- `并行协同/Claude-3-接口标准化/MySQL层标准接口实现+验证.py` | python | LOC 1105 | File: MySQL层标准接口实现+验证.py
+- `并行协同/Claude-3-接口标准化/Redis层标准接口实现+性能测试.py` | python | LOC 1038 | File: Redis层标准接口实现+性能测试.py
+- `并行协同/Claude-3-接口标准化/基于Claude-1架构设计的接口标准化纠正方案.yaml` | yaml | LOC 293 | 基于Claude-1架构设计的接口标准化纠正方案 Claude-3 接口标准化工作全面纠正与完善
+- `并行协同/Claude-3-接口标准化/异步批量操作接口增强实现.py` | python | LOC 527 | 异步批量操作接口增强实现
+- `并行协同/Claude-3-接口标准化/接口测试验证系统.py` | python | LOC 731 | 接口测试验证系统
+- `并行协同/Claude-3-接口标准化/接口版本管理系统.py` | python | LOC 526 | 接口版本管理系统
+- `并行协同/Claude-3-接口标准化/接口现状分析报告.yaml` | yaml | LOC 125 | L_STORAGE接口现状分析报告 Claude-3 SubAgent-1 接口现状分析专家 生成时间: 2025-09-08
+- `并行协同/Claude-4-性能优化/Claude-4性能优化完成报告.md` | md | LOC 268 | Claude-4性能优化任务完成报告
+- `并行协同/Claude-4-性能优化/Claude-4性能优化纠正完成报告.md` | md | LOC 297 | Claude-4性能优化纠正完成报告 基于Claude-1架构分析与Claude-3接口标准化完成状态的全面纠正
+- `并行协同/Claude-4-性能优化/Claude-4性能优化纠正方案.yaml` | yaml | LOC 314 | Claude-4 性能优化纠正方案 基于Claude-1架构分析与Claude-3接口标准化成果
+- `并行协同/Claude-4-性能优化/任务分配指令.md` | md | LOC 316 | Claude-4性能优化任务分配指令
+- `并行协同/Claude-5-测试验证/Claude-5测试验证纠正完成报告.yaml` | yaml | LOC 390 | 
+- `并行协同/Claude-5-测试验证/L_STORAGE_VERIFICATION_SCRIPT.py` | python | LOC 624 | L_STORAGE存储层完整功能验证脚本
+- `并行协同/Claude-5-测试验证/L_STORAGE测试现状分析报告.yaml` | yaml | LOC 305 | 
+- `并行协同/Claude-5-测试验证/T+20分钟协调检查点报告.yaml` | yaml | LOC 285 | 
+- `并行协同/Claude-5-测试验证/兼容性测试套件/test_backward_compatibility.py` | python | LOC 629 | File Version: v1.0
+- `并行协同/Claude-5-测试验证/单元测试套件/test_data_consistency_enhanced.py` | python | LOC 764 | 基于Claude-1数据一致性机制设计的增强测试验证套件
+- `并行协同/Claude-5-测试验证/单元测试套件/test_storage_interface_compliance.py` | python | LOC 304 | File Version: v2.0.0 - Claude协同纠正版
+- `并行协同/Claude-5-测试验证/单元测试套件/test_storage_router_core.py` | python | LOC 342 | File Version: v1.0  
+- `并行协同/Claude-5-测试验证/性能测试套件/test_performance_regression.py` | python | LOC 440 | File Version: v1.0
+- `并行协同/Claude-5-测试验证/性能测试套件/test_realistic_performance_benchmarks.py` | python | LOC 820 | 基于Claude-4现实性能目标的企业级性能基准测试套件
+- `并行协同/Claude-5-测试验证/接口测试套件/test_istorage_service_v3_compliance.py` | python | LOC 762 | 基于Claude-3 IStorageService v3.0标准的接口合规性测试套件
+- `并行协同/Claude-5-测试验证/数据一致性测试套件/test_data_consistency_integrity.py` | python | LOC 540 | File Version: v1.0
+- `并行协同/Claude-5-测试验证/测试策略和计划文档.yaml` | yaml | LOC 286 | 
+- `并行协同/Claude-5-测试验证/集成测试套件/test_four_tier_storage_integration.py` | python | LOC 431 | File Version: v1.0
+- `并行协同/Claude-6-数据迁移兼容/API专家最终集成交付报告.md` | md | LOC 380 | API专家 - Claude-3标准接口与Claude-6安全框架集成交付报告
+- `并行协同/Claude-6-数据迁移兼容/Claude-1架构对齐报告_claude1_alignment_20250909_155131.json` | json | LOC 53 | 
+- `并行协同/Claude-6-数据迁移兼容/Claude-1架构对齐报告_claude1_alignment_20250909_155202.json` | json | LOC 52 | 
+- `并行协同/Claude-6-数据迁移兼容/Claude-1架构对齐报告_claude1_alignment_20250909_155232.json` | json | LOC 52 | 
+- `并行协同/Claude-6-数据迁移兼容/Claude-1架构对齐报告_claude1_alignment_20250909_155302.json` | json | LOC 53 | 
+- `并行协同/Claude-6-数据迁移兼容/Claude-3接口集成Claude-6安全框架验证报告.md` | md | LOC 137 | Claude-3标准接口与Claude-6安全框架集成验证报告 # 📊 集成验证摘要
+- `并行协同/Claude-6-数据迁移兼容/Claude-6工作重点纠正方案.yaml` | yaml | LOC 196 | 
+- `并行协同/Claude-6-数据迁移兼容/Claude-6最终成果与依赖关系对齐验证报告.yaml` | yaml | LOC 246 | 
+- `并行协同/Claude-6-数据迁移兼容/Claude-6最终整合交付报告.md` | md | LOC 292 | Claude-6数据迁移兼容 - 最终整合交付报告
+- `并行协同/Claude-6-数据迁移兼容/IStorage接口集成数据迁移安全框架_v2.0.py` | python | LOC 1242 | IStorage接口集成数据迁移安全框架 v2.0
+- `并行协同/Claude-6-数据迁移兼容/backups/backup_demo_migration_001_20250909_001133.json` | json | LOC 9 | 
+- `并行协同/Claude-6-数据迁移兼容/claude1_aligned_performance_monitor.log` | log | LOC 39 | 
+- `并行协同/Claude-6-数据迁移兼容/data_migration_security.log` | log | LOC 17 | 
+- `并行协同/Claude-6-数据迁移兼容/production_data_security_monitor.log` | log | LOC 11 | 
+- `并行协同/Claude-6-数据迁移兼容/v2.0框架升级完成简报.md` | md | LOC 161 | 数据迁移安全框架v2.0升级完成简报
+- `并行协同/Claude-6-数据迁移兼容/分布式一致性架构集成方案.yaml` | yaml | LOC 470 | 
+- `并行协同/Claude-6-数据迁移兼容/分布式一致性集成完成报告.md` | md | LOC 388 | 分布式一致性与数据迁移安全框架集成方案 - 总结报告
+- `并行协同/Claude-6-数据迁移兼容/分布式一致性集成模块.py` | python | LOC 661 | 分布式一致性与数据迁移安全框架集成模块
+- `并行协同/Claude-6-数据迁移兼容/实时监控报告.json` | json | LOC 137 | 
+- `并行协同/Claude-6-数据迁移兼容/性能兼容性验证器.py` | python | LOC 869 | 分布式一致性集成 - 性能优化与兼容性验证模块
+- `并行协同/Claude-6-数据迁移兼容/性能对比与优化报告.py` | python | LOC 667 | 性能对比与优化报告
+- `并行协同/Claude-6-数据迁移兼容/性能监控指标Claude-1架构对齐升级.py` | python | LOC 371 | 性能监控指标Claude-1架构对齐升级
+- `并行协同/Claude-6-数据迁移兼容/接口集成兼容性测试套件.py` | python | LOC 642 | 接口集成兼容性测试套件
+- `并行协同/Claude-6-数据迁移兼容/数据迁移安全框架.py` | python | LOC 435 | L_STORAGE数据迁移安全框架
+- `并行协同/Claude-6-数据迁移兼容/最终监控系统报告.json` | json | LOC 31 | 
+- `并行协同/Claude-6-数据迁移兼容/生产级数据安全监控系统.py` | python | LOC 489 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `并行协同/Claude-6-数据迁移兼容/监控状态摘要.txt` | txt | LOC 15 | 
+- `并行协同/Claude-6-数据迁移兼容/紧急修复报告.json` | json | LOC 52 | 
+- `并行协同/Claude-6-数据迁移兼容/紧急连接修复脚本.py` | python | LOC 215 | Claude-6紧急连接修复脚本
+- `并行协同/Claude-6-数据迁移兼容/集成测试演示脚本.py` | python | LOC 318 | 分布式一致性与安全框架集成演示脚本
+- `并行协同/Claude-6-数据迁移兼容/集成演示和验证.py` | python | LOC 980 | 集成演示和验证
+- `并行协同/Claude-6-数据迁移兼容/集成演示结果.json` | json | LOC 80 | 
+- `并行协同/Claude-6-数据迁移兼容/集成验证运行脚本.py` | python | LOC 86 | 分布式一致性与安全框架集成验证执行脚本
+- `并行协同/Claude-7-质量保证集成/24专家评估汇总报告.yaml` | yaml | LOC 352 | 
+- `并行协同/Claude-7-质量保证集成/Claude-7最终交付报告_协作纠正版.yaml` | yaml | LOC 344 | 
+- `并行协同/Claude-7-质量保证集成/L_STORAGE_CODE_QUALITY_REPORT.md` | md | LOC 170 | L_STORAGE模块代码规范符合性检查报告 # 执行时间
+- `并行协同/Claude-7-质量保证集成/L_STORAGE质量标准文档.yaml` | yaml | LOC 359 | 
+- `并行协同/Claude-7-质量保证集成/L_STORAGE重构完成报告.yaml` | yaml | LOC 372 | 
+... 其余 21 个文件请见 JSON ...
+
+### scripts
+- `scripts/README.md` | md | LOC 79 | Scripts 脚本目录 # 📁 目录组织原则
+- `scripts/README_OLD.md` | md | LOC 94 | Scripts 目录说明 *脚本工具集合 - 按功能分类管理** # 📂 目录结构
+- `scripts/WSL免密配置手动指南.md` | md | LOC 52 | WSL免密sudo配置手动指南 # 🎯 配置目标
+- `scripts/advanced_strategy_demo.py` | python | LOC 272 | MetaGPT高级策略开发演示
+- `scripts/analyze_all_available_interfaces.py` | python | LOC 237 | 分析所有可用接口和数据下载能力
+- `scripts/analyze_api_requirements.py` | python | LOC 205 | API选择指南分析器
+- `scripts/analyze_data_sources_status.py` | python | LOC 187 | 分析Tushare和QMT数据源现状，以及unified_data_downloader覆盖情况
+- `scripts/analyze_interface_implementation.py` | python | LOC 244 | 数据接口实现情况分析脚本
+- `scripts/analyze_missing_interfaces.py` | python | LOC 256 | 分析CSV文件中41个接口与当前实现的差异
+- `scripts/check_actual_tables.py` | python | LOC 102 | 检查数据库中实际存在的表名
+- `scripts/check_clickhouse_correct.py` | python | LOC 58 | 检查ClickHouse连接和表
+- `scripts/check_config_duplication.py` | python | LOC 205 | 配置重复检测工具 - 智能二层配置架构质量保证
+- `scripts/check_interface_priority_compliance.py` | python | LOC 169 | 检查现有接口是否符合优先级要求
+- `scripts/check_neo4j_database.py` | python | LOC 59 | 检查Neo4j数据库状态和数据位置
+- `scripts/claude_ai_optimizer.py` | python | LOC 319 | Claude AI友好性优化集成启动器
+- `scripts/claude_commands.py` | python | LOC 231 | Claude专用开发命令工具
+- `scripts/cleanup_clickhouse_http.py` | python | LOC 177 | ClickHouse数据库清理脚本 - HTTP接口版本
+- `scripts/config_duplication_report.json` | json | LOC 42954 | 
+- `scripts/config_migration.py` | python | LOC 324 | File Version: v1.0
+- `scripts/config_validation_report.json` | json | LOC 721 | 
+- `scripts/configure_wsl_nopasswd.py` | python | LOC 172 | WSL用户级免密sudo配置脚本
+- `scripts/convert_to_absolute_imports.py` | python | LOC 170 | File Version: v1.0
+- `scripts/create_14_interface_tables.py` | python | LOC 587 | 为14个新增接口创建对应的数据库表
+- `scripts/create_config_backup.py` | python | LOC 369 | File: create_config_backup.py
+- `scripts/create_extended_database_tables.py` | python | LOC 636 | 创建扩展数据库表结构
+- `scripts/create_lianghuacelue_database.py` | python | LOC 96 | 创建lianghuacelue数据库并初始化策略知识图谱
+- `scripts/create_market_data_tables.py` | python | LOC 166 | File: create_market_data_tables.py
+- `scripts/create_market_tables_simple.py` | python | LOC 304 | File: create_market_tables_simple.py
+- `scripts/create_standard_database_tables.py` | python | LOC 495 | 数据库表结构创建脚本
+- `scripts/create_table_name_manager.py` | python | LOC 242 | 表名管理工具类
+- `scripts/data_interface_lifecycle_debug.py` | python | LOC 1089 | 31个数据接口全生命周期调试程序
+- `scripts/database_initialization/01_mysql_table_init.sql` | sql | LOC 441 | 
+- `scripts/database_initialization/02_clickhouse_table_init.sql` | sql | LOC 517 | 
+- `scripts/database_initialization/03_data_source_config_init.sql` | sql | LOC 310 | 
+- `scripts/database_startup/CLICKHOUSE_CONFIGURATION_STATUS.md` | md | LOC 122 | 🔍 ClickHouse配置状态报告 # 📊 当前状态 ## ✅ **已确认工作的连接**
+- `scripts/database_startup/DATABASE_MANAGEMENT_GUIDE.md` | md | LOC 200 | 🚀 数据库统一管理指南 # 📋 概览
+- `scripts/database_startup/README.md` | md | LOC 153 | 数据库启动和验证工具集 # 📋 工具概述
+- `scripts/database_startup/all_databases_startup.bat` | bat | LOC 132 | 
+- `scripts/database_startup/clickhouse_startup.bat` | bat | LOC 52 | 
+- `scripts/database_startup/configure_clickhouse_external_access.bat` | bat | LOC 44 | 
+- `scripts/database_startup/setup_environment.bat` | bat | LOC 72 | 
+- `scripts/database_startup/test_clickhouse_connection.py` | python | LOC 82 | ClickHouse连接测试脚本
+- `scripts/database_startup/test_config.py` | python | LOC 85 | 配置测试脚本 - 验证环境变量和配置加载
+- `scripts/database_startup/verification_result.json` | json | LOC 31 | 
+- `scripts/database_startup/verify_all_databases.py` | python | LOC 295 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `scripts/database_startup/完整启动验证方案_v1.0.md` | md | LOC 166 | ClickHouse 完整启动验证方案 v1.0
+- `scripts/database_startup_report.json` | json | LOC 140 | 
+- `scripts/deployment/deploy_production.py` | python | LOC 442 | 生产环境部署脚本
+- `scripts/diagnose_neo4j.py` | python | LOC 74 | Neo4j连接诊断工具
+- `scripts/download_all_history.py` | python | LOC 126 | 下载与保存全量历史数据（四层存储友好）
+- `scripts/extract_missing_interfaces.py` | python | LOC 88 | 提取缺失接口并按第一选择数据源分类
+- `scripts/file_completeness_validator.py` | python | LOC 294 | 文件完整性验证器
+- `scripts/file_inventory.py` | python | LOC 341 | File Inventory and Dependency Scanner
+- `scripts/final_cleanup.py` | python | LOC 58 | 最终清理脚本 - 处理剩余的相对导入
+- `scripts/fix_akshare_demjson.py` | python | LOC 79 | 修复AKShare demjson库的缩进问题
+- `scripts/fix_config_imports.py` | python | LOC 90 | 配置引用修复脚本
+- `scripts/fix_data_interface_issues.py` | python | LOC 183 | 数据接口问题综合修复脚本
+- `scripts/fix_decimal_imports.py` | python | LOC 43 | 修复Decimal导入问题
+- `scripts/fix_interface_config_mapping.py` | python | LOC 209 | 接口配置修复脚本 - 统一API方法名映射
+- `scripts/fix_json_config_format.py` | python | LOC 192 | 修复数据库中JSON配置格式错误的脚本
+- `scripts/fix_l_service_imports.py` | python | LOC 105 | L_SERVICE层相对导入修复脚本
+- `scripts/fix_risk_service.py` | python | LOC 48 | 处理剩余的L_SERVICE风险服务模块相对导入
+- `scripts/fix_router_docstring_errors.py` | python | LOC 54 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `scripts/fix_router_syntax.py` | python | LOC 52 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `scripts/fix_storage_config.py` | python | LOC 165 | 存储层配置修正脚本
+- `scripts/fix_storage_infrastructure.py` | python | LOC 344 | 四层存储基础设施修复脚本
+- `scripts/fix_syntax_quick.py` | python | LOC 27 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `scripts/fix_table_names_precise.py` | python | LOC 251 | 精准表名前缀修复脚本
+- `scripts/fix_table_names_with_prefix.py` | python | LOC 309 | 表名前缀统一修复脚本
+- `scripts/fix_table_naming_standards.py` | python | LOC 245 | 修复数据库表命名规范
+- `scripts/generate_config_docs.py` | python | LOC 1238 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `scripts/generate_config_docs_simple.py` | python | LOC 444 | File Version: v1.0
+- `scripts/git_modular_tools/BATCH_MANAGEMENT_GUIDE.md` | md | LOC 388 | 基于相关性的分批Git管理指南 *版本**: v1.0 *创建时间**: 2025-09-05 *适用范围**: lianghuakaifa_v2五层架构项目 ...
+- `scripts/git_modular_tools/README.md` | md | LOC 226 | Git分模块管理工具套件
+- `scripts/git_modular_tools/batch_commit_analyzer.py` | python | LOC 327 | 分批提交分析器
+- `scripts/git_modular_tools/correlation_based_batch_manager.py` | python | LOC 497 | 基于相关性的分批Git管理器
+- `scripts/git_modular_tools/git_branch_manager.py` | python | LOC 424 | Git分支管理工具
+- `scripts/git_modular_tools/git_history_analyzer.py` | python | LOC 499 | Git历史演进分析器
+- `scripts/git_modular_tools/git_modular_helper.sh` | shell | LOC 358 | !/bin/bash Git分模块管理助手脚本 提供便捷的命令行接口和自动化工具
+- `scripts/git_modular_tools/module_dependency_map.py` | python | LOC 266 | 模块依赖关系映射工具
+- `scripts/git_modular_tools/plan_driven_git_workflow.sh` | shell | LOC 309 | !/bin/bash 方案计划驱动的Git工作流自动化脚本 严格按照CLAUDE.md中的方案计划驱动开发要求执行
+- `scripts/git_modular_tools/reports/batch_execution_summary_20250906_0048.md` | md | LOC 128 | Git模块化批量管理执行总结报告 *执行时间**: 2025-09-06 00:48 *执行分支**: backup_before_delete_duplica...
+- `scripts/git_modular_tools/reports/batch_plan_20250906_0045.md` | md | LOC 184 | 基于相关性的分批Git管理计划 *生成时间**: 2025-09-06 00:45:39 # 📋 执行概要
+- `scripts/interface_coverage_analysis.py` | python | LOC 236 | 详细分析接口覆盖情况和融合建议
+- `scripts/load_env_variables.py` | python | LOC 157 | 统一的环境变量加载工具
+- `scripts/maintenance/git_flow_manager.py` | python | LOC 480 | Git Flow管理器
+- `scripts/maintenance/version_manager.py` | python | LOC 481 | 版本管理器
+- `scripts/neo4j_api_data_updater.py` | python | LOC 442 | File: neo4j_api_data_updater.py
+- `scripts/process_api_json.py` | python | LOC 417 | API JSON处理脚本 - 提取完整的1300个API详细信息
+- `scripts/project_status_assessment.py` | python | LOC 226 | 项目状态全面评估脚本
+- `scripts/project_status_tools/README.md` | md | LOC 115 | 项目状态检查工具集 # 📋 工具概述
+- `scripts/project_status_tools/check_doc_sync.py` | python | LOC 316 | 文档同步检查脚本
+- `scripts/project_status_tools/check_project_status.py` | python | LOC 230 | 项目状态自动检查脚本
+- `scripts/project_status_tools/check_similar_issues.sh` | shell | LOC 314 | !/bin/bash -*- coding: utf-8 -*- 同类问题检查脚本 Author: 多专家决策系统 Created: 2025-09-04 Ve...
+- `scripts/project_status_tools/project_status_checker.py` | python | LOC 337 | 项目状态检查工具集成入口
+- `scripts/quick_31_interfaces_debug.py` | python | LOC 236 | 快速31个数据接口全生命周期调试器
+- `scripts/quick_import_fix.py` | python | LOC 85 | 快速相对导入修复脚本
+- `scripts/quick_setup.py` | python | LOC 34 | 快速启动脚本 - 便利入口
+- `scripts/refactor_status_manager.py` | python | LOC 474 | 重构状态管理工具
+- `scripts/run_fusion_validation.py` | python | LOC 132 | 融合系统验证运行脚本
+- `scripts/run_neo4j_integration.py` | python | LOC 338 | File: run_neo4j_integration.py
+- `scripts/set_environment_fix.bat` | bat | LOC 7 | 
+- `scripts/setup/setup_dev_environment.py` | python | LOC 292 | 开发环境自动化配置脚本
+- `scripts/setup_unified_downloader_tables.py` | python | LOC 221 | 为unified_data_downloader.py创建必要的数据库表结构
+- `scripts/setup_wsl_nopasswd.bat` | bat | LOC 23 | 
+- `scripts/storage_health_check.py` | python | LOC 324 | 四层存储架构健康检查和服务启动程序
+- `scripts/sync_modules_after_interface_update.py` | python | LOC 288 | 接口补充后的模块同步更新脚本
+- `scripts/task_completeness_checker.py` | python | LOC 249 | 任务分配完整性检查器
+- `scripts/test_complete_system.py` | python | LOC 325 | File: test_complete_system.py
+- `scripts/test_data_interfaces.py` | python | LOC 267 | 数据接口测试验证脚本
+- `scripts/test_fixed_interfaces.py` | python | LOC 129 | 测试修复后的接口配置
+- `scripts/test_intelligent_routing_system.py` | python | LOC 442 | 智能路由系统集成测试
+- `scripts/test_minio_connection.py` | python | LOC 77 | MinIO连接测试脚本
+- `scripts/test_new_interfaces.py` | python | LOC 351 | 新增16个接口的专项测试脚本
+- `scripts/test_p0_interfaces.py` | python | LOC 307 | P0级核心接口测试验证
+- `scripts/test_track_g_safety_systems.py` | python | LOC 363 | 轨道G实盘模拟测试 - P0级安全系统验证脚本
+- `scripts/test_unified_downloader_core.py` | python | LOC 232 | 测试unified_data_downloader.py核心下载管理功能
+- `scripts/testing/production_readiness_report.py` | python | LOC 339 | 生产就绪评估报告生成器
+- `scripts/testing/test_live_trading_integration.py` | python | LOC 142 | 实盘交易系统完整性测试脚本
+- `scripts/testing/test_live_trading_validation.py` | python | LOC 215 | 实盘交易系统验证脚本
+- `scripts/testing/test_risk_system.py` | python | LOC 163 | 
+- `scripts/unified_config_migration_plan.py` | python | LOC 529 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `scripts/update_config_references.py` | python | LOC 339 | File Version: v1.0
+- `scripts/validate_14_new_interfaces.py` | python | LOC 270 | 验证14个新增接口的完整性
+- `scripts/validate_config_consistency.py` | python | LOC 298 | File: validate_config_consistency.py
+- `scripts/validate_interface_configurations.py` | python | LOC 232 | 接口配置完整性验证脚本
+- `scripts/validate_storage_architecture.py` | python | LOC 387 | File: validate_storage_architecture.py
+- `scripts/validation/clickhouse_connection_test.py` | python | LOC 163 | ClickHouse连接测试脚本
+- `scripts/validation/clickhouse_driver_comparison.py` | python | LOC 182 | ClickHouse驱动对比测试
+- `scripts/validation/environment_config_validation.py` | python | LOC 207 | 环境变量配置验证脚本
+- `scripts/validation/minio_debug.py` | python | LOC 81 | MinIO连接调试脚本
+- `scripts/validation/simplified_storage_test.py` | python | LOC 460 | 简化版存储系统测试
+- `scripts/verify_neo4j_data.py` | python | LOC 494 | File: verify_neo4j_data.py
+- `scripts/verify_new_interfaces_lifecycle.py` | python | LOC 405 | 新接口全生命周期验证脚本
+- `scripts/verify_table_name_consistency.py` | python | LOC 132 | 表名一致性验证脚本
+- `scripts/verify_unified_data_paths.py` | python | LOC 101 | 统一数据目录验证脚本
+- `scripts/windows/setup_wsl_clickhouse_portproxy.ps1` | ps1 | LOC 72 | 
+- `scripts/简化版路由系统验证.py` | python | LOC 266 | 简化版智能路由系统验证
+
+### shared
+- `shared/__init__.py` | python | LOC 22 | 共享模块初始化
+- `shared/connection_managers.py` | python | LOC 181 | File: connection_managers.py
+- `shared/constants/__init__.py` | python | LOC 375 | 系统常量管理模块
+- `shared/exceptions/__init__.py` | python | LOC 309 | 共享异常处理模块
+- `shared/models/base.py` | python | LOC 434 | 基础数据模型
+- `shared/models/data_models.py` | python | LOC 217 | 数据响应统一模型
+- `shared/models/market_models.py` | python | LOC 220 | 市场数据专用模型
+- `shared/models/risk_models.py` | python | LOC 241 | 风险管理相关数据模型
+- `shared/observability/__init__.py` | python | LOC 270 | 🔍 统一可观测性平台 (Unified Observability Platform)
+- `shared/observability/distributed_tracing.py` | python | LOC 385 | 🔍 分布式链路追踪系统 (Distributed Tracing System)
+- `shared/observability/examples/observability_usage_example.py` | python | LOC 430 | 🚀 统一可观测性平台使用示例
+- `shared/observability/intelligent_alerting.py` | python | LOC 910 | 🚨 智能告警中心 (Intelligent Alerting Center)
+- `shared/observability/log_aggregation.py` | python | LOC 589 | 📋 ELK日志聚合系统 (ELK Log Aggregation System)
+- `shared/observability/metrics_platform.py` | python | LOC 646 | 📊 统一指标收集平台 (Unified Metrics Platform)
+- `shared/observability/observability_config.py` | python | LOC 384 | ⚙️ 统一可观测性平台配置管理
+- `shared/observability/tests/test_observability_integration.py` | python | LOC 545 | 🧪 统一可观测性平台集成测试
+- `shared/observability/unified_dashboard.py` | python | LOC 406 | 📊 统一监控仪表板 (Unified Monitoring Dashboard)
+- `shared/security/secure_config_manager.py` | python | LOC 378 | 安全配置管理器 - 基于FinRL和CZSC优秀设计
+- `shared/utils/date_utils.py` | python | LOC 448 | 日期工具函数库
+- `shared/utils/layer_loggers.py` | python | LOC 363 | 分层日志记录器
+- `shared/utils/logging_manager.py` | python | LOC 505 | 全架构分层日志管理核心
+- `shared/utils/logging_utils.py` | python | LOC 507 | 日志工具函数库
+- `shared/utils/validation_utils.py` | python | LOC 508 | 数据验证工具函数库
+- `shared/validators/data_validators.py` | python | LOC 476 | Pydantic数据验证器集合
+
+### tests
+- `tests/adapter_layer_validation.py` | python | LOC 183 | 适配器层环境验证脚本
+- `tests/adapter_performance_test.py` | python | LOC 329 | 适配器层综合性能测试脚本
+- `tests/conftest.py` | python | LOC 170 | pytest配置文件和通用测试fixtures
+- `tests/data/test_stock_data.csv` | csv | LOC 11 | 
+- `tests/data_source_adapter_test.py` | python | LOC 334 | 数据源适配器测试脚本
+- `tests/integration_cross_layer_dataflow_test.py` | python | LOC 434 | 跨层数据流集成测试脚本
+- `tests/integration_e2e_business_flow_test.py` | python | LOC 556 | 端到端业务流程集成测试脚本
+- `tests/integration_stability_fault_tolerance_test.py` | python | LOC 477 | 系统稳定性和容错集成测试脚本
+- `tests/market_data_service_test.py` | python | LOC 342 | 市场数据服务测试脚本
+- `tests/outputs/COLD层_MinIO.csv` | csv | LOC 101 | 
+- `tests/outputs/COOL层_MySQL.csv` | csv | LOC 101 | 
+- `tests/outputs/HOT层_Redis.csv` | csv | LOC 11 | 
+- `tests/outputs/WARM层_ClickHouse.csv` | csv | LOC 51 | 
+- `tests/performance/production_stress_test.py` | python | LOC 824 | 生产级性能压力测试
+- `tests/performance/test_performance_benchmarks.py` | python | LOC 259 | 性能基准测试
+- `tests/performance/test_storage_router_performance.py` | python | LOC 366 | 智能存储路由器性能基准测试
+- `tests/qmt_stability_simple_test.py` | python | LOC 390 | File Version: v1.0
+- `tests/qmt_stability_test.py` | python | LOC 396 | File Version: v1.0
+- `tests/reports/track_d_gateway_mock_test_report_1756584704.json` | json | LOC 1493 | 
+- `tests/results/storage_test_detailed_20250902_154015.json` | json | LOC 275 | 
+- `tests/results/storage_test_detailed_20250902_154241.json` | json | LOC 275 | 
+- `tests/results/storage_test_detailed_20250902_161125.json` | json | LOC 275 | 
+- `tests/results/storage_test_detailed_20250902_161207.json` | json | LOC 275 | 
+- `tests/results/storage_test_summary_20250902_154015.json` | json | LOC 41 | 
+- `tests/results/storage_test_summary_20250902_154241.json` | json | LOC 41 | 
+- `tests/results/storage_test_summary_20250902_161125.json` | json | LOC 41 | 
+- `tests/results/storage_test_summary_20250902_161207.json` | json | LOC 41 | 
+- `tests/service_layer_comprehensive_test.py` | python | LOC 345 | 服务层综合测试脚本
+- `tests/service_layer_infrastructure_test.py` | python | LOC 196 | 服务层基础设施验证脚本
+- `tests/start_and_test.py` | python | LOC 66 | 启动服务器并测试
+- `tests/strategy_adapter_test.py` | python | LOC 419 | 策略引擎适配器测试脚本
+- `tests/strategy_service_test.py` | python | LOC 445 | 策略执行服务测试脚本
+- `tests/test_api.py` | python | LOC 93 | API端点测试脚本
+- `tests/test_config_manager.py` | python | LOC 270 | File Version: v1.0
+- `tests/test_implementation_integration.py` | python | LOC 379 | 多专家决策系统实施集成测试
+- `tests/test_integration.py` | python | LOC 120 | ClickHouse+QMT自启动集成测试脚本
+- `tests/test_phase45_comprehensive.py` | python | LOC 495 | Phase 4-5 综合测试套件 - QMT实时交易+高价值分析双重实施
+- `tests/test_production_integration.py` | python | LOC 127 | 生产配置集成最终测试
+- `tests/test_risk_management_system.py` | python | LOC 518 | 高级风险管理系统集成测试
+- `tests/test_service_gateway_config_integration.py` | python | LOC 189 | !/usr/bin/env python3 -*- coding: utf-8 -*-
+- `tests/test_协同开发_基于rsi超买超卖信号的简化测试策略_service.py` | python | LOC 263 | @File: test_协同开发_基于rsi超买超卖信号的简化测试策略_service.py
+- `tests/test_协同开发_基于布林带突破的震荡市场策略_service.py` | python | LOC 56 | @File: test_协同开发_基于布林带突破的震荡市场策略_service.py
+- `tests/test_协同开发_基于缠论的牛市第二波上涨阶段的策略、基于_service.py` | python | LOC 56 | !/usr/bin/env python -*- coding: utf-8 -*-
+- `tests/track_b_completion_marker.py` | python | LOC 199 | 轨道B完成状态输出
+- `tests/track_c_completion_marker.py` | python | LOC 96 | 轨道C完成状态输出
+- `tests/track_d_gateway_layer_test.py` | python | LOC 840 | Track D - Gateway Layer Comprehensive Testing Script
+- `tests/track_d_gateway_mock_test.py` | python | LOC 644 | Track D - Gateway Layer Mock Testing Script
+- `tests/track_f_completion_marker.py` | python | LOC 71 | 轨道F完成状态输出
+- `tests/trading_adapter_test.py` | python | LOC 530 | 交易接口适配器测试脚本
+- `tests/unit/test_execution_engine.py` | python | LOC 377 | 异步执行引擎单元测试
+- `tests/unit/test_storage_models.py` | python | LOC 249 | 存储模型单元测试
+- `tests/unit/test_storage_router.py` | python | LOC 331 | 智能存储路由器单元测试
+- `tests/unit/test_strategy_factory.py` | python | LOC 383 | 策略工厂单元测试
+
+提示: 完整细节（依赖、摘要、建议）请查看 docs/file_inventory.json；依赖图见 docs/dependency_graph.dot。

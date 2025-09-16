@@ -1,0 +1,254 @@
+# MCP服务集成配置
+# Model Context Protocol Integration Configuration
+
+# MCP服务器配置
+servers:
+  memory_mcp:
+    name: "Memory MCP" 
+    description: "基础知识图谱管理"
+    enabled: true
+    priority: 1
+    capabilities:
+      - "create_entities"
+      - "create_relations" 
+      - "search_nodes"
+      - "read_graph"
+    config:
+      max_nodes: 10000
+      max_relations: 50000
+      batch_size: 100
+
+  coaia_structural:
+    name: "COAIA Structural Memory"
+    description: "结构化张力图表管理"
+    enabled: true
+    priority: 2
+    capabilities:
+      - "create_structural_tension_chart"
+      - "telescope_action_step"
+      - "update_current_reality"
+      - "list_active_charts"
+    config:
+      max_charts: 500
+      auto_telescope: true
+      tension_tracking: true
+
+  memory_keeper:
+    name: "Memory Keeper"
+    description: "上下文会话管理"
+    enabled: true
+    priority: 3
+    capabilities:
+      - "context_session_start"
+      - "context_save"
+      - "context_search"
+      - "context_git_commit"
+    config:
+      session_timeout: 3600  # 1小时
+      max_context_items: 1000
+      auto_checkpoint: true
+
+  advanced_memory_markdown:
+    name: "Advanced Memory Markdown"
+    description: "文档结构化管理"
+    enabled: true
+    priority: 4
+    capabilities:
+      - "plan-manager"
+      - "memory-manager"
+      - "task-manager"
+      - "reasoning"
+    config:
+      markdown_extensions:
+        - "tables"
+        - "fenced_code"
+        - "toc"
+      auto_structure: true
+
+  filesystem_mcp:
+    name: "Filesystem MCP"
+    description: "文件系统集成"
+    enabled: true
+    priority: 5
+    capabilities:
+      - "read_text_file"
+      - "write_file"
+      - "search_files"
+      - "list_directory"
+    config:
+      allowed_paths:
+        - "E:/AI/code_2/lianghua/lianghuakaifa_v2"
+        - "E:/AI/知识库/量化交易"
+      max_file_size: 10485760  # 10MB
+
+  content_detailer:
+    name: "Content Detailer"
+    description: "网络内容提取"
+    enabled: true
+    priority: 6
+    capabilities:
+      - "firecrawl_scrape"
+      - "firecrawl_search"
+      - "firecrawl_extract"
+    config:
+      timeout: 30
+      max_pages: 10
+      formats: ["markdown", "json"]
+
+# 服务集成规则
+integration_rules:
+  knowledge_sync:
+    # 知识同步时的MCP服务调用顺序
+    services:
+      - "memory_mcp"          # 基础图谱操作
+      - "filesystem_mcp"      # 文件读写
+      - "advanced_memory_markdown"  # 文档结构化
+    parallel: false  # 顺序执行
+
+  strategy_development:
+    # 策略开发工作流
+    services:
+      - "coaia_structural"    # 创建结构化计划
+      - "memory_keeper"       # 会话管理
+      - "filesystem_mcp"      # 文件操作
+    parallel: true   # 并行执行
+
+  problem_solving:
+    # 问题解决工作流
+    services:
+      - "memory_keeper"       # 搜索历史方案
+      - "memory_mcp"          # 图谱查询
+      - "advanced_memory_markdown"  # 推理分析
+    parallel: false
+
+  learning_management:
+    # 学习管理工作流
+    services:
+      - "memory_keeper"       # 启动学习会话
+      - "content_detailer"    # 网络资料收集
+      - "memory_mcp"          # 知识结构化
+      - "advanced_memory_markdown"  # 进度跟踪
+    parallel: false
+
+# 数据流配置
+data_flow:
+  # 输入数据流
+  input_sources:
+    - type: "filesystem"
+      path: "E:/AI/code_2/lianghua/lianghuakaifa_v2"
+      extensions: [".py", ".md", ".yaml", ".json"]
+      service: "filesystem_mcp"
+    
+    - type: "obsidian_vault"
+      path: "E:/AI/知识库/量化交易"
+      service: "filesystem_mcp"
+    
+    - type: "web_content"
+      service: "content_detailer"
+      auto_extract: true
+
+  # 处理链路
+  processing_chain:
+    - stage: "extract"
+      services: ["filesystem_mcp", "content_detailer"]
+    
+    - stage: "structure"
+      services: ["advanced_memory_markdown"]
+    
+    - stage: "graph_build"
+      services: ["memory_mcp"]
+    
+    - stage: "context_manage"
+      services: ["memory_keeper", "coaia_structural"]
+
+  # 输出数据流
+  output_targets:
+    - type: "neo4j_graph"
+      service: "memory_mcp"
+      auto_backup: true
+    
+    - type: "obsidian_vault"
+      service: "filesystem_mcp"
+      sync_bidirectional: true
+    
+    - type: "structured_charts"
+      service: "coaia_structural"
+      auto_export: true
+
+# 错误处理和重试
+error_handling:
+  retry_policy:
+    max_attempts: 3
+    backoff_factor: 2
+    base_delay: 1  # 秒
+  
+  fallback_services:
+    memory_mcp: ["filesystem_mcp"]  # 图谱服务失败时使用文件系统
+    content_detailer: ["filesystem_mcp"]  # 网络服务失败时使用本地文件
+  
+  error_logging:
+    enabled: true
+    log_file: "logs/mcp_errors.log"
+    include_stack_trace: true
+
+# 性能优化
+performance:
+  connection_pooling:
+    enabled: true
+    max_connections: 10
+    idle_timeout: 300  # 秒
+  
+  caching:
+    enabled: true
+    ttl: 3600  # 1小时
+    max_cache_size: 104857600  # 100MB
+  
+  batch_operations:
+    enabled: true
+    batch_size: 50
+    batch_timeout: 30  # 秒
+
+# 安全配置
+security:
+  authentication:
+    required: false  # 本地开发环境
+  
+  authorization:
+    enabled: false   # 本地开发环境
+  
+  data_sanitization:
+    enabled: true
+    exclude_patterns:
+      - "password"
+      - "secret"
+      - "token"
+      - "key"
+  
+  audit_logging:
+    enabled: true
+    log_file: "logs/mcp_audit.log"
+    log_level: "INFO"
+
+# 监控和度量
+monitoring:
+  metrics_collection:
+    enabled: true
+    interval: 60  # 秒
+  
+  health_checks:
+    enabled: true
+    interval: 300  # 5分钟
+    timeout: 10   # 秒
+  
+  performance_tracking:
+    enabled: true
+    track_response_times: true
+    track_error_rates: true
+    track_throughput: true
+  
+  alerts:
+    enabled: false  # 本地开发环境
+    thresholds:
+      error_rate: 0.05      # 5%
+      response_time: 5000   # 5秒
+      availability: 0.95    # 95%

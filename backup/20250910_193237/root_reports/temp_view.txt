@@ -1,0 +1,79 @@
+﻿# 閰嶇疆椤瑰弬鑰冩墜鍐?
+**鏂囨。鐗堟湰**: v1.0  
+**鐢熸垚鏃堕棿**: 2025-09-01 00:34:47
+
+## 馃搵 姒傝堪
+
+鏈枃妗ｈ缁嗚鏄庣粺涓€閰嶇疆绠＄悊绯荤粺涓殑鎵€鏈夐厤缃」銆?
+## 馃梽锔?鏁版嵁搴撻厤缃?
+### MySQL閰嶇疆 (COOL灞傚瓨鍌?
+
+| 閰嶇疆椤?| 绫诲瀷 | 榛樿鍊?| 璇存槑 | 鏄惁蹇呴渶 |
+|--------|------|--------|------|----------|
+| host | str | localhost | MySQL鏈嶅姟鍣ㄥ湴鍧€ | 鉁?|
+| port | int | 3306 | MySQL鏈嶅姟鍣ㄧ鍙?| 鉁?|
+| username | str | root | 鐢ㄦ埛鍚?| 鉁?|
+| password | str | - | 瀵嗙爜 (鐜鍙橀噺) | 鉁?|
+| database | str | lianghua_mysql | 鏁版嵁搴撳悕 | 鉁?|
+
+**鐜鍙橀噺閰嶇疆**:
+```bash
+MYSQL_HOST=localhost
+MYSQL_PORT=3306
+MYSQL_USER=root
+MYSQL_PASSWORD=860721
+MYSQL_DATABASE=lianghua_mysql
+```
+
+### Redis閰嶇疆 (HOT灞傚瓨鍌?
+
+| 閰嶇疆椤?| 绫诲瀷 | 榛樿鍊?| 璇存槑 | 鏄惁蹇呴渶 |
+|--------|------|--------|------|----------|
+| host | str | localhost | Redis鏈嶅姟鍣ㄥ湴鍧€ | 鉁?|
+| port | int | 6379 | Redis鏈嶅姟鍣ㄧ鍙?| 鉁?|
+| password | str | - | 瀵嗙爜 (鍙€? | - |
+| db | int | 0 | 鏁版嵁搴撶紪鍙?| - |
+
+**鐜鍙橀噺閰嶇疆**:
+```bash
+REDIS_HOST=localhost
+REDIS_PORT=6379
+REDIS_PASSWORD=
+REDIS_DB=0
+```
+
+### ClickHouse閰嶇疆 (WARM灞傚瓨鍌?
+
+| 閰嶇疆椤?| 绫诲瀷 | 榛樿鍊?| 璇存槑 | 鏄惁蹇呴渶 |
+|--------|------|--------|------|----------|
+| host | str | localhost | ClickHouse鏈嶅姟鍣ㄥ湴鍧€ | 鉁?|
+| port | int | 9000 | TCP绔彛 (鎺ㄨ崘) | 鉁?|
+| username | str | default | 鐢ㄦ埛鍚?| 鉁?|
+| password | str | - | 瀵嗙爜 (鐜鍙橀噺) | - |
+
+**鐜鍙橀噺閰嶇疆**:
+```bash
+CLICKHOUSE_HOST=localhost
+CLICKHOUSE_PORT=9000
+CLICKHOUSE_USER=default
+CLICKHOUSE_PASSWORD=860721
+```
+
+### MinIO閰嶇疆 (COLD灞傚瓨鍌?
+
+| 閰嶇疆椤?| 绫诲瀷 | 榛樿鍊?| 璇存槑 | 鏄惁蹇呴渶 |
+|--------|------|--------|------|----------|
+| endpoint | str | localhost:9001 | MinIO鏈嶅姟鍦板潃 | 鉁?|
+| access_key | str | - | 璁块棶瀵嗛挜 (鐜鍙橀噺) | 鉁?|
+| secret_key | str | - | 绉樺瘑瀵嗛挜 (鐜鍙橀噺) | 鉁?|
+
+**鐜鍙橀噺閰嶇疆**:
+```bash
+MINIO_HOST=localhost
+MINIO_PORT=9001
+MINIO_ACCESS_KEY=lianghua_minio
+MINIO_SECRET_KEY=liuyan860721
+```
+
+---
+*鏂囨。鐢遍厤缃枃妗ｇ敓鎴愬伐鍏疯嚜鍔ㄧ敓鎴?

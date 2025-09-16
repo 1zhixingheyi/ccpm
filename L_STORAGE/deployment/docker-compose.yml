@@ -1,0 +1,328 @@
+# 四层存储架构 Docker Compose 配置
+# File Version: v1.0
+# Created Date: 2025-08-28
+# Author: Claude-04兼Claude-24
+# Purpose: 四层存储架构的容器化部署
+
+version: '3.8'
+
+networks:
+  storage-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+volumes:
+  redis-data:
+    driver: local
+  clickhouse-data:
+    driver: local
+  mysql-data:
+    driver: local
+  minio-data:
+    driver: local
+
+services:
+  # ===========================================
+  # HOT存储层 - Redis (高性能缓存)
+  # ===========================================
+  redis-hot:
+    image: redis:7-alpine
+    container_name: lianghua-redis-hot
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+      - ./config/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    command: redis-server /usr/local/etc/redis/redis.conf
+    networks:
+      storage-network:
+        ipv4_address: 172.20.1.10
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.25'
+
+  # Redis哨兵模式支持(可选)
+  redis-sentinel:
+    image: redis:7-alpine
+    container_name: lianghua-redis-sentinel
+    restart: unless-stopped
+    ports:
+      - "${REDIS_SENTINEL_PORT:-26379}:26379"
+    volumes:
+      - ./config/sentinel.conf:/usr/local/etc/redis/sentinel.conf:ro
+    command: redis-sentinel /usr/local/etc/redis/sentinel.conf
+    networks:
+      storage-network:
+        ipv4_address: 172.20.1.11
+    depends_on:
+      - redis-hot
+    profiles: ["production", "high-availability"]
+
+  # ===========================================
+  # WARM存储层 - ClickHouse (分析数据库)
+  # ===========================================
+  clickhouse-warm:
+    image: clickhouse/clickhouse-server:latest
+    container_name: lianghua-clickhouse-warm
+    restart: unless-stopped
+    ports:
+      - "${CLICKHOUSE_HTTP_PORT:-8123}:8123"
+      - "${CLICKHOUSE_TCP_PORT:-9000}:9000"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - ./config/clickhouse:/etc/clickhouse-server/config.d:ro
+      - ./config/clickhouse-users.xml:/etc/clickhouse-server/users.d/users.xml:ro
+    networks:
+      storage-network:
+        ipv4_address: 172.20.2.10
+    environment:
+      - CLICKHOUSE_DB=${CLICKHOUSE_DB:-lianghua_clickhouse}
+      - CLICKHOUSE_USER=${CLICKHOUSE_USER:-default}
+      - CLICKHOUSE_PASSWORD=${CLICKHOUSE_PASSWORD:-860721}
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--query=SELECT 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '2.0'
+        reservations:
+          memory: 1G
+          cpus: '0.5'
+
+  # ===========================================
+  # COOL存储层 - MySQL (结构化数据库)
+  # ===========================================
+  mysql-cool:
+    image: mysql:8.0
+    container_name: lianghua-mysql-cool
+    restart: unless-stopped
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./config/mysql:/etc/mysql/conf.d:ro
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      storage-network:
+        ipv4_address: 172.20.3.10
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-860721}
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-lianghua_mysql}
+      - MYSQL_USER=${MYSQL_USER:-lianghua}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-860721}
+      - MYSQL_CHARSET=utf8mb4
+      - MYSQL_COLLATION=utf8mb4_unicode_ci
+    command: >
+      --default-authentication-plugin=mysql_native_password
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --max-connections=1000
+      --innodb-buffer-pool-size=1G
+      --innodb-log-file-size=256M
+      --query-cache-type=1
+      --query-cache-size=128M
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.5'
+        reservations:
+          memory: 512M
+          cpus: '0.25'
+
+  # MySQL从库(读写分离，可选)
+  mysql-slave:
+    image: mysql:8.0
+    container_name: lianghua-mysql-slave
+    restart: unless-stopped
+    ports:
+      - "${MYSQL_SLAVE_PORT:-3307}:3306"
+    volumes:
+      - ./config/mysql-slave:/etc/mysql/conf.d:ro
+    networks:
+      storage-network:
+        ipv4_address: 172.20.3.11
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-860721}
+      - MYSQL_REPLICATION_USER=${MYSQL_REPLICATION_USER:-replica}
+      - MYSQL_REPLICATION_PASSWORD=${MYSQL_REPLICATION_PASSWORD:-860721}
+    depends_on:
+      - mysql-cool
+    profiles: ["production", "read-replica"]
+
+  # ===========================================
+  # COLD存储层 - MinIO (对象存储)
+  # ===========================================
+  minio-cold:
+    image: minio/minio:latest
+    container_name: lianghua-minio-cold
+    restart: unless-stopped
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+    networks:
+      storage-network:
+        ipv4_address: 172.20.4.10
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER:-lianghua_minio}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:-liuyan860721}
+      - MINIO_BROWSER_REDIRECT_URL=${MINIO_BROWSER_REDIRECT_URL:-http://localhost:9001}
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 256M
+          cpus: '0.1'
+
+  # MinIO集群支持(可选)
+  minio-cold-2:
+    image: minio/minio:latest
+    container_name: lianghua-minio-cold-2
+    restart: unless-stopped
+    ports:
+      - "${MINIO_API_PORT_2:-9002}:9000"
+      - "${MINIO_CONSOLE_PORT_2:-9003}:9001"
+    volumes:
+      - ./data/minio2:/data
+    networks:
+      storage-network:
+        ipv4_address: 172.20.4.11
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER:-lianghua_minio}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:-liuyan860721}
+    command: server http://172.20.4.{10,11}/data --console-address ":9001"
+    depends_on:
+      - minio-cold
+    profiles: ["production", "distributed"]
+
+  # ===========================================
+  # 监控和管理工具
+  # ===========================================
+  
+  # Redis监控
+  redis-exporter:
+    image: oliver006/redis_exporter:latest
+    container_name: lianghua-redis-exporter
+    restart: unless-stopped
+    ports:
+      - "9121:9121"
+    environment:
+      - REDIS_ADDR=redis://redis-hot:6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+    networks:
+      - storage-network
+    depends_on:
+      - redis-hot
+    profiles: ["monitoring"]
+
+  # MySQL监控
+  mysql-exporter:
+    image: prom/mysqld-exporter:latest
+    container_name: lianghua-mysql-exporter
+    restart: unless-stopped
+    ports:
+      - "9104:9104"
+    environment:
+      - DATA_SOURCE_NAME=${MYSQL_USER:-root}:${MYSQL_PASSWORD:-860721}@(mysql-cool:3306)/
+    networks:
+      - storage-network
+    depends_on:
+      - mysql-cool
+    profiles: ["monitoring"]
+
+  # 统一监控面板
+  grafana:
+    image: grafana/grafana:latest
+    container_name: lianghua-grafana
+    restart: unless-stopped
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - ./config/grafana:/etc/grafana:ro
+      - ./dashboards:/var/lib/grafana/dashboards:ro
+    networks:
+      - storage-network
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin123}
+      - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-simple-json-datasource
+    profiles: ["monitoring"]
+
+  # 指标收集
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: lianghua-prometheus
+    restart: unless-stopped
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus-data:/prometheus
+    networks:
+      - storage-network
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=30d'
+      - '--web.enable-lifecycle'
+    profiles: ["monitoring"]
+
+  # ===========================================
+  # 备份服务
+  # ===========================================
+  backup-service:
+    image: alpine:latest
+    container_name: lianghua-backup-service
+    restart: "no"
+    volumes:
+      - ./backups:/backups
+      - ./scripts:/scripts:ro
+      - mysql-data:/mysql-data:ro
+      - redis-data:/redis-data:ro
+      - clickhouse-data:/clickhouse-data:ro
+      - minio-data:/minio-data:ro
+    networks:
+      - storage-network
+    command: /scripts/backup.sh
+    profiles: ["backup"]
+    depends_on:
+      - redis-hot
+      - clickhouse-warm
+      - mysql-cool
+      - minio-cold

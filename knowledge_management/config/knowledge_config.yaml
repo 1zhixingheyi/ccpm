@@ -1,0 +1,139 @@
+# 知识管理系统配置文件
+# Knowledge Management System Configuration
+
+# Neo4j 数据库配置
+neo4j:
+  uri: "bolt://localhost:7687"
+  user: "neo4j"
+  password: "liuyan860721"
+  database: "lianghuakaifa"
+  max_pool_size: 50
+  max_connection_lifetime: 300
+  connection_acquisition_timeout: 30
+  max_transaction_retry_time: 30
+
+# Obsidian 知识库配置
+obsidian:
+  vault_path: "E:/AI/知识库/量化交易"
+  auto_sync: true
+  sync_interval: 30  # 分钟
+  backup_enabled: true
+  backup_path: "E:/AI/知识库/备份"
+
+# 文件处理配置
+file_processing:
+  supported_extensions:
+    - ".py"
+    - ".md" 
+    - ".yaml"
+    - ".yml"
+    - ".json"
+    - ".txt"
+    - ".rst"
+  exclude_directories:
+    - ".git"
+    - ".venv"
+    - "__pycache__"
+    - "node_modules"
+    - ".pytest_cache"
+    - "htmlcov"
+    - "build"
+    - "dist"
+  max_file_size: 10485760  # 10MB
+  encoding: "utf-8"
+
+# 知识同步配置
+sync:
+  schedule:
+    incremental: "*/30 * * * *"  # 每30分钟增量同步
+    full_morning: "0 9 * * *"    # 每天上午9点全量同步
+    full_evening: "0 21 * * *"   # 每天晚上9点全量同步
+    health_check: "0 * * * *"    # 每小时健康检查
+  
+  batch_size: 100  # 批量处理文件数量
+  timeout: 300     # 同步超时时间(秒)
+  retry_attempts: 3
+  retry_delay: 5   # 重试间隔(秒)
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_path: "logs/knowledge_management.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+  encoding: "utf-8"
+
+# 报告生成配置
+reports:
+  output_path: "reports"
+  formats:
+    - "markdown"
+    - "json"
+  include_statistics: true
+  include_graph_metrics: true
+  include_file_changes: true
+
+# 缓存配置
+cache:
+  enabled: true
+  path: "cache"
+  max_size: 1073741824  # 1GB
+  cleanup_interval: 24  # 小时
+  file_hash_cache: true
+
+# 安全配置
+security:
+  exclude_patterns:
+    - "*.secret"
+    - "*.key"
+    - ".env"
+    - "password*"
+    - "token*"
+  sanitize_content: true
+  max_content_length: 1048576  # 1MB
+
+# MCP 服务配置
+mcp:
+  enabled: true
+  services:
+    - name: "Memory MCP"
+      description: "基础知识图谱管理"
+      enabled: true
+    - name: "COAIA Structural Memory"
+      description: "结构化张力图表"
+      enabled: true
+    - name: "Memory Keeper" 
+      description: "上下文会话管理"
+      enabled: true
+    - name: "Advanced Memory Markdown"
+      description: "文档结构化管理"
+      enabled: true
+    - name: "Filesystem MCP"
+      description: "文件系统集成"
+      enabled: true
+    - name: "Content Detailer"
+      description: "网络内容提取"
+      enabled: true
+
+# 性能监控配置
+monitoring:
+  enabled: true
+  metrics:
+    - "node_count"
+    - "relationship_count"
+    - "file_count"
+    - "sync_duration"
+    - "error_count"
+  alert_thresholds:
+    sync_duration_max: 300  # 秒
+    error_rate_max: 0.05     # 5%
+    node_growth_min: 10      # 每次同步最少增长节点数
+
+# 模板配置
+templates:
+  strategy_template: "templates/strategy_template.md"
+  problem_solution: "templates/problem_solution.md"
+  learning_note: "templates/learning_note.md"
+  auto_create: true
+  default_author: "量化交易系统"

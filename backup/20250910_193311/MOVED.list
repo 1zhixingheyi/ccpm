@@ -1,0 +1,4 @@
+tests/logs -> backup/20250910_193311/tests_outputs/logs
+tests/outputs -> backup/20250910_193311/tests_outputs/outputs
+tests/results -> backup/20250910_193311/tests_outputs/results
+tests/reports -> backup/20250910_193311/tests_outputs/reports

@@ -1,0 +1,645 @@
+/**
+ * 持仓面板组件样式
+ * 
+ * 设计特色：
+ * - 专业交易表格设计
+ * - 中国A股市场色彩体系
+ * - 数据密集型界面优化
+ * - 响应式表格布局
+ */
+
+/* 容器基础样式 */
+.position-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+/* 主题变量 */
+.position-panel.light {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border-color: #e8e9ea;
+  --header-bg: #fafafa;
+  --hover-bg: #f5f5f5;
+  --selected-bg: #e6f7ff;
+  --profit-color: #f5222d;
+  --loss-color: #52c41a;
+  --neutral-color: #333333;
+  --button-primary: #1890ff;
+  --button-danger: #ff4d4f;
+  --button-success: #52c41a;
+}
+
+.position-panel.dark {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #2d2d2d;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-muted: #888888;
+  --border-color: #404040;
+  --header-bg: #262626;
+  --hover-bg: #333333;
+  --selected-bg: #1f3a8a;
+  --profit-color: #ff4d4f;
+  --loss-color: #52c41a;
+  --neutral-color: #ffffff;
+  --button-primary: #1890ff;
+  --button-danger: #ff7875;
+  --button-success: #73d13d;
+}
+
+/* 标题栏 */
+.position-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.position-panel-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.batch-action-button {
+  padding: 6px 12px;
+  font-size: 12px;
+  background-color: var(--button-danger);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.batch-action-button:hover {
+  background-color: #d32029;
+  transform: translateY(-1px);
+}
+
+/* 持仓统计 */
+.position-summary {
+  padding: 12px 16px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.summary-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+.summary-value.profit {
+  color: var(--profit-color);
+}
+
+.summary-value.loss {
+  color: var(--loss-color);
+}
+
+.summary-value.neutral {
+  color: var(--neutral-color);
+}
+
+/* 搜索和过滤控件 */
+.position-controls {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+}
+
+.search-box {
+  flex: 1;
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--button-primary);
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.filter-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--button-primary);
+}
+
+/* 加载和错误状态 */
+.position-loading,
+.position-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border-color);
+  border-top: 3px solid var(--button-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.error-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.error-text {
+  font-size: 14px;
+  margin-bottom: 16px;
+  color: var(--button-danger);
+}
+
+.retry-button {
+  padding: 8px 16px;
+  font-size: 14px;
+  background-color: var(--button-primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.retry-button:hover {
+  background-color: #40a9ff;
+}
+
+/* 表格容器 */
+.position-table-container {
+  flex: 1;
+  overflow: auto;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* 表格样式 */
+.position-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.position-table th {
+  position: sticky;
+  top: 0;
+  background-color: var(--header-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+  padding: 12px 8px;
+  border-bottom: 2px solid var(--border-color);
+  text-align: left;
+  user-select: none;
+  z-index: 10;
+}
+
+.position-table th.sortable {
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.position-table th.sortable:hover {
+  background-color: var(--hover-bg);
+}
+
+.position-table th.sortable::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  opacity: 0.3;
+}
+
+.position-table th.sortable.sorted-asc::after {
+  border-bottom: 6px solid var(--text-primary);
+  opacity: 1;
+}
+
+.position-table th.sortable.sorted-desc::after {
+  border-top: 6px solid var(--text-primary);
+  opacity: 1;
+}
+
+.position-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.position-row {
+  transition: background-color 0.2s ease;
+}
+
+.position-row:hover {
+  background-color: var(--hover-bg);
+}
+
+.position-row:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.position-panel.dark .position-row:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* 表格单元格样式 */
+.symbol-cell {
+  min-width: 120px;
+}
+
+.symbol-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.symbol {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.name {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.quantity-cell {
+  min-width: 80px;
+}
+
+.quantity-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.total-qty {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.available-qty {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.price-cell {
+  min-width: 80px;
+  text-align: right;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-weight: 500;
+}
+
+.pnl-cell,
+.pnl-percent-cell {
+  min-width: 100px;
+  text-align: right;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-weight: 600;
+}
+
+.pnl-cell.profit,
+.pnl-percent-cell.profit {
+  color: var(--profit-color);
+}
+
+.pnl-cell.loss,
+.pnl-percent-cell.loss {
+  color: var(--loss-color);
+}
+
+.pnl-cell.neutral,
+.pnl-percent-cell.neutral {
+  color: var(--neutral-color);
+}
+
+.market-value-cell {
+  min-width: 100px;
+  text-align: right;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-weight: 500;
+}
+
+.action-cell {
+  min-width: 120px;
+  text-align: center;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+
+.action-button {
+  padding: 4px 8px;
+  font-size: 11px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.trade-button {
+  background-color: var(--button-primary);
+  color: white;
+}
+
+.trade-button:hover {
+  background-color: #40a9ff;
+  transform: translateY(-1px);
+}
+
+.close-button {
+  background-color: var(--button-danger);
+  color: white;
+}
+
+.close-button:hover {
+  background-color: #ff7875;
+  transform: translateY(-1px);
+}
+
+/* 复选框样式 */
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--button-primary);
+  cursor: pointer;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 16px;
+  text-align: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .summary-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .position-table {
+    font-size: 12px;
+  }
+  
+  .position-table th,
+  .position-table td {
+    padding: 8px 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .position-controls {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .summary-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .position-table-container {
+    overflow-x: auto;
+  }
+  
+  .position-table {
+    min-width: 800px;
+    font-size: 11px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .action-button {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .position-panel-header {
+    padding: 8px 12px;
+  }
+  
+  .position-panel-header h3 {
+    font-size: 14px;
+  }
+  
+  .position-summary {
+    padding: 8px 12px;
+  }
+  
+  .position-controls {
+    padding: 8px 12px;
+  }
+  
+  .batch-action-button {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+
+/* 高性能渲染优化 */
+.position-table-container {
+  will-change: scroll-position;
+  backface-visibility: hidden;
+}
+
+.position-row {
+  will-change: background-color;
+}
+
+/* 滚动条样式 */
+.position-table-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.position-table-container::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+.position-table-container::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.position-table-container::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+.position-table-container::-webkit-scrollbar-corner {
+  background: var(--bg-secondary);
+}
+
+/* 数值变化动画 */
+.pnl-cell,
+.pnl-percent-cell,
+.price-cell {
+  transition: color 0.3s ease;
+}
+
+/* 表格行选中状态 */
+.position-row:has(input[type="checkbox"]:checked) {
+  background-color: var(--selected-bg);
+}
+
+/* 排序指示器动画 */
+.position-table th.sortable::after {
+  transition: opacity 0.2s ease;
+}
+
+/* 按钮点击效果 */
+.action-button:active {
+  transform: translateY(0);
+}
+
+.batch-action-button:active {
+  transform: translateY(0);
+}
+
+/* 无障碍支持 */
+@media (prefers-reduced-motion: reduce) {
+  .position-row,
+  .action-button,
+  .batch-action-button {
+    transition: none;
+  }
+  
+  .loading-spinner {
+    animation: none;
+  }
+  
+  .action-button:hover,
+  .batch-action-button:hover {
+    transform: none;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  .position-panel {
+    border: none;
+    box-shadow: none;
+  }
+  
+  .position-controls,
+  .action-cell,
+  .batch-action-button {
+    display: none;
+  }
+  
+  .position-table {
+    font-size: 10px;
+  }
+}

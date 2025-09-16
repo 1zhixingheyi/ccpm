@@ -1,0 +1,17 @@
+# 数据源适配器配置
+akshare:
+  enabled: ${AKSHARE_ENABLED:-true}
+  timeout: ${AKSHARE_TIMEOUT:-15}
+  encoding: ${AKSHARE_ENCODING:-utf-8}
+  json_lib: ${AKSHARE_JSON_LIB:-orjson}  # orjson性能提升3-5倍
+
+tushare:
+  token: ${TUSHARE_TOKEN:-}
+  timeout: ${TUSHARE_TIMEOUT:-30}
+  max_calls_per_minute: ${TUSHARE_MAX_CALLS:-500}
+  encoding: ${TUSHARE_ENCODING:-utf-8}
+  
+environment:
+  python_encoding: ${PYTHONIOENCODING:-utf-8}
+  python_utf8: ${PYTHONUTF8:-1}
+  legacy_utf8: ${PYTHONLEGACYWINDOWSUTF8MODE:-1}

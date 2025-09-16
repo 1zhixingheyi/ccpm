@@ -1,0 +1,98 @@
+meta:
+  module: "L_UI"
+  analysis_date: "2025-09-06"
+  generated_by: "GPT5-CodexCLI"
+  inputs:
+    - "MODULE_REFACTOR_GUIDE.yaml"
+    - "代码清单与模式扫描（结构/风险/跨层引入）"
+
+design_intent_summary:
+  role: "前端展示与交互：Web 仪表盘、移动端、交易终端"
+  upstream: ["L_GATEWAY"]
+  tech_stack: ["React/Vue (实际以 React/TSX 为主)", "WebSocket", "PWA"]
+
+inventory_snapshot:
+  files_total: 93
+  ts_files: 67
+  py_files: 2
+  main_dirs: ["web_dashboard", "mobile_app", "trading_terminal", "api_docs", "config"]
+  key_paths_exist:
+    - "web_dashboard/src: true"
+
+conformance_findings:
+  structure:
+    status: "主体结构符合指南"
+  architecture:
+    cross_layer_imports:
+      summary: "未发现跨层导入服务端模块（符合）"
+
+code_quality_findings:
+  ts_markers_counts:
+    TODO: 14
+    any_usages: 164
+    ts_ignore: 1
+    console_log: 48
+  observations:
+    - "any 与 console.log 使用较多，影响类型安全与生产日志"
+    - "缺少 e2e/契约测试，易在 API 变更时断裂"
+
+security_posture:
+  main_risks:
+    - "本地存储 token（若存在）需配合安全策略（httpOnly cookie 更佳）"
+    - "WebSocket 重连/认证与权限验证需与网关策略一致"
+  recommendations:
+    - "减少 any 与 @ts-ignore，补充类型定义"
+    - "将 console.log 改为可开关的调试日志或统一 logger"
+    - "引入契约测试（根据 OpenAPI 生成客户端并做快照对比）"
+
+test_coverage_observations:
+  gaps:
+    - "缺少组件与端到端测试（Playwright/Cypress）"
+    - "WebSocket 行为与断线重连策略缺少单测"
+
+top_issues:
+  - "[中] 类型安全欠佳（any/ts-ignore 多）"
+  - "[中] 生产日志噪声（大量 console.log）"
+  - "[中] 测试覆盖不足，契约缺失"
+
+prioritized_actions:
+  - id: U1
+    title: "类型与日志治理"
+    steps:
+      - "为高频模块补充 type/interface，减少 any 使用"
+      - "console.log 改统一 logger，按环境开关"
+  - id: U2
+    title: "契约与 e2e 测试"
+    steps:
+      - "根据 OpenAPI 生成 API 客户端，做契约快照"
+      - "为关键流程（登录/下单/行情）补充 e2e 用例"
+
+risk_level: "Medium"
+
+deep_dive_findings:
+  repo_hygiene_and_artifacts:
+    summary: "仓库中提交了 node_modules 与 dist 构建产物（web_dashboard），增加仓库体积与依赖漂移风险。"
+    evidence:
+      - paths:
+          - "L_UI/web_dashboard/node_modules/**/*"
+          - "L_UI/web_dashboard/dist/**/*"
+    recommendations:
+      - "将 node_modules 与 dist 加入根 .gitignore；保留 lockfile 即可"
+
+  typing_and_logging:
+    summary: "any 与 console.log 使用较多，影响类型安全与生产可观测。"
+    actions:
+      - "关键模块补全类型定义，减少 any/@ts-ignore"
+      - "引入前端统一 logger（可按环境开关），替代 console.log"
+
+  testing_and_websocket:
+    summary: "e2e 覆盖不足，WebSocket 重连/鉴权路径缺验证。"
+    actions:
+      - "基于 OpenAPI 生成 API 客户端，增加关键流（登录/下单/行情）e2e"
+      - "为 WebSocket 增加断线重连、token 过期重发等用例"
+
+analysis_logic:
+  methods:
+    - "前端目录结构与产物清点"
+    - "类型与日志使用模式抽样审阅"
+  conclusion: "优先清理仓库产物并补齐类型/测试，降低维护与回归成本。"

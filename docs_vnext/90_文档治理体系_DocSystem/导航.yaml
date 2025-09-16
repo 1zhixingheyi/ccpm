@@ -1,0 +1,46 @@
+﻿# vNext 文档治理体系导航（入口精简版）
+sections:
+  - id: governance
+    title: 90_文档治理
+    items:
+      - path: 90_文档治理体系_DocSystem/首页.md
+
+  - id: overview
+    title: 00_总览
+    items:
+      - path: 00_总览/首页.md
+
+  - id: architecture
+    title: 01_架构
+    items:
+      - path: 01_架构/README.md
+
+  - id: plan
+    title: 02_规划
+    items:
+      - path: 02_规划/README.md
+
+  - id: modules
+    title: 03_模块
+    items:
+      - path: 03_模块/README.md
+
+  - id: workflows
+    title: 06_工作流
+    items:
+      - path: 06_工作流/README.md
+
+  - id: data_lifecycle
+    title: 10_数据生命周期
+    items:
+      - path: 10_数据生命周期/README.md
+
+  - id: devhome
+    title: 07_开发首页
+    items:
+      - path: 07_开发首页/README.md
+
+  - id: report_archive
+    title: 70_报告存档
+    items:
+      - path: 70_报告存档/README.md

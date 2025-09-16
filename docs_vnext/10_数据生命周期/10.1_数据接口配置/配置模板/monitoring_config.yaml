@@ -1,0 +1,30 @@
+# 监控与告警配置模板
+
+health_check:
+  interval_seconds: 60
+  timeout_seconds: 10
+  success_rate_threshold: 0.95
+  response_time_threshold_ms:
+    p50: 500
+    p95: 2000
+    p99: 5000
+
+alerting:
+  channels:
+    - console
+  rules:
+    - name: data_source_offline
+      condition: status == 'offline' for 5m
+    - name: high_latency
+      condition: p95_response_ms > 10000 for 3m
+    - name: low_success_rate
+      condition: success_rate < 0.9 for 10m
+
+targets:
+  - name: tushare
+  - name: akshare
+  - name: qmt
+  - name: wind
+  - name: yahoo_finance
+  - name: alpha_vantage
+

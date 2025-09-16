@@ -1,0 +1,38 @@
+# MetaGPT 配置（不包含敏感信息，请使用环境变量注入）
+
+llm:
+  # 可选: openai, anthropic, azure_openai, openai_compatible
+  provider: ${LLM_PROVIDER:-openai}
+  model: ${LLM_MODEL:-gpt-4o-mini}
+  # 通过环境变量注入，不要写入明文到仓库
+  api_key: ${OPENAI_API_KEY:-}
+  base_url: ${OPENAI_BASE_URL:-}
+  anthropic_api_key: ${ANTHROPIC_API_KEY:-}
+
+team:
+  roles:
+    - ProductManager
+    - Architect
+    - ProjectManager
+    - Engineer
+    - QA
+  rounds: 4
+
+project:
+  name: lianghuakaifa_v2
+  root: ${PROJECT_ROOT:-.}
+  output_dir: ${METAGPT_OUTPUT_DIR:-MetaGPT/outputs}
+  # 将这些文件作为上下文优先提供给智能体
+  repo_context_files:
+    - README.md
+    - main.py
+    - pyproject.toml
+    - Makefile
+    - docs
+
+constraints:
+  - 遵循仓库既有的编码规范与目录结构。
+  - 修改应小步、聚焦并可测试。
+  - 尽可能为新/改动功能补充测试用例。
+  - 后端遵循 FastAPI 模式与已有分层（L_GATEWAY/L_SERVICE）。
+

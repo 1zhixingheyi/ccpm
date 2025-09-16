@@ -1,0 +1,161 @@
+meta:
+  module: "L_SERVICE"
+  analysis_date: "2025-09-06"
+  generated_by: "GPT5-CodexCLI"
+  inputs:
+    - "MODULE_REFACTOR_GUIDE.yaml"
+    - "代码清单与模式扫描（结构/风险/跨层引入）"
+
+design_intent_summary:
+  role: "业务服务层：行情、策略、交易、回测、风险、通知、组合等服务编排与领域逻辑"
+  upstream: ["L_ADAPTER", "L_STORAGE", "shared/models"]
+  downstream: ["L_GATEWAY", "L_UI"]
+  principles:
+    - "以服务为边界，解耦外部适配、对内统一契约"
+    - "通过事件/异步/编排实现复杂业务流程"
+
+inventory_snapshot:
+  files_total: 252
+  py_files: 229
+  py_lines: 44367  # 汇总扫描
+  tests_files: 37
+  main_dirs:
+    - "market_data_service"
+    - "strategy_service"
+    - "trading_service"
+    - "risk_service"
+    - "backtest_service"
+    - "notification_service"
+    - "portfolio_service"
+    - "config"
+    - "tests"
+
+conformance_findings:
+  structure_gaps:
+    missing_paths:
+      - "backtest_service/engines"
+      - "backtest_service/metrics"
+    present_but_partial:
+      - "strategy_service/engines: True (存在)"
+      - "trading_service/services: True"
+      - "notification_service/services: True"
+      - "market_data_service/processors: True"
+      - "strategy_service/optimizers: True"
+  architecture:
+    cross_layer_imports:
+      summary: "大量从 L_ADAPTER 与 L_STORAGE 导入（允许），未发现直接依赖 L_GATEWAY/L_UI（符合）"
+      examples:
+        - path: "L_SERVICE/market_data_service/services/realtime_kline_service.py"
+          line: "from L_ADAPTER.data_adapters.qmt_adapter.services.realtime_kline_client import ("
+        - path: "L_SERVICE/portfolio_service/adapters/storage_adapter.py"
+          line: "from L_STORAGE.managers.unified_storage_manager import UnifiedStorageManager"
+
+code_quality_findings:
+  markers_counts:
+    TODO: 33
+    NotImplementedError: 2
+    print_calls: 713
+    pass_statements: 302
+    BUG_markers: 92
+    generic_raise_Exception: 23
+  risky_apis_summary:
+    pickle_load_or_loads: 4
+    eval_usage: 2
+    exec_usage: 0
+    subprocess_usage: 12 (含监控与测试)
+    requests_verify_false: 1 (测试内)
+  evidence:
+    pickle:
+      - "ml_strategy_service/ml_strategy_engine.py: model = pickle.load(f)"
+      - "performance_optimization/cache_manager.py: return pickle.loads(data)"
+    eval:
+      - "orchestration/orchestration_service.py: return eval(condition, {\"__builtins__\": {}}, context)"
+      - "risk_service/services/intelligent_alert_system.py: return eval(condition, {\"__builtins__\": {}}, safe_dict)"
+    subprocess:
+      - "monitoring/production_monitoring_system.py: 多处 subprocess.run(...)"
+
+security_posture:
+  hardcoded_secrets_detected: 0
+  main_risks:
+    - "pickle.loads/load 用于缓存/模型装载，需限定可信来源并做签名/哈希校验"
+    - "eval 用于条件表达式执行，即使禁用 __builtins__ 仍需白名单函数/操作符并做 AST 解析限制"
+    - "print 与泛化异常导致不可观测与合规审计困难"
+  recommendations:
+    - "抽象 SafeExpression 引擎：AST 解析、白名单节点、上下文白名单，替代 eval"
+    - "缓存序列化优先使用 json/msgpack/自定义 pydantic 模型；模型文件启用签名校验/可信仓库"
+    - "统一日志（结构化）+ 自定义异常层级（领域/系统/外部依赖/重试建议）"
+
+test_coverage_observations:
+  tests_files: 37
+  coverage_gaps:
+    - "回测/指标 engines 与 metrics 目录缺失导致用例无法覆盖"
+    - "高风险路径（表达式/eval、缓存序列化、监控子进程）缺少负面测试"
+  suggestions:
+    - "补齐 backtest_service/engines 与 metrics 最小实现与契约测试"
+    - "为 SafeExpression/缓存序列化/监控进程添加安全与鲁棒性测试"
+
+top_issues:
+  - "[高] eval 用于业务条件执行，需替换为安全表达式引擎"
+  - "[高] pickle loads/load 用于缓存/模型，需加入可信与签名校验机制"
+  - "[中] 回测引擎/指标目录缺失，功能与测试链路不完整"
+  - "[中] 海量 print 与 BUG 标记、pass 占位，影响可维护性与稳定性"
+  - "[低] 泛化异常过多，需细化异常类型"
+
+prioritized_actions:
+  - id: S1
+    title: "安全表达式引擎替换 eval"
+    steps:
+      - "实现 AST 白名单表达式求值（支持基本运算、对上下文键访问）"
+      - "服务内统一替换 eval 并补充单测"
+  - id: S2
+    title: "安全序列化与可信模型加载"
+    steps:
+      - "缓存改为 json/msgpack/pydantic、模型文件加签与白名单目录"
+      - "对 load/loads 封装校验"
+  - id: S3
+    title: "补齐 backtest engines/metrics 最小实现"
+    steps:
+      - "提供 1-2 个最小指标+回测引擎骨架，解锁下游测试"
+  - id: S4
+    title: "日志与异常治理"
+    steps:
+      - "替换 print 为结构化日志，细化异常层级"
+
+risk_level: "High"
+
+deep_dive_findings:
+  eval_usage_and_safe_expression:
+    summary: "业务条件使用 eval 执行（两处），需以安全表达式引擎替代，避免代码执行风险。"
+    evidence:
+      - "L_SERVICE/orchestration/orchestration_service.py: return eval(condition, {\"__builtins__\": {}}, context)"
+      - "L_SERVICE/risk_service/services/intelligent_alert_system.py: return eval(condition, {\"__builtins__\": {}}, safe_dict)"
+    mitigation:
+      - "实现 AST 级 ‘SafeExpression’：仅允许算数/逻辑/比较/字段访问；显式白名单与最大深度/步数限制"
+      - "统一替换 eval，并补充单测/逆向用例（恶意 payload）"
+
+  pickle_and_model_loading:
+    summary: "pickle.load/loads 用于模型/缓存，需限定可信来源并做签名/哈希校验；优先考虑更安全格式。"
+    evidence:
+      - "performance_optimization/cache_manager.py: pickle.loads(data)"
+      - "ml_strategy_service/ml_strategy_engine.py: pickle.load(f)"
+    mitigation:
+      - "引入签名校验（Ed25519/PKCS7）与可信仓库校验；缓存与轻量数据改为 json/msgpack/pydantic"
+
+  structural_gaps_against_guide:
+    findings:
+      - "指南列出的 backtest_service/engines 与 metrics 目录缺失，导致测试与文档断裂"
+      - "过多 print/通用 Exception，建议转为结构化日志与细化异常层次"
+    actions:
+      - "补齐最小实现或调整指南；建立跨服务最小 E2E 路径测试（行情→策略→下单→存储）"
+
+analysis_logic:
+  methods:
+    - "rg 搜索 eval/pickle/print/subprocess 等敏感 API"
+    - "目录对照 MODULE_REFACTOR_GUIDE.yaml 列表与实际树"
+  conclusion: "优先替换 eval、加固反序列化链路，同时补齐指南缺口并提升可观测性。"
+
+prioritized_actions_refined:
+  - id: S5
+    title: "落地 SafeExpression 并全量替换 eval"
+  - id: S6
+    title: "引入签名校验与安全序列化替代方案"

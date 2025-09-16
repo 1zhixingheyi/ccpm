@@ -1,0 +1,445 @@
+# Lianghua Quantitative Trading System v2 - Git Ignore Configuration
+# Generated for comprehensive Python/TypeScript/Rust quantitative trading system
+# Version: 1.0
+# Created: 2025-08-29
+
+# ==================== PROJECT SPECIFIC ====================
+
+# External projects and submodules (not part of this project)
+MetaGPT_QuantTrading/
+lianghua_vn/
+lianghuakaifa/
+
+# Environment files with sensitive data
+*.env
+*.env.*
+!*.env.template
+!*.env.example
+
+# Project-specific directories
+.memory/
+temp/
+tmp/
+
+# ==================== PYTHON ====================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+junit_*.xml
+test-results/
+coverage-reports/
+
+# Virtual environments
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ==================== NODE.JS / TYPESCRIPT ====================
+
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# Next.js build output
+.next
+
+# Nuxt.js build / generate output
+.nuxt
+dist/
+
+# Storybook build outputs
+.out
+.storybook-out
+
+# Playwright test results
+test-results/
+playwright-report/
+playwright/.cache/
+
+# ==================== RUST ====================
+
+# Rust compiled files
+/target/
+**/*.rs.bk
+
+# Cargo lock file (include for applications, exclude for libraries)
+Cargo.lock
+
+# ==================== QUANTITATIVE TRADING SPECIFIC ====================
+
+# Financial data files
+*.csv
+*.xlsx
+*.json
+!config/**/*.json
+!schemas/**/*.json
+*.parquet
+*.h5
+*.hdf5
+
+# Trading logs and output files
+logs/
+*.log
+trading_logs/
+backtest_results/
+performance_reports/
+
+# API keys and sensitive configuration
+.env
+secrets/
+credentials/
+api_keys/
+*.key
+*.pem
+certificates/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Market data cache
+cache/
+market_data_cache/
+realtime_cache/
+tick_data/
+kline_data/
+
+# Strategy output and analysis
+strategy_output/
+analysis_results/
+optimization_results/
+ml_models/
+*.pkl
+*.joblib
+*.model
+
+# Risk management outputs
+risk_reports/
+var_calculations/
+stress_test_results/
+
+# ==================== STORAGE LAYER SPECIFIC ====================
+
+# MinIO/Object Storage
+minio_data/
+object_storage/
+
+# ClickHouse data
+clickhouse_data/
+ch_data/
+
+# MySQL dumps
+*.sql
+!schemas/**/*.sql
+mysql_data/
+
+# Redis dumps
+*.rdb
+redis_data/
+
+# ==================== IDE and TOOLS ====================
+
+# VS Code
+.vscode/
+!.vscode/settings.json.example
+
+# PyCharm
+.idea/
+*.iml
+
+# JetBrains IDEs
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ==================== SYSTEM FILES ====================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE_BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ==================== DOCKER ====================
+
+# Docker files to ignore (keep docker configs but ignore runtime files)
+docker-volumes/
+docker-data/
+.dockerignore
+
+# ==================== CI/CD ====================
+
+# GitHub Actions
+.github/workflows/secrets/
+
+# GitLab CI
+.gitlab-ci-local/
+
+# ==================== BACKUPS ====================
+
+# Backup files
+*.bak
+*.backup
+*.old
+*_backup_*
+backup_*/
+*.orig
+
+# ==================== TEMPORARY FILES ====================
+
+# Temporary directories
+tmp/
+temp/
+temporary/
+.tmp/
+
+# Lock files
+*.lock
+!package-lock.json
+!yarn.lock
+
+# ==================== MONITORING & METRICS ====================
+
+# Monitoring data
+monitoring_data/
+metrics/
+grafana_data/
+prometheus_data/
+
+# ==================== PERFORMANCE TEST DATA ====================
+
+# Load testing results
+load_test_results/
+benchmark_results/
+profiling_data/
+
+# ==================== DOCUMENTATION ====================
+
+# Generated documentation (keep source docs)
+docs/_build/
+docs/site/
+site/
+
+# ==================== FIVE-LAYER ARCHITECTURE SPECIFIC ====================
+
+# UI Layer temporary files
+L_UI/web_dashboard/build/
+L_UI/web_dashboard/.next/
+L_UI/mobile_app/build/
+
+# Gateway Layer runtime files
+L_GATEWAY/logs/
+L_GATEWAY/temp/
+
+# Service Layer runtime files
+L_SERVICE/temp/
+L_SERVICE/cache/
+
+# Adapter Layer temporary files  
+L_ADAPTER/temp/
+L_ADAPTER/cache/
+
+# Storage Layer data files
+L_STORAGE/data/
+L_STORAGE/temp/
+
+# ==================== QUANTITATIVE LIBRARIES SPECIFIC ====================
+
+# AKShare cache
+akshare_cache/
+
+# Tushare cache
+tushare_cache/
+
+# CZSC outputs
+czsc_outputs/
+czsc_cache/
+
+# FinRL models and logs
+finrl_models/
+finrl_logs/
+
+# VeighNa data and logs
+vnpy_data/
+vnpy_logs/
+
+# Backtrader results
+backtrader_results/
+
+# QUANTAXIS data
+quantaxis_data/
+
+# ZVT data
+zvt_data/
+
+# QTeasy cache
+qteasy_cache/
+
+# EasyTrader logs
+easytrader_logs/
+
+# ==================== CUSTOM IGNORE PATTERNS ====================
+
+# Add any project-specific ignore patterns below
+# Example:
+# custom_data/
+# specific_config_*.json
+
+# ==================== CCPM (Claude Code PM) SPECIFIC ====================
+
+# CCPM working directories
+.claude/epics/
+.claude/context/temp/
+.claude/context/working/
+
+# CCPM temporary files
+.claude/temp/
+.claude/cache/
+.claude/working/
+
+# CCPM generated reports
+.claude/reports/
+.claude/outputs/
+
+# Keep important example and template files
+!**/*.example
+!**/*.template
+!**/example_*
+!**/template_*

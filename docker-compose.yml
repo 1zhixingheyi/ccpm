@@ -1,0 +1,365 @@
+# 量化交易系统 Docker Compose 配置
+# 五层架构完整部署方案
+
+version: '3.8'
+
+services:
+  # =============================================================================
+  # 存储层服务 (L_STORAGE)
+  # =============================================================================
+  
+  # Redis - HOT层缓存
+  redis:
+    image: redis:7.2-alpine
+    container_name: lianghua-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+      - ./config/redis/redis.conf:/etc/redis/redis.conf
+    command: redis-server /etc/redis/redis.conf
+    networks:
+      - lianghua-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # ClickHouse - WARM层分析
+  clickhouse:
+    image: clickhouse/clickhouse-server:23.8
+    container_name: lianghua-clickhouse
+    restart: unless-stopped
+    ports:
+      - "9000:9000"  # TCP原生端口
+      - "8123:8123"  # HTTP端口
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: 860721
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - clickhouse_logs:/var/log/clickhouse-server
+      - ./config/clickhouse/config.xml:/etc/clickhouse-server/config.xml
+      - ./config/clickhouse/users.xml:/etc/clickhouse-server/users.xml
+    networks:
+      - lianghua-network
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # MySQL - COOL层结构化数据
+  mysql:
+    image: mysql:8.0
+    container_name: lianghua-mysql
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: 860721
+      MYSQL_DATABASE: lianghua_mysql
+      MYSQL_USER: lianghua
+      MYSQL_PASSWORD: 860721
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - mysql_logs:/var/log/mysql
+      - ./config/mysql/my.cnf:/etc/mysql/conf.d/my.cnf
+      - ./scripts/sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - lianghua-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p860721"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # MinIO - COLD层对象存储
+  minio:
+    image: minio/minio:RELEASE.2023-12-07T04-16-00Z
+    container_name: lianghua-minio
+    restart: unless-stopped
+    ports:
+      - "9001:9000"  # API端口
+      - "9002:9001"  # Console端口
+    environment:
+      MINIO_ROOT_USER: lianghua_minio
+      MINIO_ROOT_PASSWORD: liuyan860721
+    volumes:
+      - minio_data:/data
+    networks:
+      - lianghua-network
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 60s
+
+  # =============================================================================
+  # 应用服务层
+  # =============================================================================
+
+  # API网关 (L_GATEWAY)
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lianghua-gateway
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONPATH=/app
+      - ENVIRONMENT=production
+      - LOG_LEVEL=INFO
+      
+      # 数据库连接
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - CLICKHOUSE_HOST=clickhouse
+      - CLICKHOUSE_PORT=9000
+      - CLICKHOUSE_USER=default
+      - CLICKHOUSE_PASSWORD=860721
+      - MYSQL_HOST=mysql
+      - MYSQL_PORT=3306
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=860721
+      - MYSQL_DATABASE=lianghua_mysql
+      - MINIO_HOST=minio
+      - MINIO_PORT=9000
+      - MINIO_ACCESS_KEY=lianghua_minio
+      - MINIO_SECRET_KEY=liuyan860721
+      - MINIO_BUCKET=lianghua-minio
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./config:/app/config
+    networks:
+      - lianghua-network
+    depends_on:
+      redis:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # 策略服务 (L_SERVICE)
+  strategy-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lianghua-strategy-service
+    restart: unless-stopped
+    environment:
+      - PYTHONPATH=/app
+      - ENVIRONMENT=production
+      - SERVICE_TYPE=strategy
+      - LOG_LEVEL=INFO
+      
+      # 数据库连接
+      - REDIS_HOST=redis
+      - CLICKHOUSE_HOST=clickhouse
+      - MYSQL_HOST=mysql
+      - MINIO_HOST=minio
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+      - strategy_data:/app/strategy_data
+    networks:
+      - lianghua-network
+    depends_on:
+      - gateway
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+        reservations:
+          cpus: '1.0'
+          memory: 2G
+
+  # 风险管理服务 (L_SERVICE)
+  risk-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lianghua-risk-service
+    restart: unless-stopped
+    environment:
+      - PYTHONPATH=/app
+      - SERVICE_TYPE=risk
+      - ENVIRONMENT=production
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./logs:/app/logs
+      - risk_data:/app/risk_data
+    networks:
+      - lianghua-network
+    depends_on:
+      - gateway
+
+  # 回测服务 (L_SERVICE)
+  backtest-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lianghua-backtest-service
+    restart: unless-stopped
+    environment:
+      - PYTHONPATH=/app
+      - SERVICE_TYPE=backtest
+      - ENVIRONMENT=production
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+      - backtest_data:/app/backtest_data
+    networks:
+      - lianghua-network
+    depends_on:
+      - gateway
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 8G
+
+  # =============================================================================
+  # 监控和管理
+  # =============================================================================
+
+  # Web控制台 (L_UI)
+  web-dashboard:
+    build:
+      context: L_UI/web_dashboard
+      dockerfile: Dockerfile
+    container_name: lianghua-web-dashboard
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+      - NODE_ENV=production
+    networks:
+      - lianghua-network
+    depends_on:
+      - gateway
+
+  # Nginx反向代理
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: lianghua-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./config/nginx/conf.d:/etc/nginx/conf.d
+      - ./ssl:/etc/nginx/ssl
+      - ./logs/nginx:/var/log/nginx
+    networks:
+      - lianghua-network
+    depends_on:
+      - gateway
+      - web-dashboard
+
+  # Prometheus监控
+  prometheus:
+    image: prom/prometheus:v2.47.0
+    container_name: lianghua-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./config/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    networks:
+      - lianghua-network
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=30d'
+      - '--web.enable-lifecycle'
+
+  # Grafana可视化
+  grafana:
+    image: grafana/grafana:10.2.0
+    container_name: lianghua-grafana
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=860721
+      - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-simple-json-datasource
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./config/grafana/provisioning:/etc/grafana/provisioning
+      - ./config/grafana/dashboards:/var/lib/grafana/dashboards
+    networks:
+      - lianghua-network
+    depends_on:
+      - prometheus
+
+# =============================================================================
+# 网络配置
+# =============================================================================
+networks:
+  lianghua-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+# =============================================================================
+# 存储卷
+# =============================================================================
+volumes:
+  # 数据库存储
+  redis_data:
+    driver: local
+  clickhouse_data:
+    driver: local
+  clickhouse_logs:
+    driver: local
+  mysql_data:
+    driver: local
+  mysql_logs:
+    driver: local
+  minio_data:
+    driver: local
+    
+  # 应用数据
+  strategy_data:
+    driver: local
+  risk_data:
+    driver: local
+  backtest_data:
+    driver: local
+  
+  # 监控数据
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local

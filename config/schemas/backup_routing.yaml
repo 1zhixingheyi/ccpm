@@ -1,0 +1,330 @@
+# 备用接口路由配置
+# 基于多专家决策系统评估结果（8.92/10分）实现的智能备用配置
+# 支持三层数据源配置：主数据源 -> 备用数据源 -> 应急数据源
+
+# 全局配置
+global_settings:
+  health_check_interval: 30        # 健康检查间隔(秒)
+  performance_threshold:
+    response_time_ms: 2000         # 响应时间阈值(毫秒)
+    success_rate_percent: 95       # 成功率阈值(%)
+    consecutive_failures: 3        # 连续失败阈值
+  
+  failover_timeouts:
+    P0: 5                          # P0级接口故障切换超时(秒)
+    P1: 15                         # P1级接口故障切换超时(秒)
+    P2: 60                         # P2级接口故障切换超时(秒)
+    P3: 120                        # P3级接口故障切换超时(秒)
+  
+  recovery_settings:
+    recovery_check_interval: 60    # 恢复检查间隔(秒)
+    recovery_success_threshold: 2  # 恢复成功阈值
+    auto_switchback: true          # 是否自动切回
+
+# P0级核心接口配置（全备配置：主+备+应急）
+P0_interfaces:
+  # 日K线数据
+  daily_kline:
+    priority: P0
+    description: "日K线历史数据"
+    sources:
+      primary:
+        name: "qmt_daily"
+        adapter: "QmtAdapter"
+        method: "get_k_data"
+        weight: 0.7
+        timeout: 10
+        priority_reasons: ["实时性最佳", "券商直连", "数据权威"]
+      backup:
+        name: "tushare_daily"
+        adapter: "TushareAdapter" 
+        method: "daily"
+        weight: 0.2
+        timeout: 15
+        priority_reasons: ["2000积分保障", "数据完整", "历史悠久"]
+      emergency:
+        name: "akshare_stock_hist"
+        adapter: "AkshareAdapter"
+        method: "stock_zh_a_hist"
+        weight: 0.1
+        timeout: 20
+        priority_reasons: ["免费稳定", "备选可靠", "数据丰富"]
+    
+    failover_conditions:
+      - condition: "response_time > 5000"
+        action: "switch_to_backup"
+      - condition: "error_rate > 0.05"
+        action: "switch_to_backup"
+      - condition: "consecutive_failures >= 3"
+        action: "switch_to_emergency"
+
+  # 实时行情
+  realtime_quotes:
+    priority: P0
+    description: "实时股票行情数据"
+    sources:
+      primary:
+        name: "qmt_realtime"
+        adapter: "QmtAdapter"
+        method: "get_realtime_data"
+        weight: 0.6
+        timeout: 5
+        priority_reasons: ["延迟最低", "实盘数据", "券商专业"]
+      backup:
+        name: "akshare_realtime"
+        adapter: "AkshareAdapter"
+        method: "stock_zh_a_spot_em"
+        weight: 0.3
+        timeout: 8
+        priority_reasons: ["免费可靠", "更新及时", "数据稳定"]
+      emergency:
+        name: "tushare_realtime"
+        adapter: "TushareAdapter"
+        method: "realtime_quotes"
+        weight: 0.1
+        timeout: 10
+        priority_reasons: ["积分备用", "数据权威", "应急保障"]
+
+  # 股票基本信息
+  stock_basic:
+    priority: P0
+    description: "股票基本信息数据"
+    sources:
+      primary:
+        name: "tushare_stock_basic"
+        adapter: "TushareAdapter"
+        method: "stock_basic"
+        weight: 0.6
+        timeout: 10
+        priority_reasons: ["数据权威", "信息完整", "更新及时"]
+      backup:
+        name: "akshare_stock_info"
+        adapter: "AkshareAdapter"
+        method: "stock_info_a_code_name"
+        weight: 0.3
+        timeout: 12
+        priority_reasons: ["免费获取", "数据齐全", "稳定可靠"]
+      emergency:
+        name: "qmt_stock_list"
+        adapter: "QmtAdapter"
+        method: "get_stock_list"
+        weight: 0.1
+        timeout: 15
+        priority_reasons: ["券商数据", "实时更新", "应急备选"]
+
+  # 交易下单（特殊处理，只有QMT实盘）
+  trading_order:
+    priority: P0
+    description: "实盘交易下单"
+    sources:
+      primary:
+        name: "qmt_trading"
+        adapter: "QmtAdapter"
+        method: "place_order"
+        weight: 1.0
+        timeout: 5
+        priority_reasons: ["实盘唯一", "券商直连", "交易专用"]
+      backup:
+        name: "qmt_simulation"
+        adapter: "QmtAdapter"
+        method: "place_simulation_order"
+        weight: 0.0
+        timeout: 5
+        priority_reasons: ["模拟交易", "测试环境", "应急保护"]
+      emergency:
+        name: "trading_log"
+        adapter: "LogAdapter"
+        method: "log_trading_intent"
+        weight: 0.0
+        timeout: 1
+        priority_reasons: ["日志记录", "系统保护", "错误防护"]
+
+# P1级重要接口配置（双备配置：主+备）
+P1_interfaces:
+  # 财务数据
+  financial_data:
+    priority: P1
+    description: "上市公司财务数据"
+    sources:
+      primary:
+        name: "tushare_fina_mainbz"
+        adapter: "TushareAdapter"
+        method: "fina_mainbz"
+        weight: 0.7
+        timeout: 15
+        priority_reasons: ["权威财务", "数据完整", "历史悠久"]
+      backup:
+        name: "akshare_stock_financial"
+        adapter: "AkshareAdapter"
+        method: "stock_financial_abstract"
+        weight: 0.3
+        timeout: 20
+        priority_reasons: ["免费获取", "数据补充", "格式统一"]
+
+  # 资金流向
+  money_flow:
+    priority: P1
+    description: "资金流向数据"
+    sources:
+      primary:
+        name: "akshare_stock_money_flow"
+        adapter: "AkshareAdapter"
+        method: "stock_individual_fund_flow"
+        weight: 0.6
+        timeout: 15
+        priority_reasons: ["免费全面", "实时更新", "数据丰富"]
+      backup:
+        name: "tushare_money_flow"
+        adapter: "TushareAdapter"
+        method: "money_flow"
+        weight: 0.4
+        timeout: 18
+        priority_reasons: ["权威数据", "积分支持", "数据精准"]
+
+  # 龙虎榜数据
+  top_list:
+    priority: P1
+    description: "龙虎榜数据"
+    sources:
+      primary:
+        name: "tushare_top_list"
+        adapter: "TushareAdapter"
+        method: "top_list"
+        weight: 0.7
+        timeout: 12
+        priority_reasons: ["官方数据", "信息完整", "更新及时"]
+      backup:
+        name: "akshare_lhb"
+        adapter: "AkshareAdapter"
+        method: "stock_lhb_detail_em"
+        weight: 0.3
+        timeout: 15
+        priority_reasons: ["免费获取", "数据补充", "格式友好"]
+
+  # 板块数据
+  sector_data:
+    priority: P1
+    description: "行业板块分类数据"
+    sources:
+      primary:
+        name: "akshare_stock_board"
+        adapter: "AkshareAdapter"
+        method: "stock_board_industry_name_em"
+        weight: 0.6
+        timeout: 10
+        priority_reasons: ["分类全面", "免费获取", "更新及时"]
+      backup:
+        name: "tushare_hs_const"
+        adapter: "TushareAdapter"
+        method: "hs_const"
+        weight: 0.4
+        timeout: 15
+        priority_reasons: ["权威分类", "数据稳定", "历史完整"]
+
+# P2级增强接口配置（选择性配置，基于使用频率）
+P2_interfaces:
+  # 宏观经济数据
+  macro_data:
+    priority: P2
+    description: "宏观经济指标"
+    auto_backup: true              # 自动启用备用（基于使用频率）
+    usage_threshold: 50            # 月使用次数阈值
+    sources:
+      primary:
+        name: "akshare_macro"
+        adapter: "AkshareAdapter"
+        method: "macro_china_gdp"
+        weight: 0.8
+        timeout: 30
+        priority_reasons: ["数据全面", "免费获取", "更新及时"]
+      backup:
+        name: "tushare_eco"
+        adapter: "TushareAdapter"
+        method: "eco"
+        weight: 0.2
+        timeout: 25
+        priority_reasons: ["权威来源", "积分支持", "数据精准"]
+
+  # 技术指标
+  technical_indicators:
+    priority: P2
+    description: "技术分析指标"
+    auto_backup: true
+    usage_threshold: 100
+    sources:
+      primary:
+        name: "akshare_stock_technical"
+        adapter: "AkshareAdapter" 
+        method: "stock_zh_a_hist_min_em"
+        weight: 0.7
+        timeout: 20
+        priority_reasons: ["计算全面", "免费使用", "指标丰富"]
+      backup:
+        name: "local_calculation"
+        adapter: "LocalCalculator"
+        method: "calculate_indicators"
+        weight: 0.3
+        timeout: 10
+        priority_reasons: ["本地计算", "响应快速", "可控性强"]
+
+# 数据质量验证配置
+data_quality:
+  cross_source_validation:
+    enabled: true
+    consistency_threshold: 0.95    # 一致性阈值95%
+    validation_fields:
+      daily_kline: ["open", "high", "low", "close", "volume"]
+      realtime_quotes: ["price", "volume"]
+      financial_data: ["revenue", "profit", "assets"]
+  
+  anomaly_detection:
+    enabled: true
+    detection_rules:
+      - rule: "price_jump_detection"
+        threshold: 0.2             # 价格跳跃阈值20%
+        action: "cross_validate"
+      - rule: "volume_spike_detection"
+        threshold: 5.0             # 成交量异常阈值5倍
+        action: "data_quality_alert"
+
+# 监控和告警配置
+monitoring:
+  performance_alerts:
+    response_time_alert: 3000      # 响应时间告警阈值(毫秒)
+    success_rate_alert: 0.90      # 成功率告警阈值
+    failover_rate_alert: 0.10     # 故障切换率告警阈值
+  
+  notification_channels:
+    - type: "log"
+      level: "warning"
+    - type: "email"
+      enabled: false
+      recipients: []
+    - type: "webhook"
+      enabled: false
+      url: ""
+
+# 缓存配置
+caching:
+  enabled: true
+  strategies:
+    daily_kline:
+      cache_duration: 3600       # 1小时缓存
+      cache_key_pattern: "kline:{symbol}:{date}"
+    realtime_quotes:
+      cache_duration: 30         # 30秒缓存
+      cache_key_pattern: "quotes:{symbol}"
+    financial_data:
+      cache_duration: 86400      # 24小时缓存
+      cache_key_pattern: "financial:{symbol}:{period}"
+
+# 用户配置优化（基于用户的Tushare 2000积分+QMT账户）
+user_optimization:
+  tushare_priority_boost: 1.2    # Tushare优先级提升系数
+  qmt_priority_boost: 1.5        # QMT优先级提升系数
+  akshare_reliability: 0.95      # AKShare可靠性系数
+  
+  usage_patterns:
+    peak_hours: ["09:30-11:30", "13:00-15:00"]  # 交易时间段
+    off_peak_optimization: true                  # 非交易时间优化
+    weekend_maintenance: true                    # 周末维护模式

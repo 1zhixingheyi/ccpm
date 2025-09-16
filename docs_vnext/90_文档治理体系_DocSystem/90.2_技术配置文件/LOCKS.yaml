@@ -1,0 +1,20 @@
+version: 1
+updated_at: 2025-09-11T22:25:00+08:00
+owners:
+  - name: to_assign
+    role: Coordinator
+locks:
+  - path: docs_vnext/06_工作流/FM-02_vNext文档去重覆盖率与跳转.md
+    owner: codex
+    status: active
+    reason: 完善工作流说明与验收
+    expires_at: 2025-09-12T23:59:59+08:00
+  - path: docs_vnext/02_规划/vNext_文档治理实施方案_v1.0.yaml
+    owner: codex
+    status: active
+    reason: 初版方案落地与对齐
+    expires_at: 2025-09-12T23:59:59+08:00
+rules:
+  - 修改被锁文件前需更新此文件并获得协调人确认
+  - 过期自动释放；长期锁需注明原因
+
