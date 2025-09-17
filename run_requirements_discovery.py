@@ -40,16 +40,16 @@ async def main():
         print("✅ Web应用创建完成")
 
         # 启动服务器
-        print("📍 服务地址: http://127.0.0.1:8001")
-        print("📋 管理界面: http://127.0.0.1:8001")
-        print("📖 API文档: http://127.0.0.1:8001/docs")
+        print("📍 服务地址: http://127.0.0.1:8002")
+        print("📋 管理界面: http://127.0.0.1:8002")
+        print("📖 API文档: http://127.0.0.1:8002/docs")
         print("-" * 50)
 
         # 启动服务
         config = uvicorn.Config(
             app=app,
             host="127.0.0.1",
-            port=8001,
+            port=8002,
             reload=False,
             log_level="info"
         )
