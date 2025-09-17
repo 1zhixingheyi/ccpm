@@ -1,279 +1,193 @@
-### ***📚 Claude Code PM 帮助文档（中文版）***
+# 量化交易系统 v2 - CCPM 项目管理框架
 
-🎯 **快速开始工作流**
+## 🚀 项目架构与演进状态
 
-1. `/pm:prd-new` —— 创建一个新的 PRD（产品需求文档）
-2. `/pm:prd-parse` —— 将 PRD 转换为 Epic（实现方案）
-3. `/pm:epic-decompose` —— 将 Epic 拆分为任务
-4. `/pm:epic-sync` —— 同步到 GitHub
-5. `/pm:epic-start` —— 启动并行执行
+### 系统概览
+本项目是一个成熟的量化交易系统（v2版本），集成了完整的需求发现和项目管理生态：
 
----
+```
+量化交易系统 v2
+├── 需求发现系统 (requirements_discovery/) - 智能需求提取与管理
+├── CCPM 框架 (.claude/) - Claude Code 项目管理
+├── Web 仪表板 - 数据可视化与监控
+└── 内存优化工具 - Node.js 性能优化
+```
 
-📄 **PRD 命令**
+### 核心功能模块
 
-* `/pm:prd-new` —— 新建一个产品需求文档（头脑风暴入口）
-* `/pm:prd-parse` —— 将 PRD 转换为实现方案（Epic）
-* `/pm:prd-list` —— 列出所有 PRD
-* `/pm:prd-edit` —— 编辑现有 PRD
-* `/pm:prd-status` —— 查看 PRD 的实现进度
+#### 🔍 需求发现系统
+- **多源提取**：代码、日志、文档、Git历史自动提取需求
+- **智能分类**：AI驱动的需求分类和优先级判断
+- **Web界面**：localhost:8001 可视化需求管理
+- **审批流程**：需求审核和状态跟踪
 
----
+#### 📋 项目管理（CCPM）
+- **PRD → Epic → Task**：完整的工作流管理
+- **并行开发**：多分支任务协调
+- **GitHub集成**：自动化PR和问题跟踪
+- **代理协调**：多Agent并行执行
 
-📚 **Epic 命令**
+#### 📊 可视化监控
+- **ASCII艺术**：终端友好的进度显示
+- **Web仪表板**：实时项目状态监控
+- **规范文档监控**：文档合规性检查
+- **性能指标**：内存使用和优化建议
 
-* `/pm:epic-decompose` —— 将 Epic 拆分为任务文件
-* `/pm:epic-sync` —— 同步 Epic 和任务到 GitHub
-* `/pm:epic-oneshot` —— 一键完成拆分和同步
-* `/pm:epic-list` —— 列出所有 Epic
-* `/pm:epic-show` —— 展示 Epic 及其任务
-* `/pm:epic-status [name]` —— 查看某个 Epic 的进度
-* `/pm:epic-close` —— 标记 Epic 为已完成
-* `/pm:epic-edit` —— 编辑 Epic 详情
-* `/pm:epic-refresh` —— 根据任务更新 Epic 进度
-* `/pm:epic-start` —— 启动并行 Agent 执行
+#### ⚡ 内存优化
+- **自动检测**：Node.js进程内存使用监控
+- **智能优化**：基于使用模式的优化建议
+- **测试工具**：内存压力测试和基准测试
 
----
+### 项目成熟度指标
+- ✅ **99个配置文件** - 完整的项目配置体系
+- ✅ **完整上下文** - 9个context文件提供全方位项目信息
+- ✅ **生产级工具** - 内存优化、测试框架、部署脚本
+- ✅ **实现验证** - 功能性需求发现系统已实现并可运行
 
-📝 **Issue 命令**
+## 📁 目录结构
 
-* `/pm:issue-show` —— 展示某个 Issue 及子任务
-* `/pm:issue-status` —— 查看 Issue 状态
-* `/pm:issue-start` —— 启动专用 Agent 开始处理 Issue
-* `/pm:issue-sync` —— 将 Issue 更新同步到 GitHub
-* `/pm:issue-close` —— 标记 Issue 为完成
-* `/pm:issue-reopen` —— 重新打开已关闭的 Issue
-* `/pm:issue-edit` —— 编辑 Issue 详情
-* `/pm:issue-analyze` —— 分析 Issue，发现可并行的子任务
+### 核心配置
+```
+.claude/
+├── readme.md              # 本文档
+├── CLAUDE.md              # Claude 行为指令
+├── .mcp.json              # MCP 服务配置
+└── project.json           # 项目元数据
+```
 
----
+### 项目管理
+```
+prds/                      # 产品需求文档
+├── requirements.md        # 需求发现系统PRD
+└── [其他PRD文档]
 
-🔄 **工作流命令**
+epics/                     # 史诗级任务
+├── requirements/          # 需求发现史诗
+│   ├── epic.md           # 史诗描述
+│   └── tasks/            # 8个具体任务
+└── [其他史诗]
+```
 
-* `/pm:next` —— 显示下一个优先级最高的任务
-* `/pm:status` —— 查看整个项目的总体进度面板
-* `/pm:standup` —— 生成每日站会报告
-* `/pm:blocked` —— 显示所有被阻塞的任务
-* `/pm:in-progress` —— 列出正在进行中的任务
+### 上下文信息
+```
+context/                   # 项目上下文
+├── README.md             # 上下文系统说明
+├── project-overview.md   # 项目概览
+├── tech-context.md       # 技术上下文
+├── progress.md           # 进度跟踪
+└── [6个其他上下文文件]
+```
 
----
+### 工具与脚本
+```
+scripts/                   # 自动化脚本
+├── memory-optimization.js # Node.js内存优化
+├── memory-test.js        # 内存测试工具
+└── [其他工具脚本]
 
-🔗 **同步命令**
+commands/                  # 自定义命令
+agents/                    # 代理配置
+rules/                     # 项目规则
+```
 
-* `/pm:sync` —— 与 GitHub 双向完全同步
-* `/pm:import` —— 导入已有的 GitHub Issues
+## 🛠️ 快速开始
 
----
+### 启动需求发现系统
+```bash
+# 启动主服务（端口8000）
+python main.py
 
-🔧 **维护命令**
+# 启动需求发现服务（端口8001）
+python run_requirements_discovery.py
+```
 
-* `/pm:validate` —— 检查系统完整性
-* `/pm:clean` —— 归档已完成的工作
-* `/pm:search` —— 全局搜索所有内容
+### 访问Web界面
+- **主仪表板**: http://localhost:8000
+- **需求发现**: http://localhost:8001
+- **API文档**: http://localhost:8000/docs
 
----
+### 使用CCPM命令
+```bash
+# 初始化上下文
+/context:create
 
-⚙️ **设置命令**
+# 加载项目上下文
+/context:prime
 
-* `/pm:init` —— 安装依赖并配置 GitHub
-* `/pm:help` —— 显示帮助信息
+# 更新项目进度
+/context:update
 
----
+# 创建新Epic
+/epic:create
 
-💡 **小贴士**
+# 并行执行任务
+/parallel
+```
 
-* 使用 `/pm:next` 快速找到可做的任务
-* 使用 `/pm:status` 查看项目整体情况
-* 标准 Epic 流程：`prd-new → prd-parse → epic-decompose → epic-sync`
-* 查看 `README.md` 获取完整文档
+## 🔄 系统复用指南
 
+### 复用到新项目
 
+#### 方案1：完整系统复用
+```bash
+# 复制整个.claude目录
+cp -r .claude/ /path/to/new/project/
 
-# [🚀Claude Code PM 彻底颠覆传统编程开发！轻松实现并行开发！支持Spec-driven规范驱动开发！让GitHub Issues秒变独立分支的神器！开发效率提升300%!支持头脑风暴生成PRD文档](https://www.aivi.fyi//aiagents/introduce-Claude-Code-PM)
+# 复制需求发现系统
+cp -r requirements_discovery/ /path/to/new/project/
 
- **2 minute read**
+# 更新配置文件中的项目特定信息
+```
 
-#### On this page
+#### 方案2：仅CCPM框架
+```bash
+# 复制CCPM核心文件
+cp .claude/{CLAUDE.md,.mcp.json,project.json} /path/to/new/project/.claude/
+cp -r .claude/{commands,agents,rules,context} /path/to/new/project/.claude/
+```
 
-* [什么是 CCPM？](#什么是-ccpm)
-* [CCPM 的核心优势](#ccpm-的核心优势)
-  * [1. 上下文永不丢失](#1-上下文永不丢失)
-  * [2. 并行开发，效率翻倍](#2-并行开发效率翻倍)
-  * [3. 杜绝「Vibe Coding」](#3-杜绝vibe-coding)
-  * [4. 无缝协作，天然支持分布式团队](#4-无缝协作天然支持分布式团队)
-  * [5. 开源、可扩展、隐私友好](#5-开源可扩展隐私友好)
-* [CCPM 的使用场景](#ccpm-的使用场景)
-  * [✅ 1. 从 0 到 1 的功能开发](#1-从-0-到-1-的功能开发)
-  * [✅ 2. 复杂项目的多团队协作](#2-复杂项目的多团队协作)
-  * [✅ 3. 想要提升研发效率的 AI 驱动团队](#3-想要提升研发效率的-ai-驱动团队)
-* [一个案例：Todo List 开发](#一个案例todo-list-开发)
-* [总结](#总结)
-  * [⚡️安装方式](#安装方式)
-  * [⏺ 📚 Claude Code PM 帮助文档（中文版）](#claude-code-pm-帮助文档中文版)
+#### 方案3：仅需求发现
+```bash
+# 复制需求发现系统
+cp -r requirements_discovery/ /path/to/new/project/
+cp {main.py,run_requirements_discovery.py} /path/to/new/project/
+```
 
----
+### 配置更新检查清单
+- [ ] 更新 `.claude/project.json` 中的项目名称和描述
+- [ ] 修改 `.claude/context/` 中的项目特定信息
+- [ ] 更新 `requirements_discovery/` 中的项目路径配置
+- [ ] 检查端口配置是否冲突
+- [ ] 验证MCP服务配置
 
-在 AI 编程快速崛起的今天，越来越多的开发者和团队开始尝试将  **Claude Code** 、ChatGPT Code Interpreter 等工具引入到日常开发工作流中。但随之而来的一个现实问题是：**AI 辅助开发虽然能提升速度，但团队协作、上下文管理、任务拆分和代码质量保障，依旧是痛点。**
+## 📊 与v3版本对比
 
-> 🚀本篇笔记所对应的视频：
->
-> * [👉👉👉 通过哔哩哔哩观看](https://www.bilibili.com/video/BV16EaKzjEwb/)
-> * [👉👉👉 通过YouTube观看](https://youtu.be/5hmeTZdRt6Y)
-> * [👉👉👉 Subagents视频](https://youtu.be/GjlkRcNNONo)
-> * [👉👉👉 Gemini CLI视频](https://youtu.be/v41xKxZmygU)
-> * [👉👉👉 Context Engineering视频](https://youtu.be/oEZ7aN7jOEI)
-> * [👉👉👉 SuperClaude视频](https://youtu.be/bMO13RNjvBk)
-> * [👉👉👉 Claudia视频](https://youtu.be/WIwW7V56wxE)
-> * [👉👉👉 Task Master视频](https://youtu.be/6dhOUJ_vnIY)
-> * [👉👉👉 Zen MCP编程视频](https://youtu.be/2WgICfNzgZY)
-> * [👉👉👉 Augment编程视频](https://youtu.be/DbM3QZy5I6E)
-> * [👉👉👉 Serena MCP视频](https://youtu.be/DZ-gLebVnmg)
-> * [👉👉👉 我的开源项目](https://github.com/win4r/AISuperDomain)
-> * [👉👉👉 请我喝咖啡](https://ko-fi.com/aila)
-> * 👉👉👉 我的微信：stoeng
-> * 👉👉👉 承接大模型微调、RAG、AI智能体、AI相关应用开发等项目。
->
-> 🔥AI智能体相关视频
->
-> * [AI智能体视频 1](https://youtu.be/vYm0brFoMwA)
-> * [AI智能体视频 2](https://youtu.be/szTXELuaJos)
-> * [AI智能体视频 3](https://youtu.be/szTXELuaJos)
-> * [AI智能体视频 4](https://youtu.be/RxR3x_Uyq4c)
-> * [AI智能体视频 5](https://youtu.be/IrTEDPnEVvU)
-> * [AI智能体视频 6](https://youtu.be/q_IdxUGZsow)
+### v2版本优势（当前项目）
+- **内容丰富度**：99个文件 vs 85个文件
+- **实现完整性**：包含可运行的需求发现系统
+- **工具成熟度**：内存优化、测试工具等生产级工具
+- **上下文完整**：9个详细的context文件
 
-如果只是个人写一个小脚本，AI 已经很好用了。但当一个团队想要交付一个功能完善、可追溯、可协作的大型项目时，就会遇到如下问题：
+### v3版本特性
+- **现代化框架**：更新的output-styles系统
+- **标准化结构**：改进的文档组织方式
+- **简化配置**：减少冗余配置文件
 
-* **上下文容易丢失** ：AI 一次只能处理有限上下文，复杂项目需要反复补充说明。
-* **任务容易阻塞** ：传统开发往往是串行执行，一个环节没完成，后续都得等。
-* **代码质量不稳定** ：AI 生成的代码有时过于随意，缺乏规范和可追溯性。
-* **协作成本高** ：AI 和人类开发者之间如何切换和同步进展？
+## 🔗 相关资源
 
-这正是 **CCPM（Claude Code Project Management）** 想要解决的问题。
+- **主服务API**: http://localhost:8000/docs
+- **需求发现界面**: http://localhost:8001
+- **项目仓库**: 当前Git仓库
+- **技术文档**: `.claude/context/tech-context.md`
+- **进度跟踪**: `.claude/context/progress.md`
 
----
+## 🎯 下一步行动
 
-## 什么是 CCPM？
-
-CCPM，全称  **Claude Code Project Management** ，是一个开源的项目管理框架，专为 **Claude Code 用户和 AI 辅助开发团队**设计。它通过 GitHub Issues 与 Git worktrees 的组合，将传统的需求文档、技术设计、任务拆分、代码生成和交付过程，完整串联成一条可追溯、可协作、可自动化的开发流水线。
-
-一句话总结：
-
-👉 CCPM 可以把 **PRD（产品需求文档） → Epic（技术方案） → Issues（任务拆分） → Code（生产代码）** 全流程自动化执行，并确保  **上下文不丢失、过程可追溯、结果高质量** 。
-
----
-
-## CCPM 的核心优势
-
-相比传统的开发模式，CCPM 带来的优势非常明显：
-
-### 1. 上下文永不丢失
-
-CCPM 会在本地为每个任务维护独立上下文，存放在 `.claude/` 文件夹中。无论是 AI Agent 还是人类开发者，都能随时调取历史记录，不需要来回补充背景信息。
-
-这极大地减少了“反复解释”的时间浪费，用户反馈显示  **上下文切换时间可减少 89%** 。
-
-### 2. 并行开发，效率翻倍
-
-在 CCPM 中，大任务会被拆分成多个独立任务（issues），标记为 `parallel: true` 后，可以交给多个 AI Agent 或团队成员同时进行。
-
-这意味着你可以让  **5-8 个任务并行执行** ，而不是傻等前一个任务完成。最终的交付速度，通常比传统串行开发快  **2-3 倍** 。
-
-### 3. 杜绝「Vibe Coding」
-
-所谓 Vibe Coding，就是“凭感觉写代码”。这在 AI 生成代码的场景下尤其常见，容易导致 bug 和返工。
-
-CCPM 强调  **每一行代码必须可追溯到 PRD → Epic → Issue 的源头** ，从根本上保证了代码的合理性和质量。据用户反馈，bug 率降低了  **75%** 。
-
-### 4. 无缝协作，天然支持分布式团队
-
-所有任务和进展会自动同步到  **GitHub Issues** ，这成为团队的“单一真相中心”。
-
-人类和 AI 可以随时切换执行任务，不会出现“我做了一半，AI 接不上”或者“AI 写的代码没人能看懂”的情况，非常适合远程和分布式团队。
-
-### 5. 开源、可扩展、隐私友好
-
-CCPM 完全开源（MIT 协议），支持本地运行。你可以将它与自己的 CI/CD、文档生成器，甚至其他 AI Agent 通信协议（ACP）结合，实现高度定制化。
+1. **日常开发**：使用 `/context:prime` 加载项目上下文
+2. **需求管理**：通过Web界面管理和审批需求
+3. **性能监控**：运行内存优化工具检查系统性能
+4. **进度更新**：定期使用 `/context:update` 更新项目状态
 
 ---
 
-## CCPM 的使用场景
-
-那么，CCPM 适合用在什么样的团队和项目里呢？
-
-### ✅ 1. 从 0 到 1 的功能开发
-
-假设你要开发一个全新的功能（比如一个  **Todo List 应用** ），只需要：
-
-1. 用 `/pm:prd-new todo-list` 生成产品需求文档
-2. 用 `/pm:prd-parse todo-list` 转成技术方案
-3. 用 `/pm:epic-decompose todo-list` 拆解为任务
-4. 启动 AI Agents 并行执行
-5. `/pm:epic-merge todo-list` 一键合并代码到主分支
-
-最终，你会得到一个  **可直接上线的完整应用** ，包含 HTML、CSS、JS、测试和文档。
-
-### ✅ 2. 复杂项目的多团队协作
-
-在大型项目中，不同团队负责不同模块，AI 和人类开发者需要频繁切换。CCPM 的上下文管理和 GitHub 集成，保证了任务不会丢失、信息不会断层。
-
-### ✅ 3. 想要提升研发效率的 AI 驱动团队
-
-如果你正在尝试 **AI 结对编程（Pair Programming）** 或  **AI 辅助 Scrum 开发** ，CCPM 可以作为核心工作流框架，帮你把碎片化的 AI 交互变成系统化的工程实践。
-
----
-
-## 一个案例：Todo List 开发
-
-在官方示例中，一个 **Todo List 应用** 通过 CCPM 被完整开发：
-
-* **HTML 架构** ：符合语义化、可访问性标准
-* **CSS 系统** ：响应式布局，支持移动端
-* **核心 JS 功能** ：CRUD + LocalStorage 持久化
-* **用户体验优化** ：键盘快捷键 + 动画效果
-* **跨浏览器测试** ：通过率 93.6%，WCAG 2.1 AA 合规
-
-整个过程  **3.5 小时完成** ，最终产出 **7500+ 行代码** 和完整测试文档，达到可直接生产部署的标准。
-
----
-
-## 总结
-
-在 AI 编程逐渐成为主流的今天，CCPM 提供了一种全新的思路：
-
-它不是替代开发者，而是通过  **上下文管理 + 并行执行 + 可追溯性 + 自动化协作** ，让人类与 AI 的合作更加高效、可靠、专业。
-
-如果你是：
-
-* 想要快速交付产品的创业团队
-* 想探索 AI 辅助敏捷开发的新方式
-* 或者是分布式远程团队，想解决协作和上下文丢失的问题
-
-👉 那么 CCPM 将会是你非常值得尝试的一款工具。
-
-项目地址：
-
-[https://github.com/automazeio/ccpm](https://github.com/automazeio/ccpm)
-
-未来，随着 AI 辅助开发工具不断进化，像 CCPM 这样连接 **需求 → 计划 → 执行 → 测试 → 部署** 的工作流系统，或许会成为开发团队的标配。
-
----
-
-### ⚡️安装方式
-
-**✅Unix/Linux/macOS (direct commands)**
-
-<pre class="highlight"><button title="Copy to clipboard" class="clipboard-copy-button"><span class="sr-only">Copy code</span><i class="far fa-fw fa-copy"></i><i class="fas fa-fw fa-check copied"></i></button><code>git clone https://github.com/automazeio/ccpm.git . && rm -rf .git
-</code></pre>
-
-**✅Windows (cmd)**
-
-<pre class="highlight"><button title="Copy to clipboard" class="clipboard-copy-button"><span class="sr-only">Copy code</span><i class="far fa-fw fa-copy"></i><i class="fas fa-fw fa-check copied"></i></button><code>git clone https://github.com/automazeio/ccpm.git . && rmdir /s /q .git
-</code></pre>
-
-**✅Windows (PowerShell)**
-
-<pre class="highlight"><button title="Copy to clipboard" class="clipboard-copy-button"><span class="sr-only">Copy code</span><i class="far fa-fw fa-copy"></i><i class="fas fa-fw fa-check copied"></i></button><code>git clone https://github.com/automazeio/ccpm.git .; Remove-Item -Recurse -Force .git
-</code></pre>
-
----
+> 这是一个成熟的量化交易项目管理生态系统，集成了智能需求发现、自动化项目管理和性能优化工具。通过Web界面和命令行工具，支持完整的项目开发生命周期。

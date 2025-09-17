@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requirements Discovery - 智能需求发现系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+        }
+        .feature-card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .stats-card {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 mb-4">🚀 Requirements Discovery</h1>
+                    <p class="lead mb-4">智能需求发现和管理系统 v1.0.0</p>
+                    <p class="mb-4">自动从代码、文档中提取需求，支持智能分析和优先级管理</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 功能特性 -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <span style="font-size: 3rem;">🔍</span>
+                        </div>
+                        <h5 class="card-title">智能需求提取</h5>
+                        <p class="card-text">从Python、Markdown、文本文件中自动识别TODO、FIXME、需求等信息</p>
+                        <a href="/extract" class="btn btn-primary">开始提取</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <span style="font-size: 3rem;">💾</span>
+                        </div>
+                        <h5 class="card-title">双重存储</h5>
+                        <p class="card-text">SQLite数据库 + JSON文件备份，确保数据安全可靠</p>
+                        <a href="/api/stats" class="btn btn-success">查看统计</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <span style="font-size: 3rem;">🌐</span>
+                        </div>
+                        <h5 class="card-title">RESTful API</h5>
+                        <p class="card-text">完整的API接口，支持需求的增删改查和搜索功能</p>
+                        <a href="/docs" class="btn btn-info">API文档</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快速操作 -->
+        <div class="row mb-5">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">🎯 快速操作</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>📋 需求管理</h6>
+                                <div class="list-group">
+                                    <a href="/api/requirements" class="list-group-item list-group-item-action">
+                                        查看所有需求
+                                    </a>
+                                    <a href="/api/search?q=TODO" class="list-group-item list-group-item-action">
+                                        搜索TODO项目
+                                    </a>
+                                    <a href="/api/search?q=FIXME" class="list-group-item list-group-item-action">
+                                        搜索FIXME项目
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>⚙️ 系统信息</h6>
+                                <div class="list-group">
+                                    <a href="/health" class="list-group-item list-group-item-action">
+                                        系统健康状态
+                                    </a>
+                                    <a href="/api/stats" class="list-group-item list-group-item-action">
+                                        统计信息
+                                    </a>
+                                    <a href="/docs" class="list-group-item list-group-item-action">
+                                        接口文档
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计信息 -->
+        <div class="row mb-5">
+            <div class="col-lg-12">
+                <div class="card stats-card">
+                    <div class="card-body">
+                        <h5 class="card-title">📊 系统状态</h5>
+                        <div class="row" id="stats-container">
+                            <div class="col-md-3 text-center">
+                                <h3 id="total-requirements">-</h3>
+                                <p>总需求数</p>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <h3 id="pending-requirements">-</h3>
+                                <p>待处理</p>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <h3 id="high-priority">-</h3>
+                                <p>高优先级</p>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <h3 id="completion-rate">-</h3>
+                                <p>完成率</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-5 mb-4">
+            <p class="text-muted">
+                © 2024 Requirements Discovery v1.0.0 |
+                <a href="https://github.com/lianghuakaifa/requirements-discovery" target="_blank">GitHub</a> |
+                <a href="/docs">API Documentation</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 加载统计信息
+        fetch('/api/stats')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const stats = data.data;
+                    document.getElementById('total-requirements').textContent = stats.total_requirements;
+                    document.getElementById('pending-requirements').textContent = stats.by_status.pending || 0;
+                    document.getElementById('high-priority').textContent = stats.by_priority.high || 0;
+
+                    // 计算完成率
+                    const total = stats.total_requirements;
+                    const completed = stats.by_status.completed || 0;
+                    const rate = total > 0 ? Math.round((completed / total) * 100) : 0;
+                    document.getElementById('completion-rate').textContent = rate + '%';
+                }
+            })
+            .catch(error => {
+                console.error('获取统计信息失败:', error);
+            });
+    </script>
+</body>
+</html>

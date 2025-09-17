@@ -868,8 +868,12 @@ async def approve_requirement(requirement_id: str):
         raise HTTPException(status_code=500, detail="批准需求失败")
 
 
+class RejectRequest(BaseModel):
+    reason: str = Field(default="", max_length=1000)
+
+
 @app.post("/requirements/{requirement_id}/reject")
-async def reject_requirement(requirement_id: str, reason: str = ""):
+async def reject_requirement(requirement_id: str, request: RejectRequest):
     """拒绝需求"""
     req = storage.get_requirement(requirement_id)
     if not req:
@@ -879,7 +883,8 @@ async def reject_requirement(requirement_id: str, reason: str = ""):
         raise HTTPException(status_code=400, detail="需求状态不允许拒绝")
 
     req.status = Status.REJECTED
-    req.notes = f"{req.notes}\n拒绝原因: {reason}".strip()
+    if request.reason:
+        req.notes = f"{req.notes}\n拒绝原因: {request.reason}".strip()
     req.updated_at = datetime.now()
 
     if storage.save_requirement(req, "api_user"):
@@ -953,6 +958,13 @@ async def get_statistics():
         stats["average_effort"] = total_effort / len(all_reqs)
 
     return stats
+
+
+@app.get("/dashboard")
+async def get_dashboard_data():
+    """获取仪表板数据"""
+    system = RequirementDiscoverySystem()
+    return system.get_dashboard_data()
 
 
 # ================================
