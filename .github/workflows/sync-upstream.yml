@@ -1,0 +1,177 @@
+name: Sync with upstream CCPM
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'  # 每周一凌晨2点检查更新
+  workflow_dispatch:     # 允许手动触发
+    inputs:
+      force_sync:
+        description: '强制同步（即使没有变化）'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    outputs:
+      has-changes: ${{ steps.check.outputs.has-changes }}
+      upstream-sha: ${{ steps.check.outputs.upstream-sha }}
+    steps:
+    - name: Checkout enhanced version
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        ref: enhanced-main
+
+    - name: Add upstream remote
+      run: |
+        git remote add upstream https://github.com/automazeio/ccpm.git
+        git fetch upstream
+
+    - name: Check for upstream changes
+      id: check
+      run: |
+        # 获取上游最新提交
+        UPSTREAM_SHA=$(git rev-parse upstream/main)
+        echo "upstream-sha=$UPSTREAM_SHA" >> $GITHUB_OUTPUT
+
+        # 检查是否有新的提交
+        if git merge-base --is-ancestor $UPSTREAM_SHA HEAD; then
+          echo "has-changes=false" >> $GITHUB_OUTPUT
+          echo "No new changes in upstream"
+        else
+          echo "has-changes=true" >> $GITHUB_OUTPUT
+          echo "New changes found in upstream"
+        fi
+
+  sync-upstream:
+    needs: check-upstream
+    if: needs.check-upstream.outputs.has-changes == 'true' || github.event.inputs.force_sync == 'true'
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout enhanced version
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        ref: enhanced-main
+        token: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Configure Git
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+
+    - name: Add upstream remote and fetch
+      run: |
+        git remote add upstream https://github.com/automazeio/ccpm.git
+        git fetch upstream
+
+    - name: Create sync branch
+      run: |
+        BRANCH_NAME="sync-upstream-$(date +%Y%m%d-%H%M)"
+        echo "SYNC_BRANCH=$BRANCH_NAME" >> $GITHUB_ENV
+        git checkout -b $BRANCH_NAME
+
+    - name: Attempt merge with upstream
+      id: merge
+      run: |
+        # 尝试合并上游变更
+        if git merge upstream/main --no-edit; then
+          echo "merge-success=true" >> $GITHUB_OUTPUT
+          echo "Merge successful"
+        else
+          echo "merge-success=false" >> $GITHUB_OUTPUT
+          echo "Merge conflicts detected"
+
+          # 记录冲突文件
+          git status --porcelain | grep "^UU" > conflicts.txt || true
+          echo "conflicts-file=conflicts.txt" >> $GITHUB_OUTPUT
+        fi
+
+    - name: Handle merge conflicts
+      if: steps.merge.outputs.merge-success == 'false'
+      run: |
+        echo "## Merge Conflicts Detected" >> merge-report.md
+        echo "" >> merge-report.md
+        echo "The following files have conflicts that need manual resolution:" >> merge-report.md
+        echo "" >> merge-report.md
+
+        if [ -f conflicts.txt ]; then
+          echo "### Conflicted Files:" >> merge-report.md
+          cat conflicts.txt | sed 's/^UU /- /' >> merge-report.md
+        fi
+
+        echo "" >> merge-report.md
+        echo "### Resolution Steps:" >> merge-report.md
+        echo "1. Checkout this branch: \`git checkout $SYNC_BRANCH\`" >> merge-report.md
+        echo "2. Resolve conflicts manually" >> merge-report.md
+        echo "3. Run: \`git add .\` and \`git commit\`" >> merge-report.md
+        echo "4. Test enhanced features" >> merge-report.md
+        echo "5. Merge to enhanced-main branch" >> merge-report.md
+
+        # 中止合并，保持分支但不提交
+        git merge --abort
+
+        # 创建一个标记提交说明情况
+        git commit --allow-empty -m "Sync attempt from upstream - conflicts detected
+
+        Upstream SHA: ${{ needs.check-upstream.outputs.upstream-sha }}
+        Conflicts need manual resolution.
+        See PR for details."
+
+    - name: Push sync branch
+      run: |
+        git push origin $SYNC_BRANCH
+
+    - name: Create Pull Request
+      uses: peter-evans/create-pull-request@v5
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+        branch: ${{ env.SYNC_BRANCH }}
+        base: enhanced-main
+        title: "🔄 Sync with upstream CCPM (${{ needs.check-upstream.outputs.upstream-sha }})"
+        body: |
+          ## Upstream Sync Update
+
+          自动同步来自原版CCPM的最新更新。
+
+          **上游提交**: `${{ needs.check-upstream.outputs.upstream-sha }}`
+          **同步时间**: $(date -u +"%Y-%m-%d %H:%M UTC")
+          **合并状态**: ${{ steps.merge.outputs.merge-success == 'true' && '✅ 自动合并成功' || '⚠️ 需要手动解决冲突' }}
+
+          ### 检查清单
+          - [ ] 验证原版CCPM功能正常工作
+          - [ ] 确认增强功能未受影响
+          - [ ] 测试需求发现系统 (localhost:8001)
+          - [ ] 测试内存优化工具
+          - [ ] 运行完整功能测试
+          - [ ] 更新版本号（如需要）
+
+          ### 重点关注
+          请特别注意以下增强功能的兼容性：
+          - 需求发现系统 (`requirements_discovery/`)
+          - 内存优化工具 (`.claude/scripts/`)
+          - 上下文系统 (`.claude/context/`)
+          - 增强文档 (`README-ENHANCED.md`)
+
+          ${{ steps.merge.outputs.merge-success == 'false' && '### ⚠️ 冲突解决\n\n需要手动解决合并冲突。请查看上面的冲突文件列表和解决步骤。' || '' }}
+
+          /cc @1zhixingheyi
+        labels: |
+          upstream-sync
+          automated
+          ${{ steps.merge.outputs.merge-success == 'false' && 'conflicts' || 'auto-merge' }}
+
+  notify-status:
+    needs: [check-upstream, sync-upstream]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+    - name: Notify completion
+      run: |
+        if [ "${{ needs.check-upstream.outputs.has-changes }}" == "true" ]; then
+          echo "✅ Upstream sync completed - PR created for review"
+        else
+          echo "ℹ️ No upstream changes detected - no action needed"
+        fi
