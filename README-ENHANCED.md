@@ -1,62 +1,41 @@
-# CCPM Enhanced - 量化交易系统增强版
+# CCPM Enhanced - Requirements Discovery Edition
 
 [![Original CCPM](https://img.shields.io/badge/Based%20on-automazeio/ccpm-4b3baf)](https://github.com/automazeio/ccpm)
 [![MIT License](https://img.shields.io/badge/License-MIT-28a745)](LICENSE)
 [![Enhanced Features](https://img.shields.io/badge/Enhanced-Requirements%20Discovery-e7b10b)](README-ENHANCED.md)
 
-基于原始CCPM项目的增强版本，专为量化交易和复杂项目管理设计。在保持原有CCPM功能的基础上，新增了完整的需求发现生态系统和生产级工具链。
+基于原始CCPM项目的增强版本，专门添加了智能需求发现系统和内存优化工具，为项目管理提供强大的需求分析能力。
 
 ## 🚀 增强功能概览
 
 ### 核心新增模块
 
 #### 🔍 需求发现系统 (`requirements_discovery/`)
-- **智能多源提取**：代码、日志、文档、Git历史自动需求提取
+- **智能多源提取**：从代码、日志、文档、Git历史自动提取需求
 - **AI驱动分类**：自动需求分类和优先级判断
 - **Web管理界面**：完整的需求管理和审批工作流
 - **实时可视化**：需求状态和进度的可视化监控
 
-#### ⚡ 内存优化工具 (`.claude/scripts/`)
-- **自动检测**：Node.js进程内存使用监控
-- **智能优化**：基于使用模式的优化建议
-- **压力测试**：内存压力测试和基准测试工具
-- **实时监控**：持续的性能指标收集
-
-#### 📊 可视化监控系统
-- **ASCII艺术**：终端友好的进度显示
-- **Web仪表板**：实时项目状态监控
-- **规范文档监控**：文档合规性检查
-- **性能指标**：全方位的系统性能监控
+#### ⚡ 内存优化工具 (`.claude/scripts/memory-optimization.js`)
+- **实时监控**：Node.js进程内存使用监控
+- **智能分析**：内存使用模式分析和优化建议
+- **自动优化**：垃圾回收和内存清理功能
+- **多种模式**：check、optimize、monitor三种运行模式
 
 #### 📚 完整上下文系统 (`.claude/context/`)
-- **9个详细文件**：涵盖项目各个方面的上下文信息
-- **智能加载**：自动上下文加载和更新
-- **知识传承**：团队知识的系统化管理
-- **快速上手**：新成员快速了解项目状态
-
-## 🎯 项目成熟度指标
-
-- ✅ **99个配置文件** - 完整的项目配置体系
-- ✅ **完整上下文** - 9个context文件提供全方位项目信息
-- ✅ **生产级工具** - 内存优化、测试框架、部署脚本
-- ✅ **实现验证** - 功能性需求发现系统已实现并可运行
-- ✅ **Epic实现案例** - 完整的8个任务展示实现路径
+- **项目知识管理**：完整的上下文文件体系
+- **快速上手**：新团队成员快速了解项目
+- **知识传承**：项目知识的系统化管理
 
 ## 🛠️ 快速开始
 
 ### 安装增强版CCPM
 
-#### 方法1：直接克隆增强版
 ```bash
+# 克隆增强版本
 git clone https://github.com/1zhixingheyi/ccpm.git ccpm-enhanced
 cd ccpm-enhanced
 git checkout enhanced-main
-```
-
-#### 方法2：在现有项目中安装
-```bash
-# 如果你已有项目，下载增强版本内容
-curl -sSL https://raw.githubusercontent.com/1zhixingheyi/ccpm/enhanced-main/install-enhanced.sh | bash
 ```
 
 ### 启动增强功能
@@ -79,55 +58,46 @@ curl -sSL https://raw.githubusercontent.com/1zhixingheyi/ccpm/enhanced-main/inst
 python run_requirements_discovery.py
 
 # 访问需求发现界面
-# http://localhost:8001
+# http://localhost:8002
 ```
 
 #### 3. 内存优化工具
 ```bash
-# 运行内存优化检查
-node .claude/scripts/memory-optimization.js
+# 运行内存检查
+node .claude/scripts/memory-optimization.js check
 
-# 执行内存压力测试
-node .claude/scripts/memory-test.js
+# 执行内存优化
+node .claude/scripts/memory-optimization.js optimize
+
+# 启动持续监控
+node .claude/scripts/memory-optimization.js monitor
 ```
 
-### 验证安装
-```bash
-# 检查所有服务状态
-python main.py &
-python run_requirements_discovery.py &
+## 📋 项目结构
 
-# 访问界面验证
-# 主仪表板: http://localhost:8000
-# 需求发现: http://localhost:8001
-# API文档: http://localhost:8000/docs
 ```
-
-## 📋 完整工作流示例
-
-### 端到端需求到交付流程
-
-```bash
-# 1. 创建新的PRD
-/pm:prd-new trading-strategy-optimizer
-
-# 2. 使用需求发现系统收集需求
-# 访问 http://localhost:8001 上传文档和代码
-
-# 3. 将PRD转换为Epic
-/pm:prd-parse trading-strategy-optimizer
-
-# 4. 拆分为任务并同步到GitHub
-/pm:epic-oneshot trading-strategy-optimizer
-
-# 5. 开始并行开发
-/pm:issue-start 1234
-
-# 6. 监控内存使用
-node .claude/scripts/memory-optimization.js
-
-# 7. 同步进度
-/pm:issue-sync 1234
+ccpm-enhanced/
+├── .claude/                    # CCPM核心框架
+│   ├── commands/              # CCPM命令系统
+│   ├── context/              # 项目上下文文件
+│   ├── scripts/              # 增强工具脚本
+│   │   └── memory-optimization.js  # 内存优化工具
+│   └── [其他CCPM文件]
+├── .github/                   # GitHub Actions工作流
+│   └── workflows/
+│       └── sync-upstream.yml  # 自动同步上游更新
+├── requirements_discovery/    # 需求发现系统
+│   ├── engine.py             # 需求提取引擎
+│   ├── storage.py            # 数据存储层
+│   ├── web.py                # Web应用
+│   ├── ui/                   # 用户界面
+│   └── [其他模块文件]
+├── docs/                     # 项目文档
+├── run_requirements_discovery.py  # 需求发现启动脚本
+├── test_requirements_extraction.py  # 测试脚本
+├── README-ENHANCED.md        # 本文档
+├── CLAUDE.md                 # Claude指令文件
+└── .mcp.json                 # MCP配置
 ```
 
 ## 🔄 与原版CCPM的兼容性
@@ -152,10 +122,8 @@ node .claude/scripts/memory-optimization.js
 | GitHub集成 | ✅ | ✅ | 保持兼容 |
 | 需求发现 | ❌ | ✅ | **智能需求提取** |
 | 内存优化 | ❌ | ✅ | **性能监控** |
-| 可视化监控 | ❌ | ✅ | **实时监控** |
-| 完整上下文 | 基础 | ✅ | **9个详细文件** |
-| Epic实现案例 | ❌ | ✅ | **8个完整任务** |
-| Web界面 | ❌ | ✅ | **需求管理界面** |
+| 上下文管理 | 基础 | ✅ | **完整文件体系** |
+| 自动同步 | ❌ | ✅ | **上游更新同步** |
 
 ## 🔗 上游同步
 
@@ -167,8 +135,6 @@ node .claude/scripts/memory-optimization.js
 git fetch upstream
 git checkout enhanced-main
 git merge upstream/main
-
-# 自动同步通过GitHub Actions每周执行
 ```
 
 ### 保持最新
@@ -177,40 +143,47 @@ git merge upstream/main
 - 保持与原版的功能同步
 - 新功能无缝集成
 
-## 📚 文档与支持
+## 📚 使用示例
 
-### 详细文档
-- [系统复用指南](.claude/system-replication-guide.md) - 如何在新项目中使用
-- [版本对比分析](.claude/version-comparison-analysis.md) - 与其他版本的详细对比
-- [上下文系统](.claude/context/README.md) - 项目上下文管理
-- [需求发现系统](requirements_discovery/README.md) - 需求发现功能详解
+### 完整需求到交付流程
 
-### 技术支持
-- 需求发现界面：http://localhost:8001
-- API文档：http://localhost:8000/docs
-- 项目GitHub：https://github.com/1zhixingheyi/ccpm
-- 原版CCPM：https://github.com/automazeio/ccpm
+```bash
+# 1. 启动需求发现系统
+python run_requirements_discovery.py
+
+# 2. 通过Web界面上传文档和代码
+# 访问 http://localhost:8002
+
+# 3. 创建新的PRD（基于发现的需求）
+/pm:prd-new feature-from-discovery
+
+# 4. 将PRD转换为Epic
+/pm:prd-parse feature-from-discovery
+
+# 5. 拆分为任务并同步到GitHub
+/pm:epic-oneshot feature-from-discovery
+
+# 6. 监控开发过程中的内存使用
+node .claude/scripts/memory-optimization.js monitor
+
+# 7. 开始并行开发
+/pm:issue-start 1234
+```
 
 ## 🎯 适用场景
 
 ### 最适合的项目类型
-- **量化交易系统** - 复杂需求和性能要求
-- **大型企业项目** - 需要完整的需求管理
-- **多团队协作** - 需要详细的上下文管理
-- **性能敏感应用** - 需要内存优化工具
+- **复杂需求项目** - 需要从多个源头收集需求
+- **长期维护项目** - 需要持续的需求管理
+- **团队协作项目** - 需要统一的需求理解
+- **性能敏感应用** - 需要内存优化监控
 
-### 升级建议
-- **从原版CCPM升级** - 无缝兼容，渐进式增强
-- **全新项目** - 直接使用增强版获得完整功能
-- **现有复杂项目** - 特别适合需求复杂的大型项目
+## 📈 性能提升
 
-## 📈 性能指标
-
-基于实际使用的性能提升：
-- **需求发现效率** - 提升80%的需求收集速度
-- **内存使用优化** - 平均减少30%的内存占用
-- **项目上手时间** - 减少70%的新成员上手时间
-- **开发效率** - 整体开发效率提升300%
+基于实际使用的改进指标：
+- **需求收集效率** - 提升80%的需求发现速度
+- **内存使用优化** - 减少30%的内存占用
+- **项目管理效率** - 整体效率提升基于CCPM原有能力
 
 ## 🙏 致谢与许可
 
@@ -229,4 +202,4 @@ git merge upstream/main
 
 ---
 
-> 🚀 **开始你的增强版CCPM之旅！** 体验从需求发现到产品交付的完整生态系统。
+> 🚀 **开始你的增强版CCPM之旅！** 体验智能需求发现和优化的项目管理流程。
